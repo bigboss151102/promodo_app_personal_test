@@ -156,6 +156,45 @@
   .dd-item .tm.all{color:var(--muted);font-weight:600}
   .item .date input[type=time]{margin-left:4px}
 
+  /* Ưu tiên – Ma trận Eisenhower */
+  .tf-main{display:grid;grid-template-columns:1fr 160px auto;gap:10px}
+  .tf-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s}
+  .chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .tf-hint{font-size:13px;color:var(--muted)}
+  .prio-insight{margin-top:14px;display:grid;gap:6px}
+  .prio-insight div{font-size:13.5px;background:var(--soft);border-radius:10px;padding:10px 12px}
+  .matrix{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+  .ax{font-size:12px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.5px}
+  .ax-row{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center}
+  .quad{--q:#8a8178;--qs:#f4f1ec;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--q);border-radius:16px;padding:14px;min-height:190px;transition:background .15s}
+  .quad[data-q="1"]{--q:#c4544a;--qs:#fcefed}
+  .quad[data-q="2"]{--q:#4f8a6c;--qs:#eaf4ee}
+  .quad[data-q="3"]{--q:#c98a2e;--qs:#fbf3e4}
+  .quad.over{background:var(--qs);border-style:dashed}
+  .q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .q-icon{font-size:22px}
+  .q-name{font-weight:700;color:var(--q)}
+  .q-sub{font-size:11.5px;color:var(--muted)}
+  .q-count{margin-left:auto;font-size:12px;font-weight:700;background:var(--qs);color:var(--q);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .q-list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+  .q-empty{font-size:13px;color:var(--muted);padding:6px 2px;line-height:1.45}
+  .task{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 10px;background:var(--qs);border-radius:10px;cursor:grab}
+  .task.dragging{opacity:.4}
+  .task.done{opacity:.55}
+  .task.done .t-title{text-decoration:line-through}
+  .t-chk{width:18px !important;height:18px;margin:0;flex-shrink:0;accent-color:var(--q);cursor:pointer}
+  .t-body{flex:1;min-width:0}
+  .t-title{font-size:14px;overflow-wrap:anywhere;cursor:text}
+  .t-title[contenteditable]{outline:1.5px solid var(--q);background:#fff;border-radius:4px;padding:0 3px}
+  .t-due{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .t-due.soon{color:#b07419;font-weight:700}
+  .t-due.over{color:#c4544a;font-weight:700}
+  select.t-move{appearance:none;-webkit-appearance:none;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;text-align:center;text-align-last:center;font-size:15px;color:var(--muted);cursor:pointer;flex-shrink:0;box-shadow:none}
+  select.t-move:hover{background:#fff}
+  .prio-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .prio-help{font-size:12.5px;color:var(--muted)}
+
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;transition:.3s;opacity:0;z-index:9}
@@ -176,6 +215,12 @@
     .day .evs{font-size:11px;letter-spacing:0}
     .tab{font-size:13px;padding:11px 4px}
     .music-body{grid-template-columns:1fr}
+    .tf-main{grid-template-columns:1fr auto}
+    #taskName{grid-column:1 / -1}
+    .matrix{grid-template-columns:minmax(0,1fr);gap:12px}
+    .ax{display:none}
+    .quad{min-height:0}
+    .tab{font-size:12px}
     .item{gap:10px;padding:12px}
     .item .em{width:38px;height:38px;font-size:22px}
     .badge{font-size:12px;padding:5px 9px}
@@ -227,6 +272,7 @@
     <div class="tab" role="tab" tabindex="0" data-tab="pomo">⏱️ <span data-edit="tab1">Pomodoro</span></div>
     <div class="tab" role="tab" tabindex="0" data-tab="count">📅 <span data-edit="tab2">Đếm ngược ngày</span></div>
     <div class="tab" role="tab" tabindex="0" data-tab="cal">🗓️ <span data-edit="tab3">Lịch</span></div>
+    <div class="tab" role="tab" tabindex="0" data-tab="prio">⚖️ <span data-edit="tab4">Ưu tiên</span></div>
   </div>
 
   <!-- POMODORO -->
@@ -313,6 +359,53 @@
     </div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="day-detail" id="dayDetail"></div>
+  </section>
+
+  <!-- ƯU TIÊN (MA TRẬN EISENHOWER) -->
+  <section class="panel" id="panel-prio">
+    <div class="card">
+      <form class="task-form" id="taskForm">
+        <div class="tf-main">
+          <input id="taskName" placeholder="Việc cần làm…" maxlength="100" required>
+          <input id="taskDue" type="date" title="Hạn chót (tuỳ chọn)">
+          <button class="btn btn-primary" type="submit">+ Thêm</button>
+        </div>
+        <div class="tf-tags">
+          <button type="button" class="chip" id="chipUrgent">⚡ Khẩn cấp</button>
+          <button type="button" class="chip" id="chipImportant">⭐ Quan trọng</button>
+          <span class="tf-hint" id="taskHint"></span>
+        </div>
+      </form>
+      <div class="prio-insight" id="prioInsight"></div>
+    </div>
+
+    <div class="matrix" id="matrix">
+      <div class="ax"></div>
+      <div class="ax"><span data-edit="axU">⚡ Khẩn cấp</span></div>
+      <div class="ax"><span data-edit="axNU">🕊️ Không khẩn cấp</span></div>
+      <div class="ax ax-row"><span data-edit="axI">⭐ Quan trọng</span></div>
+      <div class="quad" data-q="1">
+        <div class="q-head"><span class="q-icon">🔥</span><div><div class="q-name" data-edit="q1">Làm ngay</div><div class="q-sub">Quan trọng · Khẩn cấp</div></div><span class="q-count"></span></div>
+        <div class="q-list"></div>
+      </div>
+      <div class="quad" data-q="2">
+        <div class="q-head"><span class="q-icon">📅</span><div><div class="q-name" data-edit="q2">Lên lịch</div><div class="q-sub">Quan trọng · Không khẩn cấp</div></div><span class="q-count"></span></div>
+        <div class="q-list"></div>
+      </div>
+      <div class="ax ax-row"><span data-edit="axNI">Không quan trọng</span></div>
+      <div class="quad" data-q="3">
+        <div class="q-head"><span class="q-icon">🤝</span><div><div class="q-name" data-edit="q3">Nhờ người khác</div><div class="q-sub">Không quan trọng · Khẩn cấp</div></div><span class="q-count"></span></div>
+        <div class="q-list"></div>
+      </div>
+      <div class="quad" data-q="4">
+        <div class="q-head"><span class="q-icon">🗑️</span><div><div class="q-name" data-edit="q4">Bỏ qua</div><div class="q-sub">Không quan trọng · Không khẩn cấp</div></div><span class="q-count"></span></div>
+        <div class="q-list"></div>
+      </div>
+    </div>
+    <div class="prio-foot">
+      <span class="prio-help">💡 Kéo-thả việc giữa các ô, hoặc bấm ⇄ để chuyển · Bấm vào tên việc để sửa</span>
+      <button class="btn btn-ghost btn-sm" id="clearDone">🧹 Xoá việc đã xong</button>
+    </div>
   </section>
 
   <footer data-edit="footer">Chúc bạn một ngày làm việc hiệu quả 🌿</footer>
@@ -479,7 +572,7 @@
     if (!confirm('Khôi phục toàn bộ chữ, màu sắc, thời gian và nhạc về mặc định? (Sự kiện của bạn vẫn được giữ nguyên)')) return;
     texts = {}; settings = structuredClone(DEFAULT_SETTINGS);
     store.del('texts'); store.del('settings');
-    applyTexts(); applyTheme(); renderSwatches(); renderMusicControls(); setMode(modeIdx); renderAll();
+    applyTexts(); applyTheme(); renderSwatches(); renderMusicControls(); setMode(modeIdx); renderAll(); renderTasks(); updateTaskHint();
     toast('Đã khôi phục mặc định');
   };
 
@@ -507,6 +600,7 @@
       el.textContent = txt(el.dataset.edit); updateTitle(); applyTheme();
     }
     if (el && el.dataset.edit.startsWith('mode') && editing) { renderSwatches(); renderMusicLinks(); }
+    if (el && /^q\d$/.test(el.dataset.edit)) { renderTasks(); updateTaskHint(); }
     if (e.target.closest?.('[data-ev-name]')) renderCal();
   });
   document.addEventListener('keydown', e => {
@@ -526,9 +620,7 @@
   /* ---------- Tabs ---------- */
   function showTab(name){
     $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
-    $('#panel-pomo').hidden = name !== 'pomo';
-    $('#panel-count').hidden = name !== 'count';
-    $('#panel-cal').hidden = name !== 'cal';
+    $$('.panel').forEach(p => p.hidden = p.id !== 'panel-' + name);
     store.set('tab', name);
   }
   $$('.tab').forEach(b => {
@@ -904,6 +996,161 @@
   $('#calNext').onclick = () => shiftMonth(1);
   $('#calToday').onclick = () => { const n = new Date(); calView.setFullYear(n.getFullYear(), n.getMonth(), 1); selDay = ymd(n); renderCal(); };
 
+  /* ---------- Ưu tiên: Ma trận Eisenhower ---------- */
+  // Ô 1: Quan trọng + Khẩn cấp · Ô 2: Quan trọng · Ô 3: Khẩn cấp · Ô 4: không cái nào
+  const QICON = { 1: '🔥', 2: '📅', 3: '🤝', 4: '🗑️' };
+  const QEMPTY = {
+    1: 'Không có việc gấp — tuyệt vời! 🎉',
+    2: 'Việc quan trọng nhưng chưa gấp: học tập, sức khoẻ, kế hoạch dài hạn… Hãy đặt ngày cụ thể để làm.',
+    3: 'Việc gấp nhưng ít quan trọng: tin nhắn, cuộc gọi, việc vặt… Nhờ người khác hoặc làm thật nhanh.',
+    4: 'Việc không cần thiết — tốt nhất là để trống ô này.',
+  };
+  let tasks = store.get('tasks', []);
+  let fUrgent = false, fImportant = true;
+  const saveTasks = () => store.set('tasks', tasks);
+  const qOf = (urgent, important) => important ? (urgent ? 1 : 2) : (urgent ? 3 : 4);
+  const qName = q => esc(txt('q' + q));
+  const shortDate = s => s.split('-').reverse().slice(0, 2).join('/');
+  const taskSort = (a, b) => (a.done - b.done) || (a.due || '9999').localeCompare(b.due || '9999') || a.id - b.id;
+
+  function dueInfo(t){
+    if (!t.due) return null;
+    const d = daysLeft(t.due);
+    if (t.done) return [`📌 ${shortDate(t.due)}`, ''];
+    if (d < 0) return [`📌 Quá hạn ${-d} ngày`, 'over'];
+    if (d === 0) return ['📌 Hạn hôm nay', 'soon'];
+    if (d === 1) return ['📌 Hạn ngày mai', 'soon'];
+    return [`📌 ${shortDate(t.due)} · còn ${d} ngày`, ''];
+  }
+
+  function taskHTML(t){
+    const due = dueInfo(t);
+    const moves = [1, 2, 3, 4].filter(q => q !== t.q).map(q => `<option value="${q}">→ ${QICON[q]} ${qName(q)}</option>`).join('');
+    return `<div class="task ${t.done ? 'done' : ''}" draggable="true" data-tid="${t.id}">
+      <input type="checkbox" class="t-chk" ${t.done ? 'checked' : ''} title="Đánh dấu đã xong">
+      <div class="t-body">
+        <div class="t-title" title="Bấm để sửa">${esc(t.title)}</div>
+        ${due ? `<span class="t-due ${due[1]}">${due[0]}</span>` : ''}
+      </div>
+      <select class="t-move" title="Chuyển sang ô khác"><option value="" selected hidden>⇄</option>${moves}</select>
+      <button class="del" data-tdel title="Xoá">✕</button>
+    </div>`;
+  }
+
+  function renderTasks(){
+    [1, 2, 3, 4].forEach(q => {
+      const box = $(`.quad[data-q="${q}"]`), list = tasks.filter(t => t.q === q).sort(taskSort);
+      const open = list.filter(t => !t.done).length;
+      box.querySelector('.q-count').textContent = `${open} việc`;
+      box.querySelector('.q-list').innerHTML = list.length ? list.map(taskHTML).join('') : `<div class="q-empty">${QEMPTY[q]}</div>`;
+    });
+    renderInsight();
+    $('#clearDone').hidden = !tasks.some(t => t.done);
+  }
+
+  // Gợi ý dựa trên nghiên cứu: người ta hay chọn việc gấp thay vì việc quan trọng
+  function renderInsight(){
+    const open = tasks.filter(t => !t.done), msgs = [];
+    const overdue = open.filter(t => t.due && daysLeft(t.due) < 0).length;
+    if (overdue) msgs.push(`⏰ Có <b>${overdue}</b> việc đã quá hạn — xử lý ngay hoặc đặt hạn mới.`);
+    const soon = open.filter(t => t.q === 2 && t.due && daysLeft(t.due) >= 0 && daysLeft(t.due) <= 1).length;
+    if (soon) msgs.push(`⚡ <b>${soon}</b> việc ở ô "${qName(2)}" sắp đến hạn — nên chuyển sang "${qName(1)}".`);
+    const q1 = open.filter(t => t.q === 1).length, q2 = open.filter(t => t.q === 2).length;
+    if (q1 > 5) msgs.push(`🔥 Ô "${qName(1)}" đang có <b>${q1}</b> việc. Quá nhiều việc gấp thường là do việc quan trọng không được lên lịch từ sớm.`);
+    else if (open.length && !q2) msgs.push(`📅 Ô "${qName(2)}" đang trống. Đây là ô tạo ra giá trị lâu dài — hãy thêm ít nhất 1 việc.`);
+    if (!msgs.length) msgs.push(`💡 Con người có xu hướng chọn việc gấp hơn việc quan trọng. Hãy dành phần lớn thời gian cho ô "${qName(2)}".`);
+    $('#prioInsight').innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+  }
+
+  function updateTaskHint(){
+    $('#chipUrgent').setAttribute('aria-pressed', fUrgent);
+    $('#chipImportant').setAttribute('aria-pressed', fImportant);
+    const q = qOf(fUrgent, fImportant), due = $('#taskDue').value;
+    let h = `→ Vào ô ${QICON[q]} <b>${qName(q)}</b>`;
+    if (due && !fUrgent && daysLeft(due) <= 1) h += ' · hạn rất gần, có thể bật ⚡ Khẩn cấp';
+    $('#taskHint').innerHTML = h;
+  }
+  $('#chipUrgent').onclick = () => { fUrgent = !fUrgent; updateTaskHint(); };
+  $('#chipImportant').onclick = () => { fImportant = !fImportant; updateTaskHint(); };
+  $('#taskDue').oninput = updateTaskHint;
+  $('#taskForm').onsubmit = e => {
+    e.preventDefault();
+    const title = $('#taskName').value.trim();
+    if (!title) return;
+    const t = { id: Date.now(), title, q: qOf(fUrgent, fImportant), done: false };
+    if ($('#taskDue').value) t.due = $('#taskDue').value;
+    tasks.push(t); saveTasks(); renderTasks();
+    $('#taskName').value = ''; $('#taskDue').value = ''; updateTaskHint();
+    $('#taskName').focus();
+    toast(`Đã thêm vào ô ${QICON[t.q]} ${txt('q' + t.q)}`);
+  };
+
+  const matrix = $('#matrix');
+  const taskOf = el => tasks.find(t => t.id === +el.closest('.task')?.dataset.tid);
+  const moveTask = (t, q) => { if (t && t.q !== q) { t.q = q; saveTasks(); renderTasks(); toast(`Đã chuyển sang ${QICON[q]} ${txt('q' + q)}`); } };
+
+  matrix.addEventListener('change', e => {
+    const t = taskOf(e.target);
+    if (!t) return;
+    if (e.target.matches('.t-chk')) { t.done = e.target.checked; saveTasks(); renderTasks(); if (t.done) toast('✅ Hoàn thành!'); }
+    if (e.target.matches('.t-move') && e.target.value) moveTask(t, +e.target.value);
+  });
+  matrix.addEventListener('click', e => {
+    if (e.target.closest('[data-tdel]')) {
+      const t = taskOf(e.target);
+      if (!t || (!t.done && !confirm(`Xoá việc "${t.title}"?`))) return;
+      tasks = tasks.filter(x => x !== t); saveTasks(); renderTasks();
+      return;
+    }
+    const title = e.target.closest('.t-title');
+    if (title && !title.isContentEditable) {
+      title.closest('.task').draggable = false;
+      title.setAttribute('contenteditable', 'true');
+      title.focus();
+      getSelection().selectAllChildren(title);
+    }
+  });
+  matrix.addEventListener('focusout', e => {
+    const title = e.target.closest?.('.t-title[contenteditable]');
+    if (!title) return;
+    const t = taskOf(title), v = title.textContent.trim();
+    if (t && v) t.title = v;
+    saveTasks(); renderTasks();
+  });
+
+  // Kéo-thả giữa các ô
+  let dragId = null;
+  matrix.addEventListener('dragstart', e => {
+    const el = e.target.closest?.('.task');
+    if (!el) return;
+    dragId = +el.dataset.tid; el.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(dragId));
+  });
+  matrix.addEventListener('dragend', e => { e.target.closest?.('.task')?.classList.remove('dragging'); $$('.quad.over').forEach(q => q.classList.remove('over')); });
+  matrix.addEventListener('dragover', e => {
+    const quad = e.target.closest('.quad');
+    if (!quad || dragId == null) return;
+    e.preventDefault();
+    $$('.quad.over').forEach(q => q !== quad && q.classList.remove('over'));
+    quad.classList.add('over');
+  });
+  matrix.addEventListener('drop', e => {
+    const quad = e.target.closest('.quad');
+    if (!quad || dragId == null) return;
+    e.preventDefault();
+    quad.classList.remove('over');
+    moveTask(tasks.find(t => t.id === dragId), +quad.dataset.q);
+    dragId = null;
+  });
+
+  $('#clearDone').onclick = () => {
+    const n = tasks.filter(t => t.done).length;
+    if (!n || !confirm(`Xoá ${n} việc đã xong?`)) return;
+    tasks = tasks.filter(t => !t.done); saveTasks(); renderTasks();
+    toast(`Đã xoá ${n} việc đã xong`);
+  };
+
   /* ---------- Khởi động ---------- */
   const renderToday = () => $('#today').textContent = 'Hôm nay: ' + fmtDate(new Date());
   const renderAll = () => { renderHero(); renderList(); renderCal(); };
@@ -913,10 +1160,11 @@
   setMode(0);
   showTab(store.get('tab', 'count'));
   renderAll();
+  renderTasks(); updateTaskHint();
   setInterval(renderHero, 1000);
   let lastDay = new Date().getDate();
   setInterval(() => {
-    if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderCal(); }
+    if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderCal(); renderTasks(); }
     if (!editing) renderList(); // cập nhật "Còn X giờ Y phút" cho sự kiện hôm nay
   }, 60000);
 })();
