@@ -69,6 +69,27 @@
   #startBtn{min-width:150px}
   .sessions{margin-top:22px;color:var(--muted);font-size:14px}
 
+  /* Nhạc & âm thanh */
+  .music{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:left}
+  .music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .music-head .section-title{margin:0}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;margin:0}
+  .chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+  .music-body{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+  .player{aspect-ratio:16/9;background:var(--soft);border-radius:14px;overflow:hidden}
+  .player iframe{width:100%;height:100%;display:block;border:0}
+  .player-msg{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:1em}
+  .link-row{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+  .link-row .ln{font-size:13px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .link-row.cur .ln{color:var(--accent)}
+  .link-row.cur .ln::before{content:'▶ '}
+  .link-row input{padding:8px 10px;font-size:13px}
+  .link-row input.bad{border-color:#d9534f}
+  .vol{margin-top:12px}
+  .vol label{display:flex;justify-content:space-between;margin-bottom:2px}
+  .vol-row{display:flex;gap:10px;align-items:center}
+  input[type=range]{padding:0;border:0;height:24px;background:transparent;accent-color:var(--accent);box-shadow:none !important;cursor:pointer}
+
   /* Đếm ngược */
   .hero{text-align:center;padding:32px 24px;margin-bottom:20px;background:linear-gradient(160deg,#fff 0%,color-mix(in srgb,var(--accent) 7%,white) 100%)}
   .hero-emoji{font-size:44px;line-height:1}
@@ -148,6 +169,8 @@
     .day .ld{font-size:9px;top:5px;right:4px}
     .day .evs{font-size:11px;letter-spacing:0}
     .tab{font-size:13px;padding:11px 4px}
+    .music-body{grid-template-columns:1fr}
+    .link-row{grid-template-columns:1fr;gap:4px}
   }
 </style>
 </head>
@@ -210,6 +233,34 @@
       <button class="btn btn-ghost" id="resetBtn">Đặt lại</button>
     </div>
     <div class="sessions" id="sessions"></div>
+
+    <div class="music">
+      <div class="music-head">
+        <div class="section-title">🎵 Nhạc & âm thanh</div>
+        <label class="chk"><input type="checkbox" id="musicAuto"> Tự phát nhạc khi bấm Bắt đầu</label>
+      </div>
+      <div class="music-body">
+        <div>
+          <div class="player"><div id="ytPlayer"></div></div>
+          <div class="player-msg" id="playerMsg">Đang tải trình phát YouTube…</div>
+        </div>
+        <div>
+          <label>Link YouTube cho từng chế độ</label>
+          <div id="musicLinks"></div>
+          <div class="vol">
+            <label for="musicVol"><span>🎵 Âm lượng nhạc</span><span id="musicVolVal"></span></label>
+            <input type="range" id="musicVol" min="0" max="100">
+          </div>
+          <div class="vol">
+            <label for="bellVol"><span>🔔 Âm lượng chuông</span><span id="bellVolVal"></span></label>
+            <div class="vol-row">
+              <input type="range" id="bellVol" min="0" max="100">
+              <button class="btn btn-ghost btn-sm" id="testBell" style="white-space:nowrap">Thử chuông</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ĐẾM NGƯỢC -->
@@ -351,11 +402,19 @@
   const DEFAULTS = {};
   $$('[data-edit]').forEach(el => DEFAULTS[el.dataset.edit] = el.textContent);
   $$('.mode').forEach(m => DEFAULTS['label' + m.dataset.i] = m.dataset.label);
-  const DEFAULT_SETTINGS = { accent: '#ad594e', bg: '#faf7f2', minutes: [25, 5, 15] };
+  const DEFAULT_SETTINGS = {
+    accent: '#ad594e', bg: '#faf7f2', minutes: [25, 5, 15],
+    music: [
+      'https://www.youtube.com/watch?v=lTRiuFIWV54', // 1 A.M Study Session – Lofi Girl
+      'https://www.youtube.com/watch?v=n61ULEU7CO0', // Best of lofi hip hop 2021 – Lofi Girl
+      'https://www.youtube.com/watch?v=tRsQsTMvPNg', // Claude FM
+    ],
+    musicAuto: true, musicVol: 40, bellVol: 70,
+  };
   const ACCENTS = ['#ad594e', '#d08a3a', '#5b8a72', '#4f7cac', '#8a6bb0', '#c0587e'];
   const BGS = ['#faf7f2', '#ffffff', '#f2f7f4', '#f1f5fb', '#f7f3fa', '#fdf6ee'];
   let texts = store.get('texts', {});
-  let settings = { ...DEFAULT_SETTINGS, ...store.get('settings', {}) };
+  let settings = structuredClone({ ...DEFAULT_SETTINGS, ...store.get('settings', {}) });
   const txt = k => texts[k] ?? DEFAULTS[k];
 
   function applyTexts(){
@@ -403,10 +462,10 @@
   $('#editBtn').onclick = () => setEditing(!editing);
   $('#doneBtn').onclick = () => setEditing(false);
   $('#resetBtnAll').onclick = () => {
-    if (!confirm('Khôi phục toàn bộ chữ, màu sắc và thời gian về mặc định? (Sự kiện của bạn vẫn được giữ nguyên)')) return;
+    if (!confirm('Khôi phục toàn bộ chữ, màu sắc, thời gian và nhạc về mặc định? (Sự kiện của bạn vẫn được giữ nguyên)')) return;
     texts = {}; settings = structuredClone(DEFAULT_SETTINGS);
     store.del('texts'); store.del('settings');
-    applyTexts(); applyTheme(); renderSwatches(); setMode(modeIdx); renderAll();
+    applyTexts(); applyTheme(); renderSwatches(); renderMusicControls(); setMode(modeIdx); renderAll();
     toast('Đã khôi phục mặc định');
   };
 
@@ -433,7 +492,7 @@
       delete texts[el.dataset.edit]; store.set('texts', texts);
       el.textContent = txt(el.dataset.edit); updateTitle(); applyTheme();
     }
-    if (el && el.dataset.edit.startsWith('mode') && editing) renderSwatches();
+    if (el && el.dataset.edit.startsWith('mode') && editing) { renderSwatches(); renderMusicLinks(); }
     if (e.target.closest?.('[data-ev-name]')) renderCal();
   });
   document.addEventListener('keydown', e => {
@@ -470,16 +529,147 @@
     $('#sessions').textContent = done ? `🍅 Đã hoàn thành ${done} phiên tập trung` : '';
     document.title = timer ? `${$('#clock').textContent} · ${txt('brand')}` : txt('brand');
   };
-  const stop = () => { clearInterval(timer); timer = null; $('#startBtn').textContent = 'Bắt đầu'; renderClock(); };
-  const beep = () => {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [0, .25, .5].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
-        g.gain.setValueAtTime(.2, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + .2);
-        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .2); });
-    } catch {}
+  const stop = () => {
+    clearInterval(timer); timer = null;
+    $('#startBtn').textContent = 'Bắt đầu'; renderClock();
+    if (settings.musicAuto) musicPause();
   };
+
+  /* Chuông: tổng hợp tiếng chuông bằng Web Audio (không cần file âm thanh) */
+  let actx = null;
+  const audioCtx = () => {
+    try {
+      actx ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+    } catch {}
+    return actx;
+  };
+  function ring(times = 3){
+    const ctx = audioCtx(), vol = settings.bellVol / 100;
+    if (!ctx || !vol) return;
+    const master = ctx.createGain();
+    master.gain.value = vol * 0.6;
+    master.connect(ctx.destination);
+    for (let n = 0; n < times; n++) {
+      const t0 = ctx.currentTime + 0.05 + n * 1.2;
+      // Các hoạ âm không đều tạo nên âm sắc "chuông"
+      [[1, 1, 2.6], [2, .55, 1.8], [2.76, .4, 1.4], [5.4, .22, .9], [8.93, .12, .6]].forEach(([ratio, amp, decay]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = 659 * ratio;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(amp, t0 + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+        o.connect(g); g.connect(master);
+        o.start(t0); o.stop(t0 + decay + 0.05);
+      });
+    }
+  }
+
+  /* Nhạc YouTube cho từng chế độ */
+  let yt = null, ytReady = false, loadedUrl = null;
+  const parseYT = raw => {
+    const url = (raw || '').trim();
+    if (!url) return null;
+    if (/^[\w-]{11}$/.test(url)) return { videoId: url };
+    try {
+      const u = new URL(url), list = u.searchParams.get('list');
+      let id = u.searchParams.get('v');
+      if (!id && u.hostname.endsWith('youtu.be')) id = u.pathname.split('/')[1];
+      if (!id) { const m = u.pathname.match(/\/(embed|live|shorts|v)\/([\w-]{11})/); if (m) id = m[2]; }
+      if (id && /^[\w-]{11}$/.test(id)) return { videoId: id };
+      if (list) return { list };
+    } catch {}
+    return null;
+  };
+  const playerMsg = t => $('#playerMsg').textContent = t;
+  function musicLoad(play){
+    if (!ytReady) return;
+    const url = settings.music[modeIdx], src = parseYT(url);
+    loadedUrl = url;
+    if (!src) { yt.stopVideo(); playerMsg(url ? '⚠️ Link YouTube không hợp lệ' : `Chưa có nhạc cho "${txt('mode' + modeIdx)}"`); return; }
+    playerMsg(`Nhạc cho "${txt('mode' + modeIdx)}"`);
+    const how = play ? 'load' : 'cue';
+    if (src.videoId) yt[how + 'VideoById']({ videoId: src.videoId });
+    else yt[how + 'Playlist']({ listType: 'playlist', list: src.list });
+  }
+  function musicPlay(){
+    if (!ytReady) return;
+    if (loadedUrl !== settings.music[modeIdx]) musicLoad(true);
+    else yt.playVideo();
+  }
+  function musicPause(){ if (ytReady) yt.pauseVideo(); }
+
+  const YT_ERRORS = {
+    2: '⚠️ Link video không hợp lệ',
+    5: '⚠️ Trình duyệt không phát được video này',
+    100: '⚠️ Video không tồn tại hoặc đã bị ẩn',
+    101: '⚠️ Video này không phát được ở đây (bị chặn nhúng hoặc đã ngừng) — hãy dán link khác',
+    150: '⚠️ Video này không phát được ở đây (bị chặn nhúng hoặc đã ngừng) — hãy dán link khác',
+    153: location.protocol === 'file:'
+      ? '⚠️ YouTube không phát khi mở file trực tiếp — hãy mở trang trên Vercel'
+      : '⚠️ Lỗi cấu hình trình phát YouTube',
+  };
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('ytPlayer', {
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          yt.setVolume(settings.musicVol);
+          musicLoad(!!timer && settings.musicAuto);
+        },
+        onStateChange: e => {
+          // Hết bài mà phiên vẫn đang chạy → phát lại từ đầu
+          if (e.data === YT.PlayerState.ENDED && timer && settings.musicAuto) {
+            if (parseYT(loadedUrl)?.list) yt.playVideoAt(0); else { yt.seekTo(0); yt.playVideo(); }
+          }
+        },
+        onError: e => playerMsg(YT_ERRORS[e.data] || `⚠️ Lỗi YouTube (${e.data})`),
+      },
+    });
+  };
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  ytScript.onerror = () => playerMsg('⚠️ Không tải được YouTube — kiểm tra kết nối mạng');
+  document.head.append(ytScript);
+
+  function renderMusicLinks(){
+    $('#musicLinks').innerHTML = [0, 1, 2].map(i => `
+      <div class="link-row ${i === modeIdx ? 'cur' : ''}">
+        <span class="ln" title="${esc(txt('mode' + i))}">${esc(txt('mode' + i))}</span>
+        <input type="url" data-music="${i}" value="${esc(settings.music[i] || '')}" placeholder="Dán link YouTube…" class="${settings.music[i] && !parseYT(settings.music[i]) ? 'bad' : ''}">
+      </div>`).join('');
+  }
+  function renderMusicControls(){
+    $('#musicAuto').checked = settings.musicAuto;
+    $('#musicVol').value = settings.musicVol; $('#musicVolVal').textContent = settings.musicVol + '%';
+    $('#bellVol').value = settings.bellVol; $('#bellVolVal').textContent = settings.bellVol + '%';
+    renderMusicLinks();
+  }
+  $('#musicLinks').onchange = e => {
+    const inp = e.target.closest('[data-music]');
+    if (!inp) return;
+    const i = +inp.dataset.music, url = inp.value.trim();
+    const ok = !url || parseYT(url);
+    inp.classList.toggle('bad', !ok);
+    if (!ok) return toast('⚠️ Link YouTube không hợp lệ');
+    settings.music[i] = url; saveSettings();
+    if (i === modeIdx) { if (timer && settings.musicAuto) musicLoad(true); else musicLoad(false); }
+    toast(url ? `🎵 Đã lưu nhạc cho "${txt('mode' + i)}"` : `Đã xoá nhạc của "${txt('mode' + i)}"`);
+  };
+  $('#musicAuto').onchange = e => {
+    settings.musicAuto = e.target.checked; saveSettings();
+    if (settings.musicAuto && timer) musicPlay();
+  };
+  $('#musicVol').oninput = e => {
+    settings.musicVol = +e.target.value; $('#musicVolVal').textContent = settings.musicVol + '%';
+    if (ytReady) { yt.setVolume(settings.musicVol); if (settings.musicVol > 0) yt.unMute(); }
+  };
+  $('#bellVol').oninput = e => { settings.bellVol = +e.target.value; $('#bellVolVal').textContent = settings.bellVol + '%'; };
+  $('#musicVol').onchange = $('#bellVol').onchange = saveSettings;
+  $('#testBell').onclick = () => ring(1);
+
   function setMode(i){
     modeIdx = i;
     $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
@@ -487,21 +677,23 @@
     const lbl = $('#pomoLabel');
     lbl.dataset.edit = 'label' + i; lbl.textContent = txt('label' + i);
     if (editing) lbl.setAttribute('contenteditable', 'true');
-    renderClock();
+    renderClock(); renderMusicLinks(); musicLoad(false);
   }
   $('#startBtn').onclick = () => {
     if (timer) return stop();
+    audioCtx(); // mở khoá âm thanh ngay khi người dùng bấm, để chuông kêu được lúc hết giờ
     const end = Date.now() + left * 1000;
     $('#startBtn').textContent = 'Tạm dừng';
     timer = setInterval(() => {
       left = Math.max(0, Math.round((end - Date.now()) / 1000));
       renderClock();
       if (left === 0) {
-        stop(); beep();
+        stop(); ring(3);
         if (modeIdx === 0) { done++; store.set('pomoDone', done); }
-        toast('⏰ Hết giờ!'); left = total; renderClock();
+        toast(`🔔 Hết giờ "${txt('mode' + modeIdx)}"!`); left = total; renderClock();
       }
     }, 250);
+    if (settings.musicAuto) musicPlay();
   };
   $('#resetBtn').onclick = () => { stop(); left = total; renderClock(); };
   $$('.mode').forEach(b => {
@@ -676,6 +868,7 @@
   const renderAll = () => { renderHero(); renderList(); renderCal(); };
 
   applyTexts(); applyTheme(); renderToday();
+  renderMusicControls();
   setMode(0);
   showTab(store.get('tab', 'count'));
   renderAll();
