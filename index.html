@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro TTG</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --soft:#f3eee6; --line:#ece5da;
+    --text:#2f2a26; --muted:#8a8178;
+    --accent:#ad594e; --accent-soft:color-mix(in srgb, var(--accent) 14%, white);
+    --green:#5b8a72; --green-soft:#e2efe7;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;display:flex;justify-content:center;padding:32px 16px 48px;transition:background .3s}
+  .app{width:100%;max-width:760px}
+  [hidden]{display:none !important}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-emoji{font-size:30px;line-height:1}
+  .brand-name{font-weight:800;font-size:21px}
+  .brand-sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .head-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .today-text{color:var(--muted);font-size:14px}
+
+  .btn{border:0;border-radius:12px;padding:13px 26px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{background:var(--soft);color:var(--text)}
+  .btn-ghost:hover{background:var(--line)}
+  .btn-sm{padding:9px 14px;font-size:13px;border-radius:10px}
+
+  /* Thanh chỉnh sửa */
+  .edit-bar{background:#fffaf0;border:1.5px dashed var(--accent);border-radius:16px;padding:16px 18px;margin-bottom:20px}
+  .edit-bar p{margin:0 0 14px;font-size:14px}
+  .edit-grid{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-end}
+  .edit-grid .grp label{margin-bottom:8px}
+  .swatches{display:flex;gap:6px;align-items:center}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+  .sw.on{box-shadow:0 0 0 2px var(--text)}
+  input[type=color]{width:34px;height:30px;padding:2px;border-radius:8px;cursor:pointer}
+  .mins{display:flex;gap:8px}
+  .mins input{width:64px;padding:7px 8px;text-align:center}
+  .mins span{display:block;font-size:11px;color:var(--muted);text-align:center;margin-top:3px}
+  .editing [data-edit],.editing [data-ev-name]{outline:1.5px dashed var(--accent);outline-offset:3px;border-radius:4px;cursor:text;min-width:20px}
+  .editing [data-edit]:focus,.editing [data-ev-name]:focus{outline-style:solid;background:var(--accent-soft)}
+
+  .tabs{display:flex;gap:4px;padding:5px;background:var(--soft);border-radius:14px;margin-bottom:20px}
+  .tab{flex:1;text-align:center;padding:12px 8px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:.2s;user-select:none}
+  .tab[aria-selected=true]{background:var(--card);color:var(--text);box-shadow:0 1px 6px #0000000f}
+  .editing .tab{user-select:text}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 40px #00000008;padding:28px}
+
+  /* Pomodoro */
+  .pomo{text-align:center}
+  .modes{display:inline-flex;gap:4px;padding:5px;background:var(--soft);border-radius:12px;flex-wrap:wrap;justify-content:center}
+  .mode{padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
+  .mode[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 5px #0000000f}
+  .clock{font-size:clamp(64px,18vw,112px);font-weight:700;letter-spacing:-2px;margin:28px 0 8px;font-variant-numeric:tabular-nums;color:var(--accent)}
+  .pomo-label{color:var(--muted);margin-bottom:24px;display:inline-block}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  #startBtn{min-width:150px}
+  .sessions{margin-top:22px;color:var(--muted);font-size:14px}
+
+  /* Đếm ngược */
+  .hero{text-align:center;padding:32px 24px;margin-bottom:20px;background:linear-gradient(160deg,#fff 0%,color-mix(in srgb,var(--accent) 7%,white) 100%)}
+  .hero-emoji{font-size:44px;line-height:1}
+  .hero-title{font-size:20px;font-weight:700;margin:10px 0 2px}
+  .hero-date{color:var(--muted);font-size:14px}
+  .units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+  .unit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px}
+  .unit b{display:block;font-size:clamp(26px,7vw,40px);font-variant-numeric:tabular-nums;color:var(--accent)}
+  .unit small{color:var(--muted);font-size:12px}
+  .empty{color:var(--muted);text-align:center;padding:20px 0}
+
+  form.add{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:20px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input,select{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);outline:none}
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  select.emoji{width:68px;text-align:center}
+
+  .list{display:grid;gap:12px}
+  .item{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;transition:.15s}
+  .item:hover{border-color:#ddd2c3}
+  .item.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .item .em{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--soft);border-radius:12px;flex-shrink:0}
+  .item .info{flex:1;min-width:0}
+  .item .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .editing .item .name{white-space:normal}
+  .item .date{color:var(--muted);font-size:13px;margin-top:2px}
+  .item .date input{width:auto;padding:5px 8px;font-size:13px;margin-top:4px}
+  .badge{font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
+  .badge.is-today{background:var(--green-soft);color:var(--green)}
+  .badge.past{background:var(--soft);color:var(--muted)}
+  .del{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:6px;border-radius:8px;line-height:1}
+  .del:hover{background:var(--soft);color:var(--accent)}
+  .section-title{font-size:14px;font-weight:700;color:var(--muted);margin:4px 0 12px;text-transform:uppercase;letter-spacing:.5px;display:inline-block}
+
+  /* Lịch */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .cal-title{font-size:20px;font-weight:700}
+  .cal-nav{display:flex;gap:6px}
+  .icon-btn{border:0;background:var(--soft);width:38px;height:38px;border-radius:10px;font-size:18px;cursor:pointer;color:var(--text)}
+  .icon-btn:hover{background:var(--line)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .wd{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+  .wd.sun{color:var(--accent)}
+  .day{position:relative;border:1px solid transparent;background:var(--soft);border-radius:12px;min-height:72px;padding:7px 6px 6px;
+    display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;font:inherit;color:var(--text);text-align:left;transition:.15s}
+  .day:hover{border-color:#ddd2c3}
+  .day.out{opacity:.4}
+  .day .sd{font-weight:700;font-size:15px}
+  .day.sun .sd{color:var(--accent)}
+  .day .ld{position:absolute;top:8px;right:7px;font-size:10.5px;color:var(--muted)}
+  .day .ld.hl{color:var(--accent);font-weight:700}
+  .day .evs{margin-top:auto;font-size:14px;line-height:1;letter-spacing:1px}
+  .day.is-today{background:var(--accent);color:#fff}
+  .day.is-today .sd,.day.is-today .ld{color:#fff}
+  .day.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .day-detail{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .dd-title{font-weight:700;font-size:17px}
+  .dd-lunar{color:var(--muted);font-size:14px;margin:3px 0 14px}
+  .dd-list{display:grid;gap:8px;margin-bottom:14px}
+  .dd-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border-radius:12px;cursor:pointer}
+  .dd-item .n{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  form.quick{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;transition:.3s;opacity:0;z-index:9}
+  .toast.show{transform:translateX(-50%);opacity:1}
+
+  @media (max-width:560px){
+    .card{padding:18px}
+    form.add{grid-template-columns:auto 1fr}
+    form.add .f-date,form.add .btn{grid-column:1 / -1}
+    .units{gap:6px}
+    .cal-grid{gap:3px}
+    .day{min-height:54px;padding:5px 4px;border-radius:9px}
+    .day .sd{font-size:13px}
+    .day .ld{font-size:9px;top:5px;right:4px}
+    .day .evs{font-size:11px;letter-spacing:0}
+    .tab{font-size:13px;padding:11px 4px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="brand-emoji" data-edit="brandEmoji">🍅</span>
+      <div>
+        <div class="brand-name" data-edit="brand">Pomodoro TTG</div>
+        <div class="brand-sub" data-edit="slogan">Tập trung · Nghỉ ngơi · Đếm ngày</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="today-text" id="today"></span>
+      <button class="btn btn-ghost btn-sm" id="editBtn">✏️ Chỉnh sửa</button>
+    </div>
+  </header>
+
+  <!-- THANH CHỈNH SỬA -->
+  <div class="edit-bar" id="editBar" hidden>
+    <p>✏️ <b>Chế độ chỉnh sửa:</b> bấm vào chữ có <u>viền nét đứt</u> để sửa trực tiếp. Mọi thay đổi được lưu tự động.</p>
+    <div class="edit-grid">
+      <div class="grp">
+        <label>Màu chủ đạo</label>
+        <div class="swatches" id="accentSw"></div>
+      </div>
+      <div class="grp">
+        <label>Màu nền</label>
+        <div class="swatches" id="bgSw"></div>
+      </div>
+      <div class="grp">
+        <label>Thời gian Pomodoro (phút)</label>
+        <div class="mins" id="minsBox"></div>
+      </div>
+      <div class="grp" style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" id="resetBtnAll">↺ Khôi phục mặc định</button>
+        <button class="btn btn-primary btn-sm" id="doneBtn">✅ Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <div class="tab" role="tab" tabindex="0" data-tab="pomo">⏱️ <span data-edit="tab1">Pomodoro</span></div>
+    <div class="tab" role="tab" tabindex="0" data-tab="count">📅 <span data-edit="tab2">Đếm ngược ngày</span></div>
+    <div class="tab" role="tab" tabindex="0" data-tab="cal">🗓️ <span data-edit="tab3">Lịch</span></div>
+  </div>
+
+  <!-- POMODORO -->
+  <section class="panel card pomo" id="panel-pomo">
+    <div class="modes">
+      <div class="mode" role="button" tabindex="0" data-i="0" data-label="Tập trung làm việc"><span data-edit="mode0">Tập trung</span></div>
+      <div class="mode" role="button" tabindex="0" data-i="1" data-label="Nghỉ ngắn, thư giãn nhé"><span data-edit="mode1">Nghỉ ngắn</span></div>
+      <div class="mode" role="button" tabindex="0" data-i="2" data-label="Nghỉ dài, đi lại một chút"><span data-edit="mode2">Nghỉ dài</span></div>
+    </div>
+    <div class="clock" id="clock">25:00</div>
+    <div><span class="pomo-label" id="pomoLabel"></span></div>
+    <div class="row">
+      <button class="btn btn-primary" id="startBtn">Bắt đầu</button>
+      <button class="btn btn-ghost" id="resetBtn">Đặt lại</button>
+    </div>
+    <div class="sessions" id="sessions"></div>
+  </section>
+
+  <!-- ĐẾM NGƯỢC -->
+  <section class="panel" id="panel-count">
+    <div class="card hero" id="hero"></div>
+    <div class="card">
+      <form class="add" id="addForm">
+        <div>
+          <label for="emoji">Biểu tượng</label>
+          <select id="emoji" class="emoji"></select>
+        </div>
+        <div>
+          <label for="name">Tên sự kiện</label>
+          <input id="name" placeholder="VD: Sinh nhật, Tết, Kỳ thi…" maxlength="60" required>
+        </div>
+        <div class="f-date">
+          <label for="date">Ngày</label>
+          <input id="date" type="date" required>
+        </div>
+        <button class="btn btn-primary" type="submit">+ Thêm</button>
+      </form>
+      <div class="section-title" data-edit="listTitle">Sự kiện của bạn</div>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+
+  <!-- LỊCH -->
+  <section class="panel card" id="panel-cal">
+    <div class="cal-head">
+      <div class="cal-title" id="calTitle"></div>
+      <div class="cal-nav">
+        <button class="icon-btn" id="calPrev" title="Tháng trước">‹</button>
+        <button class="btn btn-ghost btn-sm" id="calToday">Hôm nay</button>
+        <button class="icon-btn" id="calNext" title="Tháng sau">›</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="day-detail" id="dayDetail"></div>
+  </section>
+
+  <footer data-edit="footer">Chúc bạn một ngày làm việc hiệu quả 🌿</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k){ try { localStorage.removeItem(k); } catch {} }
+  };
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
+  const pad = n => String(n).padStart(2, '0');
+  const fmtDate = d => d.toLocaleDateString('vi-VN', { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const EMOJIS = ['🎉','🎂','✈️','📚','💼','❤️','🎄','🧧','🏖️','🎓','⭐','🏥','⚽','🍜'];
+  const emojiOptions = EMOJIS.map(e => `<option>${e}</option>`).join('');
+
+  /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
+  const INT = Math.floor, TZ = 7, PI = Math.PI;
+  function jdFromDate(dd, mm, yy){
+    const a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+    let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+  function newMoonDay(k){
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    let jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    const deltat = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+                           : -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return INT(jd1 + C1 - deltat + 0.5 + TZ / 24);
+  }
+  function sunLongitude(dayNumber){
+    const jdn = dayNumber - 0.5 - TZ / 24;
+    const T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = PI / 180;
+    const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    let L = (L0 + DL) * dr;
+    L -= PI * 2 * INT(L / (PI * 2));
+    return INT(L / PI * 6);
+  }
+  function lunarMonth11(yy){
+    const k = INT((jdFromDate(31, 12, yy) - 2415021) / 29.530588853);
+    const nm = newMoonDay(k);
+    return sunLongitude(nm) >= 9 ? newMoonDay(k - 1) : nm;
+  }
+  function leapMonthOffset(a11){
+    const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    let last, i = 1, arc = sunLongitude(newMoonDay(k + i));
+    do { last = arc; i++; arc = sunLongitude(newMoonDay(k + i)); } while (arc !== last && i < 14);
+    return i - 1;
+  }
+  const lunarCache = {};
+  function toLunar(d){
+    const key = ymd(d);
+    if (lunarCache[key]) return lunarCache[key];
+    const dd = d.getDate(), mm = d.getMonth() + 1, yy = d.getFullYear();
+    const dayNumber = jdFromDate(dd, mm, yy);
+    const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+    let monthStart = newMoonDay(k + 1);
+    if (monthStart > dayNumber) monthStart = newMoonDay(k);
+    let a11 = lunarMonth11(yy), b11 = a11, year;
+    if (a11 >= monthStart) { year = yy; a11 = lunarMonth11(yy - 1); }
+    else { year = yy + 1; b11 = lunarMonth11(yy + 1); }
+    const day = dayNumber - monthStart + 1, diff = INT((monthStart - a11) / 29);
+    let leap = false, month = diff + 11;
+    if (b11 - a11 > 365) {
+      const lm = leapMonthOffset(a11);
+      if (diff >= lm) { month = diff + 10; leap = diff === lm; }
+    }
+    if (month > 12) month -= 12;
+    if (month >= 11 && diff < 4) year -= 1;
+    return (lunarCache[key] = { day, month, year, leap });
+  }
+  const CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+  const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+  const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
+  const lunarText = d => { const l = toLunar(d); return `ngày ${l.day} tháng ${l.month}${l.leap ? ' (nhuận)' : ''} năm ${canChi(l.year)}`; };
+
+  /* ---------- Nội dung & cài đặt có thể chỉnh sửa ---------- */
+  const DEFAULTS = {};
+  $$('[data-edit]').forEach(el => DEFAULTS[el.dataset.edit] = el.textContent);
+  $$('.mode').forEach(m => DEFAULTS['label' + m.dataset.i] = m.dataset.label);
+  const DEFAULT_SETTINGS = { accent: '#ad594e', bg: '#faf7f2', minutes: [25, 5, 15] };
+  const ACCENTS = ['#ad594e', '#d08a3a', '#5b8a72', '#4f7cac', '#8a6bb0', '#c0587e'];
+  const BGS = ['#faf7f2', '#ffffff', '#f2f7f4', '#f1f5fb', '#f7f3fa', '#fdf6ee'];
+  let texts = store.get('texts', {});
+  let settings = { ...DEFAULT_SETTINGS, ...store.get('settings', {}) };
+  const txt = k => texts[k] ?? DEFAULTS[k];
+
+  function applyTexts(){
+    $$('[data-edit]').forEach(el => { if (document.activeElement !== el) el.textContent = txt(el.dataset.edit); });
+    updateTitle();
+  }
+  function applyTheme(){
+    const r = document.documentElement.style;
+    r.setProperty('--accent', settings.accent);
+    r.setProperty('--bg', settings.bg);
+    const ico = encodeURIComponent(txt('brandEmoji'));
+    $('link[rel=icon]').href = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${ico}</text></svg>`;
+  }
+  function renderSwatches(){
+    const sw = (list, cur, key) => list.map(c => `<button class="sw ${c === cur ? 'on' : ''}" style="background:${c}" data-k="${key}" data-c="${c}" title="${c}"></button>`).join('')
+      + `<input type="color" data-k="${key}" value="${cur}" title="Chọn màu khác">`;
+    $('#accentSw').innerHTML = sw(ACCENTS, settings.accent, 'accent');
+    $('#bgSw').innerHTML = sw(BGS, settings.bg, 'bg');
+    $('#minsBox').innerHTML = [0, 1, 2].map(i =>
+      `<div><input type="number" min="1" max="180" value="${settings.minutes[i]}" data-min="${i}"><span>${esc(txt('mode' + i))}</span></div>`).join('');
+  }
+  const saveSettings = () => store.set('settings', settings);
+  const setColor = (k, c) => { settings[k] = c; saveSettings(); applyTheme(); renderSwatches(); };
+  $('#editBar').addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) setColor(b.dataset.k, b.dataset.c); });
+  $('#editBar').addEventListener('change', e => {
+    const t = e.target;
+    if (t.type === 'color') setColor(t.dataset.k, t.value);
+    if (t.dataset.min != null) {
+      const v = Math.min(180, Math.max(1, Math.round(+t.value) || DEFAULT_SETTINGS.minutes[t.dataset.min]));
+      settings.minutes[t.dataset.min] = v; t.value = v; saveSettings();
+      if (+t.dataset.min === modeIdx && !timer) { total = left = v * 60; renderClock(); }
+    }
+  });
+
+  let editing = false;
+  function setEditing(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    $('#editBar').hidden = !on;
+    $('#editBtn').textContent = on ? '✅ Xong' : '✏️ Chỉnh sửa';
+    $$('[data-edit]').forEach(el => on ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
+    if (on) renderSwatches(); else { document.activeElement?.blur?.(); toast('Đã lưu thay đổi ✨'); }
+    renderList();
+  }
+  $('#editBtn').onclick = () => setEditing(!editing);
+  $('#doneBtn').onclick = () => setEditing(false);
+  $('#resetBtnAll').onclick = () => {
+    if (!confirm('Khôi phục toàn bộ chữ, màu sắc và thời gian về mặc định? (Sự kiện của bạn vẫn được giữ nguyên)')) return;
+    texts = {}; settings = structuredClone(DEFAULT_SETTINGS);
+    store.del('texts'); store.del('settings');
+    applyTexts(); applyTheme(); renderSwatches(); setMode(modeIdx); renderAll();
+    toast('Đã khôi phục mặc định');
+  };
+
+  // Lưu chữ khi gõ
+  document.addEventListener('input', e => {
+    if (!editing) return;
+    const el = e.target.closest?.('[data-edit]');
+    if (el) {
+      texts[el.dataset.edit] = el.textContent.trim();
+      store.set('texts', texts);
+      if (el.dataset.edit === 'brand') updateTitle();
+      if (el.dataset.edit === 'brandEmoji') applyTheme();
+      return;
+    }
+    const ev = e.target.closest?.('[data-ev-name]');
+    if (ev) {
+      const item = events.find(x => x.id === +ev.dataset.evName);
+      if (item) { item.name = ev.textContent.trim() || 'Sự kiện'; save(); renderHero(); }
+    }
+  });
+  document.addEventListener('focusout', e => {
+    const el = e.target.closest?.('[data-edit]');
+    if (el && !el.textContent.trim()) {
+      delete texts[el.dataset.edit]; store.set('texts', texts);
+      el.textContent = txt(el.dataset.edit); updateTitle(); applyTheme();
+    }
+    if (el && el.dataset.edit.startsWith('mode') && editing) renderSwatches();
+    if (e.target.closest?.('[data-ev-name]')) renderCal();
+  });
+  document.addEventListener('keydown', e => {
+    const ed = e.target.closest?.('[contenteditable]');
+    if (ed && e.key === 'Enter') { e.preventDefault(); ed.blur(); }
+  });
+  document.addEventListener('paste', e => {
+    if (!e.target.closest?.('[contenteditable]')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' '));
+  });
+
+  function updateTitle(){
+    if (!timer) document.title = txt('brand');
+  }
+
+  /* ---------- Tabs ---------- */
+  function showTab(name){
+    $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+    $('#panel-pomo').hidden = name !== 'pomo';
+    $('#panel-count').hidden = name !== 'count';
+    $('#panel-cal').hidden = name !== 'cal';
+    store.set('tab', name);
+  }
+  $$('.tab').forEach(b => {
+    b.onclick = () => showTab(b.dataset.tab);
+    b.onkeydown = e => { if (e.key === 'Enter' && !e.target.isContentEditable) showTab(b.dataset.tab); };
+  });
+
+  /* ---------- Pomodoro ---------- */
+  let modeIdx = 0, total = settings.minutes[0] * 60, left = total, timer = null, done = store.get('pomoDone', 0);
+  const renderClock = () => {
+    $('#clock').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
+    $('#sessions').textContent = done ? `🍅 Đã hoàn thành ${done} phiên tập trung` : '';
+    document.title = timer ? `${$('#clock').textContent} · ${txt('brand')}` : txt('brand');
+  };
+  const stop = () => { clearInterval(timer); timer = null; $('#startBtn').textContent = 'Bắt đầu'; renderClock(); };
+  const beep = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, .25, .5].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(.2, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + .2);
+        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .2); });
+    } catch {}
+  };
+  function setMode(i){
+    modeIdx = i;
+    $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
+    stop(); total = left = settings.minutes[i] * 60;
+    const lbl = $('#pomoLabel');
+    lbl.dataset.edit = 'label' + i; lbl.textContent = txt('label' + i);
+    if (editing) lbl.setAttribute('contenteditable', 'true');
+    renderClock();
+  }
+  $('#startBtn').onclick = () => {
+    if (timer) return stop();
+    const end = Date.now() + left * 1000;
+    $('#startBtn').textContent = 'Tạm dừng';
+    timer = setInterval(() => {
+      left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      renderClock();
+      if (left === 0) {
+        stop(); beep();
+        if (modeIdx === 0) { done++; store.set('pomoDone', done); }
+        toast('⏰ Hết giờ!'); left = total; renderClock();
+      }
+    }, 250);
+  };
+  $('#resetBtn').onclick = () => { stop(); left = total; renderClock(); };
+  $$('.mode').forEach(b => {
+    b.onclick = () => { if (+b.dataset.i !== modeIdx || !editing) setMode(+b.dataset.i); };
+    b.onkeydown = e => { if (e.key === 'Enter' && !e.target.isContentEditable) setMode(+b.dataset.i); };
+  });
+
+  /* ---------- Sự kiện (dùng chung cho Đếm ngược & Lịch) ---------- */
+  const thisYear = new Date().getFullYear();
+  const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
+  let events = store.get('countdownEvents', null) || [
+    { id: 1, emoji: '🎄', name: 'Giáng sinh', date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
+    { id: 2, emoji: '🎉', name: 'Năm mới', date: `${thisYear + 1}-01-01` },
+    { id: 3, emoji: '🧧', name: 'Tết Nguyên Đán', date: nextTet },
+  ];
+  let activeId = store.get('countdownActive', null);
+  const save = () => { store.set('countdownEvents', events); store.set('countdownActive', activeId); };
+
+  const startOfToday = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const daysLeft = s => Math.round((toDate(s) - startOfToday()) / 864e5);
+  const sorted = () => [...events].sort((a, b) => {
+    const da = daysLeft(a.date), db = daysLeft(b.date);
+    if ((da < 0) !== (db < 0)) return da < 0 ? 1 : -1;
+    return da < 0 ? db - da : da - db;
+  });
+  const badge = d => d > 0 ? [`Còn ${d} ngày`, ''] : d === 0 ? ['Hôm nay! 🎉', 'is-today'] : [`Đã qua ${-d} ngày`, 'past'];
+  const heroEvent = () => { const list = sorted(); return list.find(e => e.id === activeId) || list[0]; };
+
+  function addEvent(emoji, name, date){
+    const e = { id: Date.now(), emoji, name, date };
+    events.push(e); activeId = e.id; save(); renderAll();
+    toast(`Đã thêm "${name}" ${emoji}`);
+  }
+  function deleteEvent(id){
+    const e = events.find(x => x.id === id);
+    if (!e || !confirm(`Xóa sự kiện "${e.name}"?`)) return;
+    events = events.filter(x => x.id !== id);
+    if (activeId === id) activeId = null;
+    save(); renderAll(); toast('Đã xóa sự kiện');
+  }
+
+  /* ---------- Đếm ngược ---------- */
+  function renderHero(){
+    const e = heroEvent(), h = $('#hero');
+    if (!e) { h.innerHTML = '<div class="hero-emoji">🗓️</div><div class="hero-title">Chưa có sự kiện nào</div><div class="hero-date">Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược</div>'; return; }
+    const target = toDate(e.date), diff = target - new Date(), d = daysLeft(e.date);
+    let units;
+    if (diff > 0) {
+      const s = Math.floor(diff / 1000);
+      units = [[Math.floor(s / 86400), 'Ngày'], [Math.floor(s % 86400 / 3600), 'Giờ'], [Math.floor(s % 3600 / 60), 'Phút'], [s % 60, 'Giây']];
+    }
+    const l = toLunar(target);
+    h.innerHTML = `
+      <div class="hero-emoji">${e.emoji}</div>
+      <div class="hero-title">${esc(e.name)}</div>
+      <div class="hero-date">${fmtDate(target)} · Âm lịch ${l.day}/${l.month}${l.leap ? 'N' : ''}</div>
+      ${units ? `<div class="units">${units.map(([v, lb]) => `<div class="unit"><b>${lb === 'Ngày' ? v : pad(v)}</b><small>${lb}</small></div>`).join('')}</div>`
+              : `<div style="margin-top:20px"><span class="badge ${d === 0 ? 'is-today' : 'past'}" style="font-size:16px">${badge(d)[0]}</span></div>`}`;
+  }
+
+  function renderList(){
+    const list = sorted(), cur = heroEvent();
+    $('#list').innerHTML = list.length ? list.map(e => {
+      const [t, cls] = badge(daysLeft(e.date));
+      return `<div class="item ${cur && e.id === cur.id ? 'active' : ''}" data-id="${e.id}">
+        <div class="em">${e.emoji}</div>
+        <div class="info">
+          <div class="name" ${editing ? `contenteditable="true" data-ev-name="${e.id}"` : ''}>${esc(e.name)}</div>
+          <div class="date">${editing ? `<input type="date" value="${e.date}" data-ev-date="${e.id}">` : fmtDate(toDate(e.date))}</div>
+        </div>
+        <span class="badge ${cls}">${t}</span>
+        <button class="del" title="Xóa" data-del="${e.id}">✕</button>
+      </div>`;
+    }).join('') : '<div class="empty">Danh sách trống. Hãy thêm sự kiện đầu tiên nhé! ✨</div>';
+  }
+
+  $('#list').onclick = ev => {
+    const del = ev.target.closest('[data-del]');
+    if (del) return deleteEvent(+del.dataset.del);
+    if (ev.target.closest('[data-ev-name], input')) return;
+    const item = ev.target.closest('.item');
+    if (item) { activeId = +item.dataset.id; save(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  };
+  $('#list').onchange = ev => {
+    const inp = ev.target.closest('[data-ev-date]');
+    if (!inp || !inp.value) return;
+    const e = events.find(x => x.id === +inp.dataset.evDate);
+    if (e) { e.date = inp.value; save(); renderAll(); }
+  };
+
+  $('#emoji').innerHTML = emojiOptions;
+  $('#addForm').onsubmit = ev => {
+    ev.preventDefault();
+    const name = $('#name').value.trim(), date = $('#date').value;
+    if (!name || !date) return;
+    addEvent($('#emoji').value, name, date);
+    $('#name').value = ''; $('#date').value = '';
+  };
+
+  /* ---------- Lịch ---------- */
+  const calView = new Date(); calView.setDate(1);
+  let selDay = ymd(new Date());
+
+  function renderCal(){
+    const y = calView.getFullYear(), m = calView.getMonth();
+    $('#calTitle').textContent = `Tháng ${m + 1}, ${y}`;
+    const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+    const weeks = Math.ceil((offset + new Date(y, m + 1, 0).getDate()) / 7);
+    const todayS = ymd(new Date());
+    const byDate = {};
+    events.forEach(e => (byDate[e.date] ||= []).push(e));
+
+    let html = ['T2','T3','T4','T5','T6','T7','CN'].map((w, i) => `<div class="wd ${i === 6 ? 'sun' : ''}">${w}</div>`).join('');
+    for (let i = 0; i < weeks * 7; i++) {
+      const d = new Date(y, m, 1 - offset + i), s = ymd(d), l = toLunar(d), evs = byDate[s] || [];
+      const lunar = l.day === 1 ? `${l.day}/${l.month}${l.leap ? 'N' : ''}` : l.day;
+      const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
+      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => e.emoji + ' ' + e.name).join('\n'))}">
+        <span class="sd">${d.getDate()}</span>
+        <span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span>
+        <span class="evs">${evs.slice(0, 3).map(e => e.emoji).join('')}${evs.length > 3 ? '…' : ''}</span>
+      </button>`;
+    }
+    $('#calGrid').innerHTML = html;
+    renderDayDetail(byDate[selDay] || []);
+  }
+
+  function renderDayDetail(evs){
+    const d = toDate(selDay), dl = daysLeft(selDay);
+    const rel = dl === 0 ? 'Hôm nay' : dl > 0 ? `Còn ${dl} ngày nữa` : `${-dl} ngày trước`;
+    $('#dayDetail').innerHTML = `
+      <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
+      <div class="dd-lunar">🌙 Âm lịch: ${lunarText(d)} · ${rel}</div>
+      <div class="dd-list">${evs.map(e => `
+        <div class="dd-item" data-go="${e.id}" title="Xem đếm ngược">
+          <span>${e.emoji}</span><span class="n">${esc(e.name)}</span>
+          <button class="del" data-del="${e.id}" title="Xóa">✕</button>
+        </div>`).join('')}</div>
+      <form class="quick" id="quickForm">
+        <select class="emoji" id="qEmoji">${emojiOptions}</select>
+        <input id="qName" placeholder="Thêm sự kiện cho ngày này…" maxlength="60" required>
+        <button class="btn btn-primary btn-sm" type="submit">+ Thêm</button>
+      </form>`;
+  }
+
+  $('#calGrid').onclick = e => {
+    const b = e.target.closest('.day');
+    if (!b) return;
+    selDay = b.dataset.date;
+    const d = toDate(selDay);
+    if (d.getMonth() !== calView.getMonth()) { calView.setFullYear(d.getFullYear(), d.getMonth(), 1); }
+    renderCal();
+  };
+  $('#dayDetail').onclick = e => {
+    const del = e.target.closest('[data-del]');
+    if (del) return deleteEvent(+del.dataset.del);
+    const go = e.target.closest('[data-go]');
+    if (go) { activeId = +go.dataset.go; save(); renderAll(); showTab('count'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  };
+  $('#dayDetail').onsubmit = e => {
+    e.preventDefault();
+    const name = $('#qName').value.trim();
+    if (name) addEvent($('#qEmoji').value, name, selDay);
+  };
+  const shiftMonth = n => { calView.setMonth(calView.getMonth() + n); renderCal(); };
+  $('#calPrev').onclick = () => shiftMonth(-1);
+  $('#calNext').onclick = () => shiftMonth(1);
+  $('#calToday').onclick = () => { const n = new Date(); calView.setFullYear(n.getFullYear(), n.getMonth(), 1); selDay = ymd(n); renderCal(); };
+
+  /* ---------- Khởi động ---------- */
+  const renderToday = () => $('#today').textContent = 'Hôm nay: ' + fmtDate(new Date());
+  const renderAll = () => { renderHero(); renderList(); renderCal(); };
+
+  applyTexts(); applyTheme(); renderToday();
+  setMode(0);
+  showTab(store.get('tab', 'count'));
+  renderAll();
+  setInterval(renderHero, 1000);
+  let lastDay = new Date().getDate();
+  setInterval(() => { if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderList(); renderCal(); } }, 60000);
+})();
+</script>
+</body>
+</html>
