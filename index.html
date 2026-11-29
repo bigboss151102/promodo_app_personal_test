@@ -17,7 +17,7 @@
   body{margin:0;background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     min-height:100vh;display:flex;justify-content:center;padding:32px 16px 48px;transition:background .3s}
-  .app{width:100%;max-width:760px}
+  .app{width:100%;max-width:760px;min-width:0}
   [hidden]{display:none !important}
 
   header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
@@ -101,13 +101,13 @@
   .unit small{color:var(--muted);font-size:12px}
   .empty{color:var(--muted);text-align:center;padding:20px 0}
 
-  form.add{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:20px}
+  form.add{display:grid;grid-template-columns:auto 1fr 150px 120px auto;gap:10px;align-items:end;margin-bottom:20px}
   label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
   input,select{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);outline:none}
   input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
   select.emoji{width:68px;text-align:center}
 
-  .list{display:grid;gap:12px}
+  .list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   .item{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;transition:.15s}
   .item:hover{border-color:#ddd2c3}
   .item.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -151,7 +151,10 @@
   .dd-list{display:grid;gap:8px;margin-bottom:14px}
   .dd-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border-radius:12px;cursor:pointer}
   .dd-item .n{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  form.quick{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+  form.quick{display:grid;grid-template-columns:auto 1fr 120px auto;gap:8px}
+  .dd-item .tm{font-size:12px;font-weight:700;color:var(--accent);background:var(--card);padding:3px 8px;border-radius:7px;font-variant-numeric:tabular-nums}
+  .dd-item .tm.all{color:var(--muted);font-weight:600}
+  .item .date input[type=time]{margin-left:4px}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
@@ -160,8 +163,11 @@
 
   @media (max-width:560px){
     .card{padding:18px}
-    form.add{grid-template-columns:auto 1fr}
-    form.add .f-date,form.add .btn{grid-column:1 / -1}
+    form.add{grid-template-columns:1fr 1fr}
+    form.add .btn{grid-column:1 / -1}
+    form.quick{grid-template-columns:auto 1fr}
+    form.quick #qTime{grid-column:1 / 2;width:auto}
+    form.quick .btn{grid-column:2 / 3}
     .units{gap:6px}
     .cal-grid{gap:3px}
     .day{min-height:54px;padding:5px 4px;border-radius:9px}
@@ -170,6 +176,10 @@
     .day .evs{font-size:11px;letter-spacing:0}
     .tab{font-size:13px;padding:11px 4px}
     .music-body{grid-template-columns:1fr}
+    .item{gap:10px;padding:12px}
+    .item .em{width:38px;height:38px;font-size:22px}
+    .badge{font-size:12px;padding:5px 9px}
+    .del{padding:4px}
     .link-row{grid-template-columns:1fr;gap:4px}
   }
 </style>
@@ -279,6 +289,10 @@
         <div class="f-date">
           <label for="date">Ngày</label>
           <input id="date" type="date" required>
+        </div>
+        <div class="f-time">
+          <label for="time">Giờ <span style="font-weight:400">(tuỳ chọn)</span></label>
+          <input id="time" type="time">
         </div>
         <button class="btn btn-primary" type="submit">+ Thêm</button>
       </form>
@@ -714,18 +728,37 @@
 
   const startOfToday = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
   const daysLeft = s => Math.round((toDate(s) - startOfToday()) / 864e5);
+  // Thời điểm diễn ra: ngày + giờ (nếu có), không có giờ thì tính là cả ngày (00:00)
+  const eventTime = e => {
+    const d = toDate(e.date);
+    if (e.time) { const [h, m] = e.time.split(':').map(Number); d.setHours(h, m); }
+    return d;
+  };
+  const isPast = e => e.time ? eventTime(e) <= new Date() : daysLeft(e.date) < 0;
   const sorted = () => [...events].sort((a, b) => {
-    const da = daysLeft(a.date), db = daysLeft(b.date);
-    if ((da < 0) !== (db < 0)) return da < 0 ? 1 : -1;
-    return da < 0 ? db - da : da - db;
+    const pa = isPast(a), pb = isPast(b);
+    if (pa !== pb) return pa ? 1 : -1;
+    return pa ? eventTime(b) - eventTime(a) : eventTime(a) - eventTime(b);
   });
-  const badge = d => d > 0 ? [`Còn ${d} ngày`, ''] : d === 0 ? ['Hôm nay! 🎉', 'is-today'] : [`Đã qua ${-d} ngày`, 'past'];
+  const byTime = (a, b) => (a.time || '').localeCompare(b.time || '');
+  const timeTag = e => e.time ? ` · 🕑 ${e.time}` : '';
+  function status(e){
+    const d = daysLeft(e.date);
+    if (d > 0) return [`Còn ${d} ngày`, ''];
+    if (d < 0) return [`Đã qua ${-d} ngày`, 'past'];
+    if (!e.time) return ['Hôm nay! 🎉', 'is-today'];
+    const mins = Math.ceil((eventTime(e) - new Date()) / 6e4);
+    if (mins <= 0) return ['Đã diễn ra hôm nay', 'past'];
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return [`Còn ${h ? h + ' giờ ' : ''}${m ? m + ' phút' : ''}`.trim(), 'is-today'];
+  }
   const heroEvent = () => { const list = sorted(); return list.find(e => e.id === activeId) || list[0]; };
 
-  function addEvent(emoji, name, date){
+  function addEvent(emoji, name, date, time){
     const e = { id: Date.now(), emoji, name, date };
+    if (time) e.time = time;
     events.push(e); activeId = e.id; save(); renderAll();
-    toast(`Đã thêm "${name}" ${emoji}`);
+    toast(`Đã thêm "${name}" ${emoji}${time ? ' lúc ' + time : ''}`);
   }
   function deleteEvent(id){
     const e = events.find(x => x.id === id);
@@ -739,7 +772,7 @@
   function renderHero(){
     const e = heroEvent(), h = $('#hero');
     if (!e) { h.innerHTML = '<div class="hero-emoji">🗓️</div><div class="hero-title">Chưa có sự kiện nào</div><div class="hero-date">Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược</div>'; return; }
-    const target = toDate(e.date), diff = target - new Date(), d = daysLeft(e.date);
+    const target = eventTime(e), diff = target - new Date();
     let units;
     if (diff > 0) {
       const s = Math.floor(diff / 1000);
@@ -749,20 +782,22 @@
     h.innerHTML = `
       <div class="hero-emoji">${e.emoji}</div>
       <div class="hero-title">${esc(e.name)}</div>
-      <div class="hero-date">${fmtDate(target)} · Âm lịch ${l.day}/${l.month}${l.leap ? 'N' : ''}</div>
+      <div class="hero-date">${fmtDate(target)}${timeTag(e)} · Âm lịch ${l.day}/${l.month}${l.leap ? 'N' : ''}</div>
       ${units ? `<div class="units">${units.map(([v, lb]) => `<div class="unit"><b>${lb === 'Ngày' ? v : pad(v)}</b><small>${lb}</small></div>`).join('')}</div>`
-              : `<div style="margin-top:20px"><span class="badge ${d === 0 ? 'is-today' : 'past'}" style="font-size:16px">${badge(d)[0]}</span></div>`}`;
+              : `<div style="margin-top:20px"><span class="badge ${status(e)[1] || 'past'}" style="font-size:16px">${status(e)[0]}</span></div>`}`;
   }
 
   function renderList(){
     const list = sorted(), cur = heroEvent();
     $('#list').innerHTML = list.length ? list.map(e => {
-      const [t, cls] = badge(daysLeft(e.date));
+      const [t, cls] = status(e);
       return `<div class="item ${cur && e.id === cur.id ? 'active' : ''}" data-id="${e.id}">
         <div class="em">${e.emoji}</div>
         <div class="info">
           <div class="name" ${editing ? `contenteditable="true" data-ev-name="${e.id}"` : ''}>${esc(e.name)}</div>
-          <div class="date">${editing ? `<input type="date" value="${e.date}" data-ev-date="${e.id}">` : fmtDate(toDate(e.date))}</div>
+          <div class="date">${editing
+            ? `<input type="date" value="${e.date}" data-ev-date="${e.id}"> <input type="time" value="${e.time || ''}" data-ev-time="${e.id}" title="Để trống nếu cả ngày">`
+            : fmtDate(toDate(e.date)) + timeTag(e)}</div>
         </div>
         <span class="badge ${cls}">${t}</span>
         <button class="del" title="Xóa" data-del="${e.id}">✕</button>
@@ -778,10 +813,12 @@
     if (item) { activeId = +item.dataset.id; save(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   };
   $('#list').onchange = ev => {
-    const inp = ev.target.closest('[data-ev-date]');
-    if (!inp || !inp.value) return;
-    const e = events.find(x => x.id === +inp.dataset.evDate);
-    if (e) { e.date = inp.value; save(); renderAll(); }
+    const d = ev.target.closest('[data-ev-date]'), t = ev.target.closest('[data-ev-time]');
+    const e = events.find(x => x.id === +(d?.dataset.evDate ?? t?.dataset.evTime));
+    if (!e) return;
+    if (d && d.value) e.date = d.value;
+    if (t) { if (t.value) e.time = t.value; else delete e.time; }
+    save(); renderAll();
   };
 
   $('#emoji').innerHTML = emojiOptions;
@@ -789,8 +826,8 @@
     ev.preventDefault();
     const name = $('#name').value.trim(), date = $('#date').value;
     if (!name || !date) return;
-    addEvent($('#emoji').value, name, date);
-    $('#name').value = ''; $('#date').value = '';
+    addEvent($('#emoji').value, name, date, $('#time').value);
+    $('#name').value = ''; $('#date').value = ''; $('#time').value = '';
   };
 
   /* ---------- Lịch ---------- */
@@ -805,13 +842,14 @@
     const todayS = ymd(new Date());
     const byDate = {};
     events.forEach(e => (byDate[e.date] ||= []).push(e));
+    Object.values(byDate).forEach(list => list.sort(byTime));
 
     let html = ['T2','T3','T4','T5','T6','T7','CN'].map((w, i) => `<div class="wd ${i === 6 ? 'sun' : ''}">${w}</div>`).join('');
     for (let i = 0; i < weeks * 7; i++) {
       const d = new Date(y, m, 1 - offset + i), s = ymd(d), l = toLunar(d), evs = byDate[s] || [];
       const lunar = l.day === 1 ? `${l.day}/${l.month}${l.leap ? 'N' : ''}` : l.day;
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
-      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => e.emoji + ' ' + e.name).join('\n'))}">
+      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? e.time + ' ' : ''}${e.name}`).join('\n'))}">
         <span class="sd">${d.getDate()}</span>
         <span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span>
         <span class="evs">${evs.slice(0, 3).map(e => e.emoji).join('')}${evs.length > 3 ? '…' : ''}</span>
@@ -829,12 +867,15 @@
       <div class="dd-lunar">🌙 Âm lịch: ${lunarText(d)} · ${rel}</div>
       <div class="dd-list">${evs.map(e => `
         <div class="dd-item" data-go="${e.id}" title="Xem đếm ngược">
-          <span>${e.emoji}</span><span class="n">${esc(e.name)}</span>
+          <span>${e.emoji}</span>
+          <span class="tm ${e.time ? '' : 'all'}">${e.time || 'Cả ngày'}</span>
+          <span class="n">${esc(e.name)}</span>
           <button class="del" data-del="${e.id}" title="Xóa">✕</button>
         </div>`).join('')}</div>
       <form class="quick" id="quickForm">
         <select class="emoji" id="qEmoji">${emojiOptions}</select>
         <input id="qName" placeholder="Thêm sự kiện cho ngày này…" maxlength="60" required>
+        <input id="qTime" type="time" title="Giờ (tuỳ chọn, để trống nếu cả ngày)">
         <button class="btn btn-primary btn-sm" type="submit">+ Thêm</button>
       </form>`;
   }
@@ -856,7 +897,7 @@
   $('#dayDetail').onsubmit = e => {
     e.preventDefault();
     const name = $('#qName').value.trim();
-    if (name) addEvent($('#qEmoji').value, name, selDay);
+    if (name) addEvent($('#qEmoji').value, name, selDay, $('#qTime').value);
   };
   const shiftMonth = n => { calView.setMonth(calView.getMonth() + n); renderCal(); };
   $('#calPrev').onclick = () => shiftMonth(-1);
@@ -874,7 +915,10 @@
   renderAll();
   setInterval(renderHero, 1000);
   let lastDay = new Date().getDate();
-  setInterval(() => { if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderList(); renderCal(); } }, 60000);
+  setInterval(() => {
+    if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderCal(); }
+    if (!editing) renderList(); // cập nhật "Còn X giờ Y phút" cho sự kiện hôm nay
+  }, 60000);
 })();
 </script>
 </body>
