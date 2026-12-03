@@ -25,6 +25,7 @@
     --shadow:0 1px 2px rgba(60,40,20,.04), 0 12px 32px rgba(60,40,20,.07);
     --accent-soft:color-mix(in srgb, var(--accent) 14%, var(--card));
     --radius:22px;
+    --card-o:var(--card); --soft-o:var(--soft); /* màu gốc (đục) để làm hiệu ứng kính khi có hình nền */
     color-scheme:light;
   }
   html[data-base="dark"]{
@@ -48,6 +49,21 @@
     radial-gradient(34rem 34rem at 112% 8%, color-mix(in srgb, var(--c-long) 14%, transparent), transparent 62%),
     radial-gradient(38rem 38rem at 50% 118%, color-mix(in srgb, var(--c-short) 13%, transparent), transparent 62%)}
   .app{width:100%;max-width:780px;min-width:0}
+
+  /* ============ Hình nền + hiệu ứng kính ============ */
+  .bg-layer{position:fixed;inset:0;z-index:-2;background:center/cover no-repeat;opacity:0;transition:opacity .5s;pointer-events:none}
+  .bg-layer::after{content:"";position:absolute;inset:0;background:rgb(0 0 0 / var(--bg-dim, .3))}
+  body.has-bg .bg-layer{opacity:1}
+  body.has-bg::before{opacity:0}
+  body.has-bg header,body.has-bg .tabs,body.has-bg .panel{
+    --card:color-mix(in srgb, var(--card-o) var(--glass, 65%), transparent);
+    --soft:color-mix(in srgb, var(--soft-o) var(--glass, 65%), transparent)}
+  body.has-bg .card:not(.hero),body.has-bg .tabs,body.has-bg .today,body.has-bg .brand-emoji,body.has-bg header .icon-btn,body.has-bg .tg-top{
+    backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+  body.has-bg .tabs{background:var(--card)}
+  body.has-bg .tg-top{background:color-mix(in srgb, var(--card-o) 92%, transparent)}
+  body.has-bg .brand-name{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  body.has-bg .brand-sub,body.has-bg footer{color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
   [hidden]{display:none !important}
   button{font-family:inherit}
 
@@ -117,6 +133,13 @@
   .preset .pv i{position:absolute;right:6px;bottom:6px;width:14px;height:14px;border-radius:50%}
   .tp-colors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .tp-colors label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 10px;background:var(--soft);border-radius:11px;font-size:13px;color:var(--text);font-weight:600}
+  .bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .bg-opt{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:6px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--text);
+    text-align:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bg-opt.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .bg-opt .bv{display:grid;place-items:center;aspect-ratio:16/10;border-radius:9px;margin-bottom:5px;background:var(--soft) center/cover no-repeat;color:var(--muted)}
+  .bg-opt .bv .ic{width:22px;height:22px}
+  .bg-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
   .tp-colors input{width:34px;height:28px;padding:2px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--card)}
 
   /* ============ Thanh chỉnh sửa ============ */
@@ -484,6 +507,7 @@
     .set-tab{flex:0 0 auto;font-size:13px;gap:6px;padding:9px 12px}
     .set-tab[aria-selected=true]{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.08)}
     .seg.four{grid-template-columns:1fr 1fr}
+    .bg-grid{grid-template-columns:repeat(3,1fr)}
     .link-row{grid-template-columns:1fr;gap:4px}
     .cal-grid{gap:3px}
     .day{min-height:58px;padding:5px 4px;border-radius:10px}
@@ -513,6 +537,7 @@
 </style>
 </head>
 <body>
+<div class="bg-layer" id="bgLayer"></div>
 <div class="app">
   <header>
     <div class="brand">
@@ -826,6 +851,24 @@
             </div>
           </div>
 
+          <div class="tp-sub" data-i18n="bgSub"></div>
+          <div class="bg-grid" id="bgGrid"></div>
+          <div class="bg-tools">
+            <button class="btn btn-ghost btn-sm" id="bgUpload"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg> <span data-i18n="bgUpload"></span></button>
+            <span class="hint" style="margin:0" data-i18n="bgHint"></span>
+          </div>
+          <input type="file" id="bgFile" accept="image/*" hidden>
+          <div id="bgAdjust">
+            <div class="vol">
+              <label for="bgDim"><span data-i18n="bgDim"></span><span id="bgDimVal"></span></label>
+              <input type="range" id="bgDim" data-vol="bgDim" min="0" max="80">
+            </div>
+            <div class="vol">
+              <label for="glass"><span data-i18n="glass"></span><span id="glassVal"></span></label>
+              <input type="range" id="glass" data-vol="glass" min="0" max="85">
+            </div>
+          </div>
+
           <div class="tp-sub" data-i18n="startSub"></div>
           <label class="sw-row"><span data-i18n="defaultTab"></span>
             <select class="mini" data-set="defaultTab">
@@ -1113,6 +1156,17 @@
     accent: ['Màu nhấn', 'Accent'], bg: ['Màu nền', 'Background'],
     pr0: ['🌿 Bạc hà', '🌿 Mint'], pr1: ['🌊 Đại dương', '🌊 Ocean'], pr2: ['💜 Oải hương', '💜 Lavender'],
     pr3: ['🌸 Anh đào', '🌸 Cherry'], pr4: ['🌌 Đêm xanh', '🌌 Midnight'], pr5: ['☕ Cà phê', '☕ Coffee'],
+    bgSub: ['Hình nền', 'Background'],
+    bgNone: ['Không', 'None'], bgMine: ['Ảnh của bạn', 'Your photo'],
+    bgAurora: ['Cực quang', 'Aurora'], bgArctic: ['Bắc cực', 'Arctic night'], bgPeaks: ['Núi & ngân hà', 'Milky Way'],
+    bgNebula: ['Tinh vân', 'Nebula'], bgPurple: ['Đêm tím', 'Purple night'], bgLake: ['Hồ núi', 'Mountain lake'],
+    bgUpload: ['Tải ảnh từ máy', 'Upload a photo'],
+    bgHint: ['Ảnh tải lên chỉ lưu trong trình duyệt này', 'Uploaded photos stay in this browser only'],
+    bgDim: ['Làm tối nền', 'Dim background'],
+    glass: ['Độ trong của khung', 'Panel transparency'],
+    bgSaved: ['Đã đặt ảnh làm hình nền', 'Background set'],
+    bgBadFile: ['⚠️ Không đọc được ảnh này', '⚠️ Could not read this image'],
+    bgTooBig: ['⚠️ Ảnh quá lớn, trình duyệt không lưu được', '⚠️ Image too large for browser storage'],
     startSub: ['Khi mở app', 'On launch'],
     defaultTab: ['Tab mở đầu tiên', 'Default tab'],
     lastTab: ['Tab lần trước', 'Last used'],
@@ -1164,6 +1218,8 @@
     defaultTab: 'last',
     weekStart: 1,                       // 1 = Thứ 2, 0 = Chủ nhật
     showLunar: true,
+    wallpaper: 'none',                  // hình nền: 'none' | khoá ảnh có sẵn | 'upload'
+    bgDim: 30, glass: 35,               // % làm tối nền · % trong suốt của khung
   };
   const PRESETS = [
     { bg: '#eef7f2', accent: '#2e9d6a' }, { bg: '#eef4fb', accent: '#2f7fd1' }, { bg: '#f4f0fb', accent: '#8b5cf6' },
@@ -1273,6 +1329,61 @@
   const mix = (a, b, pct) => { const A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map((v, i) => v + (B[i] - v) * pct / 100)); };
   const luminance = h => { const [r, g, b] = hexRgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent'];
+
+  /* ---------- Hình nền ---------- */
+  const BG_PRESETS = [
+    { key: 'bgAurora', id: '1483347756197-71ef80e95f73' }, { key: 'bgArctic', id: '1531366936337-7c912a4589a7' },
+    { key: 'bgPeaks', id: '1519681393784-d120267933ba' }, { key: 'bgNebula', id: '1462331940025-496dfbfc7564' },
+    { key: 'bgPurple', id: '1419242902214-272b3f66ee7a' }, { key: 'bgLake', id: '1501785888041-af3ef285b470' },
+  ]; // ảnh Unsplash (miễn phí)
+  const bgUrl = (p, w) => `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=${w}&q=${w > 800 ? 80 : 60}`;
+  const ICON_NONE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>';
+  function applyBg(){
+    const p = BG_PRESETS.find(x => x.key === settings.wallpaper);
+    const w = Math.min(2560, Math.ceil(screen.width * (devicePixelRatio || 1) / 640) * 640); // ảnh vừa đủ nét cho màn hình
+    const src = settings.wallpaper === 'upload' ? store.get('bgImage', null) : p ? bgUrl(p, w) : null;
+    document.body.classList.toggle('has-bg', !!src);
+    $('#bgLayer').style.backgroundImage = src ? `url("${src}")` : 'none';
+    applyBgVars(); renderBgGrid();
+  }
+  function applyBgVars(){
+    const st = document.documentElement.style;
+    st.setProperty('--bg-dim', settings.bgDim / 100);
+    st.setProperty('--glass', (100 - settings.glass) + '%');
+  }
+  function renderBgGrid(){
+    const mine = store.get('bgImage', null), opt = (key, label, style, inner = '') =>
+      `<button class="bg-opt ${settings.wallpaper === key ? 'on' : ''}" data-bg="${key}" title="${esc(label)}"><span class="bv" style="${style}">${inner}</span>${esc(label)}</button>`;
+    $('#bgGrid').innerHTML = opt('none', t('bgNone'), '', ICON_NONE)
+      + BG_PRESETS.map(p => opt(p.key, t(p.key), `background-image:url('${bgUrl(p, 320)}')`)).join('')
+      + (mine ? opt('upload', t('bgMine'), `background-image:url('${mine}')`) : '');
+    $('#bgAdjust').hidden = settings.wallpaper === 'none';
+  }
+  // Ảnh tải lên được thu nhỏ (cạnh dài tối đa 2400px, JPEG) để vừa bộ nhớ trình duyệt
+  async function setBgFile(file){
+    if (!file?.type.startsWith('image/')) return toast(t('bgBadFile'));
+    const src = URL.createObjectURL(file);
+    let img;
+    try { img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+    catch { URL.revokeObjectURL(src); return toast(t('bgBadFile')); }
+    URL.revokeObjectURL(src);
+    for (const [max, q] of [[2400, .85], [1600, .8], [1200, .75]]) {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      try { localStorage.setItem('bgImage', JSON.stringify(c.toDataURL('image/jpeg', q))); } catch { continue; }
+      settings.wallpaper = 'upload'; saveSettings(); applyBg();
+      return toast(t('bgSaved'), true);
+    }
+    toast(t('bgTooBig'));
+  }
+  $('#bgGrid').onclick = e => {
+    const b = e.target.closest('[data-bg]');
+    if (!b) return;
+    settings.wallpaper = b.dataset.bg; saveSettings(); applyBg();
+  };
+  $('#bgUpload').onclick = () => $('#bgFile').click();
+  $('#bgFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) setBgFile(f); };
 
   function applyTheme(){
     const root = document.documentElement, st = root.style;
@@ -1396,6 +1507,7 @@
     settings[el.dataset.vol] = +el.value;
     $('#' + el.id + 'Val').textContent = el.value + '%';
     if (el.dataset.vol === 'musicVol' && ytReady) { yt.setVolume(settings.musicVol); if (settings.musicVol > 0) yt.unMute(); }
+    if (el.dataset.vol === 'bgDim' || el.dataset.vol === 'glass') applyBgVars();
   });
   $('#testBell').onclick = () => ring(1);
 
@@ -1411,7 +1523,7 @@
     });
     renderToday(); renderStartBtn(); renderClock();
     $('#pomoLabel').textContent = t('label' + modeIdx);
-    renderPlayerMsg(); renderMusicLinks(); renderYTForm(); applyTheater(); renderTasks(); renderThemeSettings();
+    renderPlayerMsg(); renderMusicLinks(); renderYTForm(); applyTheater(); renderTasks(); renderThemeSettings(); renderBgGrid();
     renderAll();
   }
 
@@ -2348,7 +2460,7 @@
     if (!confirm(t('resetSettingsConfirm'))) return;
     settings = { ...structuredClone(DEFAULT_SETTINGS), lang: settings.lang };
     saveSettings();
-    applyTheme(); setMode(modeIdx); applyLang(); fillSettings();
+    applyTheme(); applyBg(); setMode(modeIdx); applyLang(); fillSettings();
     if (ytReady) yt.setVolume(settings.musicVol);
     toast(t('resetSettingsDone'), true);
   };
@@ -2371,6 +2483,7 @@
   const renderAll = () => { renderHero(); renderList(); renderCal(); };
 
   applyTheme();
+  applyBg();
   setMode(0);
   applyLang();
   showTab(settings.defaultTab === 'last' ? store.get('tab', 'pomo') : settings.defaultTab);
