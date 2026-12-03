@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
 <script>
   // Áp dụng giao diện tối sớm để tránh nháy trắng khi tải trang
   try { if (JSON.parse(localStorage.getItem('settings') || '{}').theme === 'dark') document.documentElement.dataset.base = 'dark'; } catch {}
@@ -208,6 +209,38 @@
   .vol label span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
   .vol-row{display:flex;gap:10px;align-items:center}
   .cur-task{margin-top:6px;color:var(--text);font-size:13.5px}
+
+  /* ============ Bảng chọn ngày giờ (flatpickr) theo màu của app ============ */
+  input.flatpickr-input[readonly]{cursor:pointer;background:var(--input)}
+  .flatpickr-calendar{font-family:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:6px;
+    width:auto;box-shadow:0 20px 50px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.08)}
+  .flatpickr-calendar.arrowTop:before,.flatpickr-calendar.arrowTop:after,.flatpickr-calendar.arrowBottom:before,.flatpickr-calendar.arrowBottom:after{display:none}
+  .flatpickr-calendar.hasTime.noCalendar{padding:4px;width:180px}
+  .flatpickr-months{padding:2px 0 6px}
+  .flatpickr-months .flatpickr-month{color:var(--text);fill:var(--text);height:38px}
+  .flatpickr-current-month{font-size:15px;font-weight:700;padding-top:8px}
+  .flatpickr-current-month .flatpickr-monthDropdown-months,.flatpickr-current-month input.cur-year{font-weight:700;color:var(--text)}
+  .flatpickr-current-month .flatpickr-monthDropdown-months{border-radius:8px}
+  .flatpickr-current-month .flatpickr-monthDropdown-months:hover,.numInputWrapper:hover{background:var(--soft)}
+  .flatpickr-monthDropdown-months option{background:var(--card);color:var(--text)}
+  .flatpickr-months .flatpickr-prev-month,.flatpickr-months .flatpickr-next-month{top:6px;height:38px;padding:11px 12px;border-radius:10px;fill:var(--muted);color:var(--muted)}
+  .flatpickr-months .flatpickr-prev-month:hover svg,.flatpickr-months .flatpickr-next-month:hover svg{fill:var(--accent)}
+  .numInputWrapper span.arrowUp:after{border-bottom-color:var(--muted)}
+  .numInputWrapper span.arrowDown:after{border-top-color:var(--muted)}
+  span.flatpickr-weekday{color:var(--muted);font-weight:700;font-size:12px}
+  .flatpickr-day{color:var(--text);border-radius:10px;font-weight:500;font-size:13.5px}
+  .flatpickr-day:hover,.flatpickr-day:focus{background:var(--soft);border-color:var(--soft)}
+  .flatpickr-day.today{border-color:color-mix(in srgb, var(--accent) 55%, transparent);color:var(--accent);font-weight:700}
+  .flatpickr-day.today:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .flatpickr-day.selected,.flatpickr-day.selected:hover,.flatpickr-day.selected:focus{background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent)}
+  .flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:var(--muted);opacity:.55}
+  .flatpickr-day.flatpickr-disabled{color:var(--muted);opacity:.35}
+  .flatpickr-calendar.hasTime .flatpickr-time{border-top:1px solid var(--line);margin-top:6px;height:46px;max-height:46px;line-height:46px}
+  .flatpickr-calendar.noCalendar.hasTime .flatpickr-time{border-top:0;margin-top:0}
+  .flatpickr-time input,.flatpickr-time .flatpickr-time-separator,.flatpickr-time .flatpickr-am-pm{color:var(--text);font-weight:700;font-size:17px}
+  .flatpickr-time input:hover,.flatpickr-time input:focus,.flatpickr-time .flatpickr-am-pm:hover{background:var(--soft);border-radius:10px}
+  .flatpickr-time input{box-shadow:none !important}
 
   /* ============ Lỗi nhập liệu (thay bong bóng mặc định của trình duyệt) ============ */
   .field{position:relative;min-width:0}
@@ -597,11 +630,11 @@
       <div class="dt">
         <div class="field">
           <label for="start" data-i18n="tStart"></label>
-          <input id="start" type="datetime-local" required>
+          <input id="start" type="datetime-local" data-i18n-ph="dtPh" required>
         </div>
         <div class="field">
           <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
-          <input id="finish" type="datetime-local" data-i18n-title="endHint">
+          <input id="finish" type="datetime-local" data-i18n-ph="dtPh" data-i18n-title="endHint">
         </div>
       </div>
       <div class="modal-foot">
@@ -789,6 +822,9 @@
   </div>
 </div>
 
+<!-- Bảng chọn ngày giờ (máy tính). Không tải được thì vẫn dùng ô chọn có sẵn của trình duyệt -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/vn.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -808,17 +844,34 @@
     form.querySelectorAll('.invalid').forEach(x => { x.classList.remove('invalid'); x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
     form.classList.remove('has-err');
   }
+  // Ô dùng bảng chọn ngày giờ: ô người dùng nhìn thấy là altInput (máy tính) hoặc mobileInput (điện thoại)
+  const shownInput = input => input._flatpickr?.altInput || input._flatpickr?.mobileInput || input;
   function fieldError(input, key){
-    const form = input.form;
+    const form = input.form, vis = shownInput(input);
     clearErrors(form);
-    void input.offsetWidth; // chạy lại hiệu ứng rung nếu bấm lại
-    input.classList.add('invalid');
-    input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', input.id + 'Err');
+    void vis.offsetWidth; // chạy lại hiệu ứng rung nếu bấm lại
+    vis.classList.add('invalid');
+    vis.setAttribute('aria-invalid', 'true');
+    vis.setAttribute('aria-describedby', input.id + 'Err');
     input.closest('.field').insertAdjacentHTML('beforeend', `<div class="field-err" id="${input.id}Err" role="alert">${ICON_ALERT}<span>${esc(t(key))}</span></div>`);
     form.classList.add('has-err');
-    input.focus();
+    vis.focus();
   }
+  /* Bảng chọn ngày giờ theo giao diện app (flatpickr). Trên điện thoại flatpickr tự dùng bảng chọn có sẵn của máy.
+     Giá trị thật vẫn nằm trong ô gốc: "YYYY-MM-DDTHH:MM" hoặc "HH:MM" (timeOnly). */
+  function picker(el, timeOnly){
+    if (!window.flatpickr || !el) return;
+    el._flatpickr?.destroy();
+    const en = settings.lang === 'en';
+    flatpickr(el, {
+      locale: { ...(flatpickr.l10ns[en ? 'default' : 'vn'] || {}), firstDayOfWeek: settings.weekStart },
+      enableTime: true, noCalendar: !!timeOnly, time_24hr: true, minuteIncrement: 5,
+      dateFormat: timeOnly ? 'H:i' : 'Y-m-d\\TH:i',
+      altInput: true, altFormat: timeOnly ? 'H:i' : en ? 'M j, Y · H:i' : 'd/m/Y · H:i',
+      onChange: (dates, str, fp) => { const f = fp.input.form; if (f?.querySelector('.invalid')) clearErrors(f); },
+    });
+  }
+  const setPicked = (el, v) => el._flatpickr ? el._flatpickr.setDate(v, false) : (el.value = v);
   // Trả về true nếu mọi ô hợp lệ; [ô, khoá thông báo lỗi]
   const validate = checks => { for (const [input, key] of checks) if (!input.value.trim()) { fieldError(input, key); return false; } return true; };
   document.addEventListener('input', e => { if (e.target.classList?.contains('invalid') && e.target.form) clearErrors(e.target.form); });
@@ -902,6 +955,8 @@
     tStart: ['Bắt đầu', 'Start'],
     tEnd: ['Kết thúc', 'End'],
     optional: ['(tuỳ chọn)', '(optional)'],
+    dtPh: ['Chọn ngày và giờ', 'Pick a date & time'],
+    phStart: ['Từ --:--', 'From --:--'], phEnd: ['Đến --:--', 'To --:--'],
     endHint: ['Để trống thì tính 1 tiếng. Có thể chọn sang ngày khác cho sự kiện nhiều ngày.', 'Leave empty for 1 hour. Pick a later day for a multi-day event.'],
     errStartFirst: ['Hãy chọn giờ bắt đầu', 'Pick a start time first'],
     errEnd: ['Giờ kết thúc phải sau giờ bắt đầu', 'End time must be after the start'],
@@ -1875,6 +1930,8 @@
   function openAdd(){
     const f = $('#addForm');
     f.reset(); clearErrors(f);
+    $('#start').value = ''; $('#finish').value = ''; // reset() không xoá giá trị do bảng chọn ghi vào
+    picker($('#start')); picker($('#finish'));
     $('#addModal').hidden = false;
     $('#name').focus();
   }
@@ -1994,6 +2051,7 @@
   function renderDayDetail(evs){
     const d = toDate(selDay), dl = daysLeft(selDay);
     const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl });
+    $$('#dayDetail input').forEach(i => i._flatpickr?.destroy());
     $('#dayDetail').innerHTML = `
       <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
       <div class="dd-lunar">${settings.showLunar ? `🌙 ${t('lunar')}: ${lunarText(d)} · ` : ''}${rel}</div>
@@ -2008,11 +2066,12 @@
         <select class="emoji" id="qEmoji">${emojiOptions}</select>
         <div class="field"><input id="qName" placeholder="${t('quickPh')}" maxlength="80" required></div>
         <div class="tr">
-          <div class="field"><input id="qTime" type="time" title="${t('quickTimeTitle')}"></div>
-          <div class="field"><input id="qEnd" type="time" title="${t('quickEndTitle')}"></div>
+          <div class="field"><input id="qTime" type="time" placeholder="${t('phStart')}" title="${t('quickTimeTitle')}"></div>
+          <div class="field"><input id="qEnd" type="time" placeholder="${t('phEnd')}" title="${t('quickEndTitle')}"></div>
         </div>
         <button class="btn btn-primary btn-sm" type="submit">${t('add')}</button>
       </form>`;
+    picker($('#qTime'), true); picker($('#qEnd'), true);
   }
 
   function setCalMode(m){
@@ -2028,7 +2087,7 @@
   }
   // Đưa con trỏ vào ô thêm nhanh, điền sẵn khung giờ vừa bấm (min = số phút)
   function focusQuick(min){
-    if (min != null) { $('#qTime').value = fromMin(min); $('#qEnd').value = fromMin(Math.min(min + 60, 1439)); }
+    if (min != null) { setPicked($('#qTime'), fromMin(min)); setPicked($('#qEnd'), fromMin(Math.min(min + 60, 1439))); }
     $('#qName').focus({ preventScroll: true });
     $('#quickForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
