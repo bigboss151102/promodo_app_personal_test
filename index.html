@@ -89,14 +89,12 @@
   input.cbx:focus{box-shadow:none}
   input.cbx:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb, var(--cbx, var(--accent)) 22%, transparent)}
 
-  /* ============ Bảng chọn giao diện ============ */
-  .theme-pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;z-index:30;background:var(--card);border:1px solid var(--line);
-    border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.18);padding:16px;animation:pop .18s ease-out}
+  /* ============ Giao diện (trong Cài đặt) ============ */
   @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-  .tp-title{font-weight:700;margin-bottom:10px}
-  .tp-sub{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px}
+  .tp-sub{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:20px 0 8px}
+  [data-spanel] > .tp-sub:first-child{margin-top:0}
   .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--soft);border-radius:13px}
-  .seg button{border:0;background:transparent;padding:9px 4px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+  .seg button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;padding:10px 4px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
   .seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.08)}
   .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .preset{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:7px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--text);text-align:center}
@@ -192,7 +190,12 @@
   .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:48px 16px;overflow-y:auto;
     background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .modal-box{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.3);padding:26px;animation:pop .2s ease-out}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .set-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;background:var(--soft);border-radius:15px;margin-bottom:24px}
+  .set-tab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;padding:11px 8px;border-radius:11px;
+    font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:.2s}
+  .set-tab:hover{color:var(--text)}
+  .set-tab[aria-selected=true]{background:var(--card);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.08)}
   .modal-title{font-size:20px;font-weight:800}
   .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
   .set-grid > div{min-width:0}
@@ -311,7 +314,6 @@
     body{padding-top:20px}
     .card{padding:18px}
     .today-text{display:none}
-    .theme-pop{position:fixed;left:16px;right:16px;top:84px;width:auto}
     .tab{font-size:12.5px;padding:11px 4px}
     form.add{grid-template-columns:1fr 1fr}
     form.add .btn{grid-column:1 / -1}
@@ -358,25 +360,7 @@
     </div>
     <div class="head-right">
       <span class="today-text" id="today"></span>
-      <button class="icon-btn" id="themeBtn" aria-expanded="false" title="Giao diện">🎨 <span>Giao diện</span></button>
-      <button class="icon-btn" id="setBtn" title="Cài đặt hẹn giờ">⚙️ <span>Cài đặt</span></button>
-      <div class="theme-pop" id="themePop" hidden>
-        <div class="tp-title">Giao diện</div>
-        <div class="seg" id="themeSeg">
-          <button data-theme="light">☀️ Sáng</button>
-          <button data-theme="dark">🌙 Tối</button>
-          <button data-theme="custom">🎨 Tuỳ chỉnh</button>
-        </div>
-        <div id="customBox">
-          <div class="tp-sub">Chủ đề có sẵn</div>
-          <div class="presets" id="presets"></div>
-          <div class="tp-sub">Tự chọn màu</div>
-          <div class="tp-colors">
-            <label>Màu nhấn <input type="color" id="cAccent"></label>
-            <label>Màu nền <input type="color" id="cBg"></label>
-          </div>
-        </div>
-      </div>
+      <button class="icon-btn" id="setBtn" title="Cài đặt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> <span>Cài đặt</span></button>
     </div>
   </header>
 
@@ -509,9 +493,14 @@
 <div class="modal" id="setModal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="modal-head">
-      <div class="modal-title" id="setTitle">⏱️ Cài đặt hẹn giờ</div>
+      <div class="modal-title" id="setTitle">Cài đặt</div>
       <button class="del" id="setClose" title="Đóng">✕</button>
     </div>
+    <div class="set-tabs" role="tablist">
+      <button class="set-tab" role="tab" data-stab="timer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Hẹn giờ</button>
+      <button class="set-tab" role="tab" data-stab="look"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Giao diện</button>
+    </div>
+    <div data-spanel="timer">
     <div class="set-grid">
       <div><label for="setM0" id="setL0"></label><div class="unit-input"><input type="number" id="setM0" data-min="0" min="1" max="180"><span>phút</span></div></div>
       <div><label for="setM1" id="setL1"></label><div class="unit-input"><input type="number" id="setM1" data-min="1" min="1" max="180"><span>phút</span></div></div>
@@ -532,6 +521,24 @@
       <div>
         <div class="set-sub">Công việc</div>
         <label class="sw-row"><span>Tự đánh dấu xong khi đủ số phiên</span><input type="checkbox" class="switch" data-set="autoComplete"></label>
+      </div>
+    </div>
+    </div>
+    <div data-spanel="look" hidden>
+      <div class="tp-sub">Chế độ</div>
+      <div class="seg" id="themeSeg">
+        <button data-theme="light"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> Sáng</button>
+        <button data-theme="dark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Tối</button>
+        <button data-theme="custom"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Tuỳ chỉnh</button>
+      </div>
+      <div id="customBox">
+        <div class="tp-sub">Chủ đề có sẵn</div>
+        <div class="presets" id="presets"></div>
+        <div class="tp-sub">Tự chọn màu</div>
+        <div class="tp-colors">
+          <label>Màu nhấn <input type="color" id="cAccent"></label>
+          <label>Màu nền <input type="color" id="cBg"></label>
+        </div>
       </div>
     </div>
     <div class="modal-foot"><button class="btn btn-primary" id="setOk">OK</button></div>
@@ -718,9 +725,9 @@
     $('meta[name=theme-color]').content = bgColor;
     const ico = encodeURIComponent(txt('brandEmoji'));
     $('link[rel=icon]').href = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${ico}</text></svg>`;
-    renderThemePop();
+    renderThemeSettings();
   }
-  function renderThemePop(){
+  function renderThemeSettings(){
     $$('#themeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === settings.theme));
     $('#customBox').hidden = settings.theme !== 'custom';
     const c = settings.custom;
@@ -731,15 +738,6 @@
     $('#cAccent').value = c.accent; $('#cBg').value = c.bg;
   }
   const setTheme = t => { settings.theme = t; saveSettings(); applyTheme(); };
-  $('#themeBtn').onclick = e => {
-    e.stopPropagation();
-    const open = $('#themePop').hidden;
-    $('#themePop').hidden = !open;
-    $('#themeBtn').setAttribute('aria-expanded', open);
-  };
-  document.addEventListener('click', e => {
-    if (!$('#themePop').hidden && !e.target.closest('#themePop, #themeBtn')) { $('#themePop').hidden = true; $('#themeBtn').setAttribute('aria-expanded', false); }
-  });
   $('#themeSeg').onclick = e => { const b = e.target.closest('[data-theme]'); if (b) setTheme(b.dataset.theme); };
   $('#presets').onclick = e => {
     const b = e.target.closest('[data-preset]');
@@ -761,6 +759,12 @@
     $('#setModal').hidden = false;
   }
   const closeSettings = () => { $('#setModal').hidden = true; };
+  function showSetTab(name){
+    $$('.set-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.stab === name));
+    $$('[data-spanel]').forEach(p => p.hidden = p.dataset.spanel !== name);
+  }
+  $('.set-tabs').onclick = e => { const b = e.target.closest('[data-stab]'); if (b) showSetTab(b.dataset.stab); };
+  showSetTab('timer');
   $('#setBtn').onclick = openSettings;
   $('#setOk').onclick = $('#setClose').onclick = closeSettings;
   $('#setModal').onclick = e => { if (e.target === e.currentTarget) closeSettings(); };
