@@ -624,6 +624,7 @@
       <div class="music-head">
         <div class="section-title" data-i18n="musicTitle"></div>
         <div class="music-tools">
+          <button class="link-btn" id="ytEditBtn" aria-pressed="false" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <span data-i18n="ytChange"></span></button>
           <button class="link-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> <span data-i18n="soundBtn"></span></button>
           <button class="link-btn" id="theaterBtn" aria-pressed="false"></button>
         </div>
@@ -1041,6 +1042,7 @@
     theaterOn: ['Xem lớn', 'Theater'],
     theaterOff: ['Thu nhỏ', 'Exit theater'],
     ytSave: ['Lưu', 'Save'],
+    ytChange: ['Đổi link', 'Change link'],
     ytPh: ['Dán link YouTube cho "{mode}" (bài giảng, nhạc…)', 'Paste a YouTube link for "{mode}" (lecture, music…)'],
     errYT: ['Link YouTube không hợp lệ', 'This is not a YouTube link'],
     errYTEmpty: ['Hãy dán một link YouTube', 'Please paste a YouTube link'],
@@ -1729,13 +1731,25 @@
       </div>`).join('');
   }
   // Ô dán link ngay trên trình phát, gắn với chế độ đang chọn
+  // Đã có link thì ẩn ô nhập, chỉ hiện nút "Đổi link"; chưa có link thì luôn hiện ô nhập
+  let ytEditing = false;
   function renderYTForm(){
-    const mode = t('mode' + modeIdx);
+    const mode = t('mode' + modeIdx), has = !!settings.music[modeIdx];
     $('#ytMode').textContent = mode;
     $('#ytUrl').value = settings.music[modeIdx] || '';
     $('#ytUrl').placeholder = t('ytPh', { mode });
     clearErrors($('#ytForm'));
+    $('#ytForm').hidden = has && !ytEditing;
+    $('#ytEditBtn').hidden = !has;
+    $('#ytEditBtn').setAttribute('aria-pressed', ytEditing);
+    fitPlayer();
   }
+  function editYT(on){
+    ytEditing = on; renderYTForm();
+    if (on) { $('#ytUrl').focus(); $('#ytUrl').select(); }
+  }
+  $('#ytEditBtn').onclick = () => editYT(!ytEditing);
+  $('#ytUrl').addEventListener('keydown', e => { if (e.key === 'Escape' && settings.music[modeIdx]) { e.stopPropagation(); editYT(false); } });
   function setMusic(i, url){
     const mode = t('mode' + i);
     settings.music[i] = url; saveSettings();
@@ -1755,7 +1769,8 @@
     const inp = $('#ytUrl'), url = inp.value.trim();
     if (!url && !settings.music[modeIdx]) return fieldError(inp, 'errYTEmpty');
     if (url && !parseYT(url)) return fieldError(inp, 'errYT');
-    if (url !== settings.music[modeIdx]) setMusic(modeIdx, url);
+    ytEditing = false;
+    if (url !== settings.music[modeIdx]) setMusic(modeIdx, url); else renderYTForm();
     inp.blur();
   };
   // Dán link là lưu luôn, không cần bấm Lưu
@@ -1815,7 +1830,7 @@
     $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
     stop(); total = left = settings.minutes[i] * 60; warned = false;
     $('#pomoLabel').textContent = t('label' + i);
-    renderClock(); renderSessions(); renderMusicLinks(); renderYTForm();
+    renderClock(); renderSessions(); renderMusicLinks(); ytEditing = false; renderYTForm();
     if (run) start(); // start() tự nạp và phát video của chế độ mới
     if (!run || !settings.musicAuto) musicLoad(false);
   }
