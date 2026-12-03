@@ -130,8 +130,6 @@
   .badge.past{background:var(--soft);color:var(--muted)}
   .del{border:0;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;padding:6px;border-radius:9px;line-height:1;flex-shrink:0}
   .del:hover{background:var(--soft);color:var(--p1)}
-  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
-    background:color-mix(in srgb, var(--pc) 15%, var(--card));color:var(--pc);white-space:nowrap}
 
   /* ============ Pomodoro ============ */
   .pomo{text-align:center;--mode:var(--accent)}
@@ -184,7 +182,8 @@
   .field-err .ic{width:15px;height:15px}
   form.has-err{transition:row-gap .15s, margin-bottom .15s}
   form.task-add.has-err{margin-bottom:36px}
-  form.add.has-err,form.quick.has-err{row-gap:34px}
+  form.add.has-err{row-gap:34px;margin-bottom:42px}
+  form.quick.has-err{row-gap:34px;margin-bottom:26px}
   @keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
   @keyframes errIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
@@ -263,15 +262,6 @@
   .empty{color:var(--muted);text-align:center;padding:20px 0}
 
   form.add{display:grid;grid-template-columns:auto 1fr 150px 120px auto;gap:10px;align-items:end;margin-bottom:22px}
-  .prio-row{grid-column:1 / -1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .prio-label{font-size:12px;font-weight:600;color:var(--muted);cursor:help}
-  .prio-pick{display:flex;gap:6px;flex-wrap:wrap}
-  .pp{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 11px;cursor:pointer;text-align:left;transition:.15s;color:var(--text);line-height:1.25}
-  .pp b{display:block;font-size:12.5px;font-weight:700}
-  .pp small{display:block;font-size:10.5px;color:var(--muted)}
-  .pp:hover{border-color:color-mix(in srgb, var(--pc) 50%, var(--line))}
-  .pp[aria-pressed=true]{border-color:var(--pc);background:color-mix(in srgb, var(--pc) 13%, var(--card))}
-  .pp[aria-pressed=true] b{color:var(--pc)}
 
   .list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:var(--card);cursor:pointer;transition:.18s}
@@ -286,15 +276,7 @@
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
   .cal-title{font-size:22px;font-weight:800;letter-spacing:-.3px}
   .cal-nav{display:flex;gap:6px}
-  .prio-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-  .pb-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
-  .pb{border:1.5px solid transparent;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;
-    background:color-mix(in srgb, var(--pc) 12%, var(--card));color:var(--pc);transition:.15s}
-  .pb b{margin-left:3px}
-  .pb.on{border-color:var(--pc);background:color-mix(in srgb, var(--pc) 22%, var(--card))}
   .pb-clear{border:0;background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:underline}
-  .tips{display:grid;gap:6px;margin-bottom:16px}
-  .tip{font-size:13px;background:var(--soft);border-radius:12px;padding:9px 12px;line-height:1.45}
   .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
   .wd{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
   .wd.sun{color:var(--p1)}
@@ -310,7 +292,6 @@
   .evs{display:flex;flex-direction:column;gap:3px;min-width:0}
   .ev{display:block;font-size:11px;font-weight:600;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     background:color-mix(in srgb, var(--pc) 15%, var(--card));color:var(--pc);border-left:3px solid var(--pc)}
-  .ev.done{opacity:.5;text-decoration:line-through}
   .more{font-size:10.5px;color:var(--muted);font-weight:600;padding-left:2px}
   .day.is-today{background:linear-gradient(150deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent));border-color:transparent;color:#fff;
     box-shadow:0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent)}
@@ -323,17 +304,11 @@
   .dd-list{display:grid;gap:8px;margin-bottom:14px}
   .dd-item{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:var(--soft);border-radius:13px;border-left:4px solid var(--pc);flex-wrap:wrap}
   .dd-item.p0{border-left-color:var(--line)}
-  .dd-item.done .n{text-decoration:line-through;opacity:.55}
-  .dd-chk{--cbx:var(--pc)}
   .dd-item .tm{font-size:12px;font-weight:700;color:var(--accent);background:var(--card);padding:3px 8px;border-radius:7px;font-variant-numeric:tabular-nums}
   .dd-item .tm.all{color:var(--muted);font-weight:600}
   .dd-item .n{flex:1 1 120px;font-weight:600;min-width:0;cursor:pointer;overflow-wrap:anywhere}
   .dd-item .n:hover{color:var(--accent)}
-  select.prio-sel{width:auto;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;
-    background:color-mix(in srgb, var(--pc) 15%, var(--card));color:var(--pc);box-shadow:none}
-  .dd-item.p0 select.prio-sel{background:var(--card);color:var(--muted)}
   form.quick{display:grid;grid-template-columns:auto 1fr 120px auto;gap:8px}
-  form.quick .prio-row{margin-top:4px}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;display:flex;align-items:center;gap:10px;
@@ -349,7 +324,6 @@
     .tab{font-size:12.5px;padding:11px 4px}
     form.add{grid-template-columns:1fr 1fr}
     form.add .btn{grid-column:1 / -1}
-    .prio-pick{display:grid;grid-template-columns:1fr 1fr;width:100%}
     .units{gap:6px}
     .item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;padding:12px}
     .item .em{width:40px;height:40px;font-size:22px;grid-row:1 / span 2}
@@ -479,10 +453,6 @@
           <input id="time" type="time">
         </div>
         <button class="btn btn-primary" type="submit" data-i18n="add"></button>
-        <div class="prio-row">
-          <span class="prio-label" data-i18n-title="prioHelp"><span data-i18n="prio"></span> <span style="font-weight:400" data-i18n="optional"></span></span>
-          <div class="prio-pick" id="addPrio"></div>
-        </div>
       </form>
       <div class="section-title" data-i18n="yourEvents"></div>
       <div class="list" id="list"></div>
@@ -499,8 +469,6 @@
         <button class="icon-btn" id="calNext" data-i18n-title="nextMonth">›</button>
       </div>
     </div>
-    <div class="prio-bar" id="prioBar"></div>
-    <div class="tips" id="tips"></div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="day-detail" id="dayDetail"></div>
   </section>
@@ -788,8 +756,6 @@
     date: ['Ngày', 'Date'],
     time: ['Giờ', 'Time'],
     optional: ['(tuỳ chọn)', '(optional)'],
-    prio: ['⚖️ Ưu tiên', '⚖️ Priority'],
-    prioHelp: ['Ma trận Eisenhower: phân loại theo mức Khẩn cấp và Quan trọng để làm đúng việc trước', 'Eisenhower matrix: sort by urgency and importance to do the right thing first'],
     yourEvents: ['Sự kiện của bạn', 'Your events'],
     noEvTitle: ['Chưa có sự kiện nào', 'No events yet'],
     noEvSub: ['Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược', 'Add a special day below to start counting down'],
@@ -809,22 +775,10 @@
     emptyList: ['Danh sách trống. Hãy thêm sự kiện đầu tiên nhé! ✨', 'Nothing here yet. Add your first event! ✨'],
     evXmas: ['Giáng sinh', 'Christmas'], evNewYear: ['Năm mới', 'New Year'], evTet: ['Tết Nguyên Đán', 'Lunar New Year'],
 
-    p1n: ['Làm ngay', 'Do now'], p1s: ['Gấp · Quan trọng', 'Urgent · Important'],
-    p2n: ['Lên lịch', 'Schedule'], p2s: ['Quan trọng · Chưa gấp', 'Important · Not urgent'],
-    p3n: ['Uỷ thác', 'Delegate'], p3s: ['Gấp · Ít quan trọng', 'Urgent · Less important'],
-    p4n: ['Để sau', 'Later'], p4s: ['Không gấp · Ít quan trọng', 'Not urgent · Less important'],
 
     prevMonth: ['Tháng trước', 'Previous month'], nextMonth: ['Tháng sau', 'Next month'],
     today: ['Hôm nay', 'Today'],
     calTitle: ['Tháng {m}, {y}', '{m} {y}'],
-    prio7: ['Ưu tiên · 7 ngày tới', 'Priority · next 7 days'],
-    filterHint: ['{sub} — bấm để lọc lịch', '{sub} — click to filter'],
-    clearFilter: ['✕ Bỏ lọc', '✕ Clear filter'],
-    tipOverdue: ['⏰ Có <b>{n}</b> việc ưu tiên đã qua ngày mà chưa đánh dấu xong.', '⏰ <b>{n}</b> priority item is past due and not done.|⏰ <b>{n}</b> priority items are past due and not done.'],
-    tipSoon: ['⚡ <b>{n}</b> việc "{p2}" sắp đến hạn — nên chuyển sang "{p1}".', '⚡ <b>{n}</b> "{p2}" item is due soon — consider moving it to "{p1}".|⚡ <b>{n}</b> "{p2}" items are due soon — consider moving them to "{p1}".'],
-    tipQ1: ['🔥 Tuần này có <b>{n}</b> việc "{p1}". Quá nhiều việc gấp thường do việc quan trọng không được lên lịch từ sớm.', '🔥 <b>{n}</b> "{p1}" items this week. Too many urgent tasks usually means important ones were not scheduled early.'],
-    tipNoQ2: ['📅 Chưa có việc nào "{p2}". Đây là nhóm tạo ra giá trị lâu dài — hãy lên lịch ít nhất 1 việc.', '📅 No "{p2}" items yet. This group creates long-term value — schedule at least one.'],
-    tipDefault: ['💡 Con người có xu hướng chọn việc gấp hơn việc quan trọng. Khi tạo sự kiện, hãy gắn mức ưu tiên và dành nhiều thời gian cho nhóm "{p2}".', '💡 People tend to pick urgent over important. Tag events with a priority and spend more time on "{p2}".'],
     more: ['+{n} nữa', '+{n} more'],
     relIn: ['Còn {n} ngày nữa', 'In {n} day|In {n} days'],
     relAgo: ['{n} ngày trước', '{n} day ago|{n} days ago'],
@@ -832,13 +786,8 @@
     leapWord: [' (nhuận)', ' (leap)'],
     allDay: ['Cả ngày', 'All day'],
     viewCountdown: ['Xem đếm ngược', 'View countdown'],
-    changePrio: ['Đổi mức ưu tiên', 'Change priority'],
-    addPrioOpt: ['＋ Ưu tiên', '＋ Priority'],
     quickPh: ['Thêm sự kiện cho ngày này…', 'Add an event for this day…'],
     quickTimeTitle: ['Giờ (tuỳ chọn, để trống nếu cả ngày)', 'Time (optional, leave empty for all day)'],
-    doneToast: ['Hoàn thành!', 'Done!'],
-    prioSet: ['Đã đặt ưu tiên: {p}', 'Priority set: {p}'],
-    prioCleared: ['Đã bỏ mức ưu tiên', 'Priority removed'],
 
     stTimer: ['Hẹn giờ', 'Timer'], stSound: ['Âm thanh', 'Sound'], stNotify: ['Thông báo', 'Notifications'],
     stLook: ['Giao diện', 'Appearance'], stGeneral: ['Chung', 'General'],
@@ -974,11 +923,6 @@
   const modeVars = () => ({ focus: t('mode0'), short: t('mode1'), long: t('mode2') });
   const locale = () => settings.lang === 'en' ? 'en-US' : 'vi-VN';
   const fmtDate = d => d.toLocaleDateString(locale(), { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
-
-  /* ---------- Mức ưu tiên (Ma trận Eisenhower) ---------- */
-  const PRIO_ICON = { 1: '🔥', 2: '📅', 3: '🤝', 4: '💤' };
-  const prioName = q => t('p' + q + 'n'), prioSub = q => t('p' + q + 's');
-  const prioLabel = q => `${PRIO_ICON[q]} ${prioName(q)}`;
 
   /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
   const INT = Math.floor, TZ = 7, PI = Math.PI;
@@ -1198,7 +1142,6 @@
     renderToday(); renderStartBtn(); renderClock();
     $('#pomoLabel').textContent = t('label' + modeIdx);
     renderPlayerMsg(); renderMusicLinks(); renderTasks(); renderThemeSettings();
-    $('#addPrio').innerHTML = pickerHTML();
     renderAll();
   }
 
@@ -1537,7 +1480,7 @@
   // Chuyển các việc từ tab "Ưu tiên" cũ thành sự kiện có mức ưu tiên
   const oldTasks = store.get('tasks', null);
   if (oldTasks) {
-    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: '📌', name: x.title, date: x.due || ymd(new Date()), prio: x.q }));
+    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: '📌', name: x.title, date: x.due || ymd(new Date()) }));
     store.del('tasks');
     store.set('countdownEvents', events);
   }
@@ -1558,8 +1501,8 @@
     if (pa !== pb) return pa ? 1 : -1;
     return pa ? eventTime(b) - eventTime(a) : eventTime(a) - eventTime(b);
   });
-  // Trong cùng một ngày: theo giờ, rồi theo mức ưu tiên
-  const byTime = (a, b) => (a.time || '').localeCompare(b.time || '') || (a.prio || 9) - (b.prio || 9);
+  // Trong cùng một ngày: sắp theo giờ
+  const byTime = (a, b) => (a.time || '').localeCompare(b.time || '');
   const timeTag = e => e.time ? ` · 🕑 ${e.time}` : '';
   function status(e){
     const d = daysLeft(e.date);
@@ -1573,12 +1516,11 @@
   }
   const heroEvent = () => { const list = sorted(); return list.find(e => e.id === activeId) || list[0]; };
 
-  function addEvent(emoji, name, date, time, prio){
+  function addEvent(emoji, name, date, time){
     const e = { id: Date.now(), emoji, name, date };
     if (time) e.time = time;
-    if (prio) e.prio = prio;
     events.push(e); activeId = e.id; save(); renderAll();
-    toast(t('added', { name }) + (time ? t('addedAt', { time }) : '') + (prio ? ' · ' + prioLabel(prio) : ''));
+    toast(t('added', { name }) + (time ? t('addedAt', { time }) : ''));
   }
   function deleteEvent(id){
     const e = events.find(x => x.id === id);
@@ -1596,7 +1538,7 @@
     if (!mins) return;
     const now = Date.now();
     events.forEach(e => {
-      if (!e.time || e.done || reminded[remindKey(e)]) return;
+      if (!e.time || reminded[remindKey(e)]) return;
       const diff = eventTime(e) - now;
       if (diff <= 0 || diff > mins * 6e4) return;
       reminded[remindKey(e)] = 1;
@@ -1608,18 +1550,6 @@
     Object.keys(reminded).forEach(k => { if (!live.has(k)) delete reminded[k]; });
     store.set('reminded', reminded);
   }
-
-  /* ---------- Bộ chọn mức ưu tiên ---------- */
-  const pickerHTML = () => [1, 2, 3, 4].map(q =>
-    `<button type="button" class="pp p${q}" data-p="${q}" aria-pressed="false" title="${prioSub(q)}"><b>${prioLabel(q)}</b><small>${prioSub(q)}</small></button>`).join('');
-  const pickVal = el => +(el.querySelector('.pp[aria-pressed=true]')?.dataset.p || 0);
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.pp');
-    if (!b) return;
-    const on = b.getAttribute('aria-pressed') === 'true';
-    b.parentElement.querySelectorAll('.pp').forEach(x => x.setAttribute('aria-pressed', 'false'));
-    b.setAttribute('aria-pressed', String(!on));
-  });
 
   /* ---------- Đếm ngược ---------- */
   function renderHero(){
@@ -1636,7 +1566,7 @@
     h.innerHTML = `
       <div class="hero-emoji">${e.emoji}</div>
       <div class="hero-title">${esc(e.name)}</div>
-      <div class="hero-date">${fmtDate(target)}${timeTag(e)}${lunar}${e.prio ? ' · ' + prioLabel(e.prio) : ''}</div>
+      <div class="hero-date">${fmtDate(target)}${timeTag(e)}${lunar}</div>
       ${units ? `<div class="units">${units.map(([v, k], i) => `<div class="unit"><b>${i ? pad(v) : v}</b><small>${t(k)}</small></div>`).join('')}</div>`
               : `<div style="margin-top:20px"><span class="badge">${status(e)[0]}</span></div>`}`;
   }
@@ -1649,7 +1579,7 @@
         <div class="em">${e.emoji}</div>
         <div class="info">
           <div class="name">${esc(e.name)}</div>
-          <div class="date"><span>${fmtDate(toDate(e.date)) + timeTag(e)}</span>${e.prio ? `<span class="pill p${e.prio}">${prioLabel(e.prio)}</span>` : ''}</div>
+          <div class="date"><span>${fmtDate(toDate(e.date)) + timeTag(e)}</span></div>
         </div>
         <span class="badge ${cls}">${st}</span>
         <button class="del" title="${t('del')}" data-del="${e.id}">✕</button>
@@ -1669,34 +1599,13 @@
     ev.preventDefault();
     if (!validate([[$('#name'), 'errEvName'], [$('#date'), 'errDate']])) return;
     const name = $('#name').value.trim(), date = $('#date').value;
-    addEvent($('#emoji').value, name, date, $('#time').value, pickVal($('#addPrio')));
+    addEvent($('#emoji').value, name, date, $('#time').value);
     $('#name').value = ''; $('#date').value = ''; $('#time').value = '';
-    $('#addPrio').innerHTML = pickerHTML();
   };
 
   /* ---------- Lịch ---------- */
   const calView = new Date(); calView.setDate(1);
-  let selDay = ymd(new Date()), calFilter = 0;
-
-  function renderPrioBar(){
-    // Đếm các việc có ưu tiên, chưa xong, trong 7 ngày tới
-    const upcoming = events.filter(e => e.prio && !e.done && daysLeft(e.date) >= 0 && daysLeft(e.date) <= 6);
-    $('#prioBar').innerHTML = `<span class="pb-label">${t('prio7')}</span>` +
-      [1, 2, 3, 4].map(q => `<button class="pb p${q} ${calFilter === q ? 'on' : ''}" data-filter="${q}" title="${t('filterHint', { sub: prioSub(q) })}">${prioLabel(q)}<b>${upcoming.filter(e => e.prio === q).length}</b></button>`).join('') +
-      (calFilter ? `<button class="pb-clear" data-filter="0">${t('clearFilter')}</button>` : '');
-
-    // Gợi ý dựa trên nghiên cứu: người ta hay chọn việc gấp thay vì việc quan trọng
-    const open = events.filter(e => e.prio && !e.done), tips = [], p1 = prioLabel(1), p2 = prioLabel(2);
-    const overdue = open.filter(e => daysLeft(e.date) < 0).length;
-    if (overdue) tips.push(t('tipOverdue', { n: overdue }));
-    const soon = open.filter(e => e.prio === 2 && daysLeft(e.date) >= 0 && daysLeft(e.date) <= 1).length;
-    if (soon) tips.push(t('tipSoon', { n: soon, p1, p2 }));
-    const q1 = upcoming.filter(e => e.prio === 1).length;
-    if (q1 > 5) tips.push(t('tipQ1', { n: q1, p1 }));
-    else if (open.length && !open.some(e => e.prio === 2 && daysLeft(e.date) >= 0)) tips.push(t('tipNoQ2', { p2 }));
-    if (!tips.length) tips.push(t('tipDefault', { p2 }));
-    $('#tips').innerHTML = tips.slice(0, 2).map(x => `<div class="tip">${x}</div>`).join('');
-  }
+  let selDay = ymd(new Date());
 
   function renderCal(){
     const y = calView.getFullYear(), m = calView.getMonth(), ws = settings.weekStart;
@@ -1711,34 +1620,29 @@
     let html = [0, 1, 2, 3, 4, 5, 6].map(i => { const wd = (ws + i) % 7; return `<div class="wd ${wd === 0 ? 'sun' : ''}">${WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][wd]}</div>`; }).join('');
     for (let i = 0; i < weeks * 7; i++) {
       const d = new Date(y, m, 1 - offset + i), s = ymd(d), l = toLunar(d);
-      const evs = (byDate[s] || []).filter(e => !calFilter || e.prio === calFilter);
+      const evs = byDate[s] || [];
       const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
       html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? e.time + ' ' : ''}${e.name}`).join('\n'))}">
         <span class="d-top"><span class="sd">${d.getDate()}</span><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span></span>
-        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p${e.prio || 0} ${e.done ? 'done' : ''}">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
+        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
       </button>`;
     }
     $('#calGrid').innerHTML = html;
-    renderPrioBar();
     renderDayDetail(byDate[selDay] || []);
   }
 
   function renderDayDetail(evs){
     const d = toDate(selDay), dl = daysLeft(selDay);
     const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl });
-    const prioOptions = q => `<option value="0" ${!q ? 'selected' : ''}>${t('addPrioOpt')}</option>` +
-      [1, 2, 3, 4].map(p => `<option value="${p}" ${q === p ? 'selected' : ''}>${prioLabel(p)}</option>`).join('');
     $('#dayDetail').innerHTML = `
       <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
       <div class="dd-lunar">${settings.showLunar ? `🌙 ${t('lunar')}: ${lunarText(d)} · ` : ''}${rel}</div>
       <div class="dd-list">${evs.map(e => `
-        <div class="dd-item p${e.prio || 0} ${e.done ? 'done' : ''}" data-id="${e.id}">
-          ${e.prio ? `<input type="checkbox" class="cbx dd-chk" ${e.done ? 'checked' : ''} title="${t('markDone')}">` : ''}
+        <div class="dd-item p0" data-id="${e.id}">
           <span>${e.emoji}</span>
           <span class="tm ${e.time ? '' : 'all'}">${e.time || t('allDay')}</span>
           <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
-          <select class="prio-sel" title="${t('changePrio')}">${prioOptions(e.prio || 0)}</select>
           <button class="del" data-del="${e.id}" title="${t('del')}">✕</button>
         </div>`).join('')}</div>
       <form class="quick" id="quickForm" novalidate>
@@ -1746,10 +1650,6 @@
         <div class="field"><input id="qName" placeholder="${t('quickPh')}" maxlength="80" required></div>
         <input id="qTime" type="time" title="${t('quickTimeTitle')}">
         <button class="btn btn-primary btn-sm" type="submit">${t('add')}</button>
-        <div class="prio-row">
-          <span class="prio-label" title="${t('prioHelp')}">${t('prio')} <span style="font-weight:400">${t('optional')}</span></span>
-          <div class="prio-pick" id="qPrio">${pickerHTML()}</div>
-        </div>
       </form>`;
   }
 
@@ -1761,13 +1661,6 @@
     if (d.getMonth() !== calView.getMonth()) calView.setFullYear(d.getFullYear(), d.getMonth(), 1);
     renderCal();
   };
-  $('#prioBar').onclick = e => {
-    const b = e.target.closest('[data-filter]');
-    if (!b) return;
-    const q = +b.dataset.filter;
-    calFilter = calFilter === q ? 0 : q;
-    renderCal();
-  };
   const evOf = el => events.find(x => x.id === +el.closest('[data-id]')?.dataset.id);
   $('#dayDetail').onclick = e => {
     const del = e.target.closest('[data-del]');
@@ -1776,21 +1669,10 @@
       activeId = evOf(e.target).id; save(); renderAll(); showTab('count'); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
-  $('#dayDetail').onchange = e => {
-    const ev = e.target.closest('[data-id]') && evOf(e.target);
-    if (!ev) return;
-    if (e.target.matches('.dd-chk')) { ev.done = e.target.checked; if (ev.done) toast(t('doneToast'), true); }
-    if (e.target.matches('.prio-sel')) {
-      const q = +e.target.value;
-      if (q) ev.prio = q; else { delete ev.prio; delete ev.done; }
-      toast(q ? t('prioSet', { p: prioLabel(q) }) : t('prioCleared'));
-    }
-    save(); renderAll();
-  };
   $('#dayDetail').onsubmit = e => {
     e.preventDefault();
     if (!validate([[$('#qName'), 'errEvName']])) return;
-    addEvent($('#qEmoji').value, $('#qName').value.trim(), selDay, $('#qTime').value, pickVal($('#qPrio')));
+    addEvent($('#qEmoji').value, $('#qName').value.trim(), selDay, $('#qTime').value);
   };
   const shiftMonth = n => { calView.setMonth(calView.getMonth() + n); renderCal(); };
   $('#calPrev').onclick = () => shiftMonth(-1);
