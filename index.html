@@ -178,7 +178,7 @@
 
   /* ============ Công việc trong Pomodoro ============ */
   .tasks{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);text-align:left}
-  form.task-add{display:grid;grid-template-columns:1fr 120px auto;gap:8px;margin-bottom:12px}
+  form.task-add{display:grid;grid-template-columns:1fr 104px auto;gap:8px;margin-bottom:12px}
   .task-list{display:grid;gap:8px}
   .task{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--card);cursor:pointer;transition:.15s}
   .task:hover{border-color:color-mix(in srgb, var(--mode) 40%, var(--line))}
@@ -192,23 +192,40 @@
   /* ============ Cài đặt hẹn giờ ============ */
   .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:48px 16px;overflow-y:auto;
     background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  .modal-box{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.3);padding:26px;animation:pop .2s ease-out}
+  .modal-box{width:100%;max-width:800px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.3);padding:26px;animation:pop .2s ease-out}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-  .set-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;background:var(--soft);border-radius:15px;margin-bottom:24px}
-  .set-tab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;padding:11px 8px;border-radius:11px;
-    font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:.2s}
-  .set-tab:hover{color:var(--text)}
-  .set-tab[aria-selected=true]{background:var(--card);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.08)}
+  /* Menu bên trái (desktop) · thanh ngang vuốt được (mobile) */
+  .set-layout{display:grid;grid-template-columns:184px minmax(0,1fr);gap:28px;min-height:440px}
+  .set-tabs{display:flex;flex-direction:column;gap:2px}
+  .set-tab{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:10px 12px;border-radius:11px;text-align:left;
+    font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:background .15s, color .15s;white-space:nowrap}
+  .set-tab:hover{color:var(--text);background:color-mix(in srgb, var(--soft) 60%, transparent)}
+  .set-tab[aria-selected=true]{background:var(--soft);color:var(--text)}
+  .set-tab[aria-selected=true] .ic{color:var(--accent)}
+  .set-body{min-width:0}
+  .set-body > [data-spanel] > .tp-sub:first-child,.set-body > [data-spanel] > .set-grid:first-child{margin-top:0}
   .modal-title{font-size:20px;font-weight:800}
   .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
   .set-grid > div{min-width:0}
   .unit-input{position:relative}
-  .unit-input input{padding-right:56px}
+  .unit-input input{padding-right:58px}
+  .unit-input.sm input{padding-right:34px}
   .unit-input span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none}
   .hint{font-size:12px;color:var(--muted);margin-top:6px}
   .set-sep{border:0;border-top:1px solid var(--line);margin:22px 0 16px}
   .set-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
   .set-sub{font-weight:700;font-size:15px;margin-bottom:6px}
+  .row-hint{font-size:12px;color:var(--muted);margin:-4px 0 6px;line-height:1.45}
+  select.mini{width:auto;min-width:120px;padding:7px 10px;font-size:13.5px;border-radius:10px;cursor:pointer}
+  .seg.two{grid-template-columns:1fr 1fr}
+  .seg.four{grid-template-columns:repeat(4,1fr)}
+  .kbd-list{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:13.5px;margin:6px 0 4px}
+  .kbd-list span:first-child{display:flex;gap:4px}
+  kbd{font:600 12px/1 "Be Vietnam Pro",sans-serif;min-width:28px;padding:5px 8px;border-radius:7px;text-align:center;
+    background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;color:var(--text)}
+  .data-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .btn-danger{color:var(--p1)}
+  .btn .ic{margin-right:2px}
   label.sw-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;margin:0;font-size:14px;font-weight:500;color:var(--text);cursor:pointer}
   input.switch{appearance:none;-webkit-appearance:none;flex-shrink:0;width:46px;height:26px;padding:0;border:0;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
   input.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
@@ -330,7 +347,12 @@
     .badge{font-size:12px;padding:5px 9px}
     .cal-title{font-size:17px;white-space:nowrap}
     .icon-btn{white-space:nowrap;height:36px;min-width:36px;padding:0 10px}
-    .set-tab{font-size:13px;gap:6px;padding:10px 4px}
+    .set-layout{grid-template-columns:1fr;gap:16px;min-height:0}
+    .set-tabs{flex-direction:row;overflow-x:auto;gap:4px;padding:4px;background:var(--soft);border-radius:14px;scrollbar-width:none}
+    .set-tabs::-webkit-scrollbar{display:none}
+    .set-tab{flex:0 0 auto;font-size:13px;gap:6px;padding:9px 12px}
+    .set-tab[aria-selected=true]{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.08)}
+    .seg.four{grid-template-columns:1fr 1fr}
     .link-row{grid-template-columns:1fr;gap:4px}
     .cal-grid{gap:3px}
     .day{min-height:58px;padding:5px 4px;border-radius:10px}
@@ -342,7 +364,7 @@
     .more{display:none}
     form.quick{grid-template-columns:auto 1fr}
     form.quick #qTime{width:auto}
-    form.task-add{grid-template-columns:1fr 110px}
+    form.task-add{grid-template-columns:1fr 96px}
     form.task-add .btn{grid-column:1 / -1}
     .modal{padding:20px 12px}
     .modal-box{padding:20px}
@@ -355,30 +377,30 @@
 <div class="app">
   <header>
     <div class="brand">
-      <span class="brand-emoji" data-edit="brandEmoji">🍅</span>
+      <span class="brand-emoji">🍅</span>
       <div>
-        <div class="brand-name" data-edit="brand">Pomodoro</div>
-        <div class="brand-sub" data-edit="slogan">Tập trung · Nghỉ ngơi · Đếm ngày</div>
+        <div class="brand-name">Pomodoro</div>
+        <div class="brand-sub" data-i18n="brandSub"></div>
       </div>
     </div>
     <div class="head-right">
       <span class="today-text" id="today"></span>
-      <button class="icon-btn" id="setBtn" title="Cài đặt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> <span>Cài đặt</span></button>
+      <button class="icon-btn" id="setBtn" data-i18n-title="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="settings"></span></button>
     </div>
   </header>
 
   <div class="tabs" role="tablist">
-    <div class="tab" role="tab" tabindex="0" data-tab="pomo">⏱️ <span data-edit="tab1">Pomodoro</span></div>
-    <div class="tab" role="tab" tabindex="0" data-tab="count">⏳ <span data-edit="tab2">Đếm ngược ngày</span></div>
-    <div class="tab" role="tab" tabindex="0" data-tab="cal">🗓️ <span data-edit="tab3">Lịch</span></div>
+    <div class="tab" role="tab" tabindex="0" data-tab="pomo">⏱️ <span data-i18n="tabPomo"></span></div>
+    <div class="tab" role="tab" tabindex="0" data-tab="count">⏳ <span data-i18n="tabCount"></span></div>
+    <div class="tab" role="tab" tabindex="0" data-tab="cal">🗓️ <span data-i18n="tabCal"></span></div>
   </div>
 
   <!-- POMODORO -->
   <section class="panel card pomo" id="panel-pomo" data-mode="0">
     <div class="modes">
-      <div class="mode" role="button" tabindex="0" data-i="0" data-label="Tập trung làm việc"><span data-edit="mode0">Tập trung</span></div>
-      <div class="mode" role="button" tabindex="0" data-i="1" data-label="Nghỉ ngắn, thư giãn nhé"><span data-edit="mode1">Nghỉ ngắn</span></div>
-      <div class="mode" role="button" tabindex="0" data-i="2" data-label="Nghỉ dài, đi lại một chút"><span data-edit="mode2">Nghỉ dài</span></div>
+      <div class="mode" role="button" tabindex="0" data-i="0"><span data-i18n="mode0"></span></div>
+      <div class="mode" role="button" tabindex="0" data-i="1"><span data-i18n="mode1"></span></div>
+      <div class="mode" role="button" tabindex="0" data-i="2"><span data-i18n="mode2"></span></div>
     </div>
     <div class="ring-wrap">
       <svg class="ring" viewBox="0 0 280 280" aria-hidden="true">
@@ -391,34 +413,34 @@
       </div>
     </div>
     <div class="row">
-      <button class="btn btn-primary" id="startBtn">▶ Bắt đầu</button>
-      <button class="btn btn-ghost" id="resetBtn">↺ Đặt lại</button>
+      <button class="btn btn-primary" id="startBtn"></button>
+      <button class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
     </div>
     <div class="sessions" id="sessions"></div>
 
     <div class="tasks">
       <div class="music-head">
-        <div class="section-title">📝 Công việc</div>
-        <button class="pb-clear" id="taskClear" hidden>Xoá việc đã xong</button>
+        <div class="section-title" data-i18n="tasksTitle"></div>
+        <button class="pb-clear" id="taskClear" data-i18n="clearDone" hidden></button>
       </div>
       <form class="task-add" id="taskForm">
-        <input id="taskName" placeholder="Bạn đang làm việc gì?" maxlength="80" required>
-        <div class="unit-input" title="Số phiên Tập trung cần để xong việc">
-          <input id="taskEst" type="number" min="1" max="20" value="1"><span>phiên</span>
+        <input id="taskName" data-i18n-ph="taskPh" maxlength="80" required>
+        <div class="unit-input sm" data-i18n-title="taskEstTitle">
+          <input id="taskEst" type="number" min="1" max="20" value="1"><span>🍅</span>
         </div>
-        <button class="btn btn-primary btn-sm" type="submit">+ Thêm</button>
+        <button class="btn btn-primary btn-sm" type="submit" data-i18n="add"></button>
       </form>
       <div class="task-list" id="taskList"></div>
     </div>
 
     <div class="music">
       <div class="music-head">
-        <div class="section-title">🎵 Nhạc</div>
-        <button class="link-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> Đổi nhạc & âm lượng</button>
+        <div class="section-title" data-i18n="musicTitle"></div>
+        <button class="link-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> <span data-i18n="soundBtn"></span></button>
       </div>
       <div class="music-body">
         <div class="player"><div id="ytPlayer"></div></div>
-        <div class="player-msg" id="playerMsg">Đang tải trình phát YouTube…</div>
+        <div class="player-msg" id="playerMsg"></div>
       </div>
     </div>
   </section>
@@ -429,28 +451,28 @@
     <div class="card">
       <form class="add" id="addForm">
         <div>
-          <label for="emoji">Biểu tượng</label>
+          <label for="emoji" data-i18n="emojiLbl"></label>
           <select id="emoji" class="emoji"></select>
         </div>
         <div>
-          <label for="name">Tên sự kiện</label>
-          <input id="name" placeholder="VD: Sinh nhật, Nộp báo cáo…" maxlength="80" required>
+          <label for="name" data-i18n="evName"></label>
+          <input id="name" data-i18n-ph="evPh" maxlength="80" required>
         </div>
         <div>
-          <label for="date">Ngày</label>
+          <label for="date" data-i18n="date"></label>
           <input id="date" type="date" required>
         </div>
         <div>
-          <label for="time">Giờ <span style="font-weight:400">(tuỳ chọn)</span></label>
+          <label for="time"><span data-i18n="time"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
           <input id="time" type="time">
         </div>
-        <button class="btn btn-primary" type="submit">+ Thêm</button>
+        <button class="btn btn-primary" type="submit" data-i18n="add"></button>
         <div class="prio-row">
-          <span class="prio-label" title="Ma trận Eisenhower: phân loại theo mức Khẩn cấp và Quan trọng để làm đúng việc trước">⚖️ Ưu tiên <span style="font-weight:400">(tuỳ chọn)</span></span>
+          <span class="prio-label" data-i18n-title="prioHelp"><span data-i18n="prio"></span> <span style="font-weight:400" data-i18n="optional"></span></span>
           <div class="prio-pick" id="addPrio"></div>
         </div>
       </form>
-      <div class="section-title" data-edit="listTitle">Sự kiện của bạn</div>
+      <div class="section-title" data-i18n="yourEvents"></div>
       <div class="list" id="list"></div>
     </div>
   </section>
@@ -460,9 +482,9 @@
     <div class="cal-head">
       <div class="cal-title" id="calTitle"></div>
       <div class="cal-nav">
-        <button class="icon-btn" id="calPrev" title="Tháng trước">‹</button>
-        <button class="icon-btn" id="calToday">Hôm nay</button>
-        <button class="icon-btn" id="calNext" title="Tháng sau">›</button>
+        <button class="icon-btn" id="calPrev" data-i18n-title="prevMonth">‹</button>
+        <button class="icon-btn" id="calToday" data-i18n="today"></button>
+        <button class="icon-btn" id="calNext" data-i18n-title="nextMonth">›</button>
       </div>
     </div>
     <div class="prio-bar" id="prioBar"></div>
@@ -471,78 +493,179 @@
     <div class="day-detail" id="dayDetail"></div>
   </section>
 
-  <footer data-edit="footer">Chúc bạn một ngày làm việc hiệu quả 🌿</footer>
+  <footer data-i18n="footer"></footer>
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- CÀI ĐẶT HẸN GIỜ -->
+<!-- CÀI ĐẶT -->
 <div class="modal" id="setModal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="modal-head">
-      <div class="modal-title" id="setTitle">Cài đặt</div>
-      <button class="del" id="setClose" title="Đóng">✕</button>
+      <div class="modal-title" id="setTitle" data-i18n="settings"></div>
+      <button class="del" id="setClose" data-i18n-title="close">✕</button>
     </div>
-    <div class="set-tabs" role="tablist">
-      <button class="set-tab" role="tab" data-stab="timer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Hẹn giờ</button>
-      <button class="set-tab" role="tab" data-stab="look"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Giao diện</button>
-      <button class="set-tab" role="tab" data-stab="sound"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg> Âm thanh</button>
-    </div>
-    <div data-spanel="timer">
-    <div class="set-grid">
-      <div><label for="setM0" id="setL0"></label><div class="unit-input"><input type="number" id="setM0" data-min="0" min="1" max="180"><span>phút</span></div></div>
-      <div><label for="setM1" id="setL1"></label><div class="unit-input"><input type="number" id="setM1" data-min="1" min="1" max="180"><span>phút</span></div></div>
-      <div><label for="setM2" id="setL2"></label><div class="unit-input"><input type="number" id="setM2" data-min="2" min="1" max="180"><span>phút</span></div></div>
-      <div>
-        <label for="setInterval">Nghỉ dài sau</label>
-        <div class="unit-input"><input type="number" id="setInterval" min="1" max="12"><span>phiên</span></div>
-        <div class="hint" id="setIntervalHint"></div>
+    <div class="set-layout">
+      <div class="set-tabs" role="tablist">
+        <button class="set-tab" role="tab" data-stab="timer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> <span data-i18n="stTimer"></span></button>
+        <button class="set-tab" role="tab" data-stab="sound"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg> <span data-i18n="stSound"></span></button>
+        <button class="set-tab" role="tab" data-stab="notify"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg> <span data-i18n="stNotify"></span></button>
+        <button class="set-tab" role="tab" data-stab="look"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> <span data-i18n="stLook"></span></button>
+        <button class="set-tab" role="tab" data-stab="general"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> <span data-i18n="stGeneral"></span></button>
       </div>
-    </div>
-    <hr class="set-sep">
-    <div class="set-cols">
-      <div>
-        <div class="set-sub">Tự động bắt đầu</div>
-        <label class="sw-row"><span id="setAF"></span><input type="checkbox" class="switch" data-set="autoFocus"></label>
-        <label class="sw-row"><span>Tự bắt đầu giờ nghỉ</span><input type="checkbox" class="switch" data-set="autoBreak"></label>
-      </div>
-      <div>
-        <div class="set-sub">Công việc</div>
-        <label class="sw-row"><span>Tự đánh dấu xong khi đủ số phiên</span><input type="checkbox" class="switch" data-set="autoComplete"></label>
-      </div>
-    </div>
-    </div>
-    <div data-spanel="look" hidden>
-      <div class="tp-sub">Chế độ</div>
-      <div class="seg" id="themeSeg">
-        <button data-theme="light"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> Sáng</button>
-        <button data-theme="dark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Tối</button>
-        <button data-theme="custom"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Tuỳ chỉnh</button>
-      </div>
-      <div id="customBox">
-        <div class="tp-sub">Chủ đề có sẵn</div>
-        <div class="presets" id="presets"></div>
-        <div class="tp-sub">Tự chọn màu</div>
-        <div class="tp-colors">
-          <label>Màu nhấn <input type="color" id="cAccent"></label>
-          <label>Màu nền <input type="color" id="cBg"></label>
+      <div class="set-body">
+
+        <!-- Hẹn giờ -->
+        <div data-spanel="timer">
+          <div class="set-grid">
+            <div><label for="setM0" data-i18n="mode0"></label><div class="unit-input"><input type="number" id="setM0" data-min="0" min="1" max="180"><span data-i18n="unitMin"></span></div></div>
+            <div><label for="setM1" data-i18n="mode1"></label><div class="unit-input"><input type="number" id="setM1" data-min="1" min="1" max="180"><span data-i18n="unitMin"></span></div></div>
+            <div><label for="setM2" data-i18n="mode2"></label><div class="unit-input"><input type="number" id="setM2" data-min="2" min="1" max="180"><span data-i18n="unitMin"></span></div></div>
+            <div>
+              <label for="setInterval" data-i18n="longAfter"></label>
+              <div class="unit-input"><input type="number" id="setInterval" min="1" max="12"><span data-i18n="unitSess"></span></div>
+              <div class="hint" data-i18n="longHint"></div>
+            </div>
+          </div>
+          <hr class="set-sep">
+          <div class="set-cols">
+            <div>
+              <div class="set-sub" data-i18n="autoStart"></div>
+              <label class="sw-row"><span data-i18n="autoFocus"></span><input type="checkbox" class="switch" data-set="autoFocus"></label>
+              <label class="sw-row"><span data-i18n="autoBreak"></span><input type="checkbox" class="switch" data-set="autoBreak"></label>
+            </div>
+            <div>
+              <div class="set-sub" data-i18n="tasksSub"></div>
+              <label class="sw-row"><span data-i18n="autoComplete"></span><input type="checkbox" class="switch" data-set="autoComplete"></label>
+            </div>
+          </div>
+          <hr class="set-sep">
+          <div class="set-sub" data-i18n="shortcutsSub"></div>
+          <label class="sw-row"><span data-i18n="shortcutsOn"></span><input type="checkbox" class="switch" data-set="shortcuts"></label>
+          <div class="kbd-list">
+            <span><kbd>Space</kbd></span><span data-i18n="kSpace"></span>
+            <span><kbd>R</kbd></span><span data-i18n="kR"></span>
+            <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><span data-i18n="k123"></span>
+            <span><kbd>,</kbd></span><span data-i18n="kComma"></span>
+            <span><kbd>Esc</kbd></span><span data-i18n="kEsc"></span>
+          </div>
         </div>
-      </div>
-    </div>
-    <div data-spanel="sound" hidden>
-      <div class="tp-sub">Nhạc YouTube cho từng chế độ</div>
-      <div id="musicLinks"></div>
-      <label class="sw-row"><span>Tự phát nhạc khi bấm Bắt đầu</span><input type="checkbox" class="switch" id="musicAuto"></label>
-      <div class="tp-sub">Âm lượng</div>
-      <div class="vol">
-        <label for="musicVol"><span>Nhạc</span><span id="musicVolVal"></span></label>
-        <input type="range" id="musicVol" min="0" max="100">
-      </div>
-      <div class="vol">
-        <label for="bellVol"><span>Chuông báo hết giờ</span><span id="bellVolVal"></span></label>
-        <div class="vol-row">
-          <input type="range" id="bellVol" min="0" max="100">
-          <button class="btn btn-ghost btn-sm" id="testBell" style="white-space:nowrap">Thử chuông</button>
+
+        <!-- Âm thanh -->
+        <div data-spanel="sound" hidden>
+          <div class="tp-sub" data-i18n="ytPerMode"></div>
+          <div id="musicLinks"></div>
+          <label class="sw-row"><span data-i18n="musicAuto"></span><input type="checkbox" class="switch" data-set="musicAuto"></label>
+          <div class="vol">
+            <label for="musicVol"><span data-i18n="volMusic"></span><span id="musicVolVal"></span></label>
+            <input type="range" id="musicVol" data-vol="musicVol" min="0" max="100">
+          </div>
+
+          <div class="tp-sub" data-i18n="bellSub"></div>
+          <div class="seg four" data-seg="bellSound">
+            <button data-val="bell" data-i18n="bkBell"></button>
+            <button data-val="digital" data-i18n="bkDigital"></button>
+            <button data-val="wood" data-i18n="bkWood"></button>
+            <button data-val="chime" data-i18n="bkChime"></button>
+          </div>
+          <label class="sw-row"><span data-i18n="bellRepeat"></span>
+            <select class="mini" data-set="bellRepeat" data-num><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </label>
+          <div class="vol">
+            <label for="bellVol"><span data-i18n="volBell"></span><span id="bellVolVal"></span></label>
+            <div class="vol-row">
+              <input type="range" id="bellVol" data-vol="bellVol" min="0" max="100">
+              <button class="btn btn-ghost btn-sm" id="testBell" style="white-space:nowrap" data-i18n="testBell"></button>
+            </div>
+          </div>
+
+          <div class="tp-sub" data-i18n="tickSub"></div>
+          <label class="sw-row"><span data-i18n="tick"></span><input type="checkbox" class="switch" data-set="tick"></label>
+          <div class="vol">
+            <label for="tickVol"><span data-i18n="volTick"></span><span id="tickVolVal"></span></label>
+            <input type="range" id="tickVol" data-vol="tickVol" min="0" max="100">
+          </div>
         </div>
+
+        <!-- Thông báo -->
+        <div data-spanel="notify" hidden>
+          <div class="tp-sub" data-i18n="browserSub"></div>
+          <label class="sw-row"><span data-i18n="browserNotify"></span><input type="checkbox" class="switch" id="notifySw"></label>
+          <div class="row-hint" id="notifyHint"></div>
+          <button class="btn btn-ghost btn-sm" id="testNotify" data-i18n="testNotify"></button>
+
+          <div class="tp-sub" data-i18n="warnSub"></div>
+          <label class="sw-row"><span data-i18n="warnBefore"></span>
+            <select class="mini" data-set="warnBefore" data-num>
+              <option value="0" data-i18n="off"></option><option value="1"></option><option value="2"></option><option value="5"></option>
+            </select>
+          </label>
+          <div class="row-hint" data-i18n="warnHint"></div>
+
+          <div class="tp-sub" data-i18n="remindSub"></div>
+          <label class="sw-row"><span data-i18n="remindBefore"></span>
+            <select class="mini" data-set="eventRemind" data-num>
+              <option value="0" data-i18n="off"></option><option value="5"></option><option value="10"></option><option value="15"></option><option value="30"></option><option value="60"></option>
+            </select>
+          </label>
+          <div class="row-hint" data-i18n="remindHint"></div>
+        </div>
+
+        <!-- Giao diện -->
+        <div data-spanel="look" hidden>
+          <div class="tp-sub" data-i18n="modeSub"></div>
+          <div class="seg" data-seg="theme">
+            <button data-val="light"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> <span data-i18n="light"></span></button>
+            <button data-val="dark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> <span data-i18n="dark"></span></button>
+            <button data-val="custom"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> <span data-i18n="customT"></span></button>
+          </div>
+          <div id="customBox">
+            <div class="tp-sub" data-i18n="presetsSub"></div>
+            <div class="presets" id="presets"></div>
+            <div class="tp-sub" data-i18n="ownColor"></div>
+            <div class="tp-colors">
+              <label><span data-i18n="accent"></span> <input type="color" id="cAccent"></label>
+              <label><span data-i18n="bg"></span> <input type="color" id="cBg"></label>
+            </div>
+          </div>
+
+          <div class="tp-sub" data-i18n="startSub"></div>
+          <label class="sw-row"><span data-i18n="defaultTab"></span>
+            <select class="mini" data-set="defaultTab">
+              <option value="last" data-i18n="lastTab"></option><option value="pomo" data-i18n="tabPomo"></option>
+              <option value="count" data-i18n="tabCount"></option><option value="cal" data-i18n="tabCal"></option>
+            </select>
+          </label>
+
+          <div class="tp-sub" data-i18n="calSub"></div>
+          <label class="sw-row"><span data-i18n="weekStart"></span>
+            <select class="mini" data-set="weekStart" data-num><option value="1" data-i18n="monday"></option><option value="0" data-i18n="sunday"></option></select>
+          </label>
+          <label class="sw-row"><span data-i18n="showLunar"></span><input type="checkbox" class="switch" data-set="showLunar"></label>
+        </div>
+
+        <!-- Chung -->
+        <div data-spanel="general" hidden>
+          <div class="tp-sub" data-i18n="langSub"></div>
+          <div class="seg two" data-seg="lang">
+            <button data-val="vi">🇻🇳 Tiếng Việt</button>
+            <button data-val="en">🇬🇧 English</button>
+          </div>
+
+          <div class="tp-sub" data-i18n="dataSub"></div>
+          <div class="row-hint" data-i18n="dataHint"></div>
+          <div class="data-actions">
+            <button class="btn btn-ghost btn-sm" id="exportBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> <span data-i18n="exportBtn"></span></button>
+            <button class="btn btn-ghost btn-sm" id="importBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg> <span data-i18n="importBtn"></span></button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+
+          <div class="tp-sub" data-i18n="resetSub"></div>
+          <div class="data-actions">
+            <button class="btn btn-ghost btn-sm" id="resetCountBtn" data-i18n="resetCount"></button>
+            <button class="btn btn-ghost btn-sm btn-danger" id="resetSetBtn" data-i18n="resetSettings"></button>
+          </div>
+        </div>
+
       </div>
     </div>
     <div class="modal-foot"><button class="btn btn-primary" id="setOk">OK</button></div>
@@ -560,23 +683,266 @@
   };
   const ICON_CHECK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   // toast(msg, true) → kèm icon dấu tích
-  const toast = (msg, ok) => { const t = $('#toast'); t.innerHTML = (ok ? `<span class="toast-ic">${ICON_CHECK}</span>` : '') + `<span>${esc(msg)}</span>`; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+  const toast = (msg, ok) => { const t = $('#toast'); t.innerHTML = (ok ? `<span class="toast-ic">${ICON_CHECK}</span>` : '') + `<span>${esc(msg)}</span>`; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2800); };
   const pad = n => String(n).padStart(2, '0');
-  const fmtDate = d => d.toLocaleDateString('vi-VN', { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
   const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const EMOJIS = ['🎉','🎂','✈️','📚','💼','📌','❤️','🎄','🧧','🏖️','🎓','⭐','🏥','⚽','🍜'];
   const emojiOptions = EMOJIS.map(e => `<option>${e}</option>`).join('');
 
-  /* ---------- Mức ưu tiên (Ma trận Eisenhower) ---------- */
-  const PRIO = {
-    1: { icon: '🔥', name: 'Làm ngay', sub: 'Gấp · Quan trọng' },
-    2: { icon: '📅', name: 'Lên lịch', sub: 'Quan trọng · Chưa gấp' },
-    3: { icon: '🤝', name: 'Uỷ thác', sub: 'Gấp · Ít quan trọng' },
-    4: { icon: '💤', name: 'Để sau', sub: 'Không gấp · Ít quan trọng' },
+  /* ---------- Ngôn ngữ: mỗi khoá là [Tiếng Việt, English] ----------
+     {x} là biến; "một|nhiều" chọn theo biến n (n = 1 → vế đầu). */
+  const L = {
+    brandSub: ['Tập trung · Nghỉ ngơi · Đếm ngày', 'Focus · Rest · Count the days'],
+    settings: ['Cài đặt', 'Settings'],
+    close: ['Đóng', 'Close'],
+    tabPomo: ['Pomodoro', 'Pomodoro'],
+    tabCount: ['Đếm ngược ngày', 'Countdown'],
+    tabCal: ['Lịch', 'Calendar'],
+    footer: ['Chúc bạn một ngày làm việc hiệu quả 🌿', 'Have a productive day 🌿'],
+    todayIs: ['Hôm nay: {d}', 'Today: {d}'],
+
+    mode0: ['Tập trung', 'Focus'],
+    mode1: ['Nghỉ ngắn', 'Short Break'],
+    mode2: ['Nghỉ dài', 'Long Break'],
+    label0: ['Tập trung làm việc', 'Time to focus'],
+    label1: ['Nghỉ ngắn, thư giãn nhé', 'Short break, relax a bit'],
+    label2: ['Nghỉ dài, đi lại một chút', 'Long break, stretch your legs'],
+    start: ['▶ Bắt đầu', '▶ Start'],
+    pause: ['⏸ Tạm dừng', '⏸ Pause'],
+    reset: ['↺ Đặt lại', '↺ Reset'],
+    sessions: ['🍅 {done} phiên {focus} đã xong · {long} sau {n} phiên nữa', '🍅 {focus} sessions done: {done} · {long} after {n} more'],
+    workingOn: ['📝 Đang làm:', '📝 Working on:'],
+    timeUp: ['🔔 Hết giờ "{a}" → {b}', '🔔 "{a}" is over → {b}'],
+    warnToast: ['⏳ Còn {n} phút "{mode}"', '⏳ {n} min of "{mode}" left|⏳ {n} mins of "{mode}" left'],
+
+    tasksTitle: ['📝 Công việc', '📝 Tasks'],
+    clearDone: ['Xoá việc đã xong', 'Clear finished'],
+    taskPh: ['Bạn đang làm việc gì?', 'What are you working on?'],
+    taskEstTitle: ['Số phiên Tập trung cần để xong việc', 'Focus sessions needed to finish'],
+    add: ['+ Thêm', '+ Add'],
+    taskEmpty: ['Chưa có việc nào. Thêm việc kèm số phiên cần để theo dõi tiến độ.', 'No tasks yet. Add one with the sessions it needs to track progress.'],
+    taskPick: ['Bấm để chọn làm việc này', 'Click to work on this'],
+    markDone: ['Đánh dấu đã xong', 'Mark as done'],
+    del: ['Xóa', 'Delete'],
+    taskDone: ['Xong việc "{name}"', 'Finished "{name}"'],
+
+    musicTitle: ['🎵 Nhạc', '🎵 Music'],
+    soundBtn: ['Đổi nhạc & âm lượng', 'Music & volume'],
+    ytLoading: ['Đang tải trình phát YouTube…', 'Loading YouTube player…'],
+    ytBadLink: ['⚠️ Link YouTube không hợp lệ', '⚠️ Invalid YouTube link'],
+    ytNone: ['Chưa có nhạc cho "{mode}"', 'No music for "{mode}"'],
+    ytFor: ['Nhạc cho "{mode}"', 'Music for "{mode}"'],
+    ytErr2: ['⚠️ Link video không hợp lệ', '⚠️ Invalid video link'],
+    ytErr5: ['⚠️ Trình duyệt không phát được video này', '⚠️ This browser cannot play this video'],
+    ytErr100: ['⚠️ Video không tồn tại hoặc đã bị ẩn', '⚠️ Video not found or private'],
+    ytErr150: ['⚠️ Video này không phát được ở đây (bị chặn nhúng hoặc đã ngừng) — hãy dán link khác', '⚠️ This video cannot be embedded — try another link'],
+    ytErr153file: ['⚠️ YouTube không phát khi mở file trực tiếp — hãy mở trang trên Vercel', '⚠️ YouTube does not play from a local file — open the Vercel page'],
+    ytErr153: ['⚠️ Lỗi cấu hình trình phát YouTube', '⚠️ YouTube player configuration error'],
+    ytErrN: ['⚠️ Lỗi YouTube ({n})', '⚠️ YouTube error ({n})'],
+    ytLoadFail: ['⚠️ Không tải được YouTube — kiểm tra kết nối mạng', '⚠️ Could not load YouTube — check your connection'],
+    pasteYT: ['Dán link YouTube…', 'Paste a YouTube link…'],
+    musicSaved: ['🎵 Đã lưu nhạc cho "{mode}"', '🎵 Saved music for "{mode}"'],
+    musicCleared: ['Đã xoá nhạc của "{mode}"', 'Removed music for "{mode}"'],
+
+    emojiLbl: ['Biểu tượng', 'Icon'],
+    evName: ['Tên sự kiện', 'Event name'],
+    evPh: ['VD: Sinh nhật, Nộp báo cáo…', 'e.g. Birthday, Report due…'],
+    date: ['Ngày', 'Date'],
+    time: ['Giờ', 'Time'],
+    optional: ['(tuỳ chọn)', '(optional)'],
+    prio: ['⚖️ Ưu tiên', '⚖️ Priority'],
+    prioHelp: ['Ma trận Eisenhower: phân loại theo mức Khẩn cấp và Quan trọng để làm đúng việc trước', 'Eisenhower matrix: sort by urgency and importance to do the right thing first'],
+    yourEvents: ['Sự kiện của bạn', 'Your events'],
+    noEvTitle: ['Chưa có sự kiện nào', 'No events yet'],
+    noEvSub: ['Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược', 'Add a special day below to start counting down'],
+    uDays: ['Ngày', 'Days'], uHours: ['Giờ', 'Hours'], uMins: ['Phút', 'Minutes'], uSecs: ['Giây', 'Seconds'],
+    lunar: ['Âm lịch', 'Lunar'],
+    leapShort: ['N', 'L'],
+    daysLeft: ['Còn {n} ngày', '{n} day left|{n} days left'],
+    daysAgo: ['Đã qua {n} ngày', '{n} day ago|{n} days ago'],
+    todayParty: ['Hôm nay! 🎉', 'Today! 🎉'],
+    happenedToday: ['Đã diễn ra hôm nay', 'Happened today'],
+    hm: ['Còn {x}', '{x} left'],
+    hUnit: [' giờ', 'h'], mUnit: [' phút', 'm'],
+    added: ['Đã thêm "{name}"', 'Added "{name}"'],
+    addedAt: [' lúc {time}', ' at {time}'],
+    confirmDel: ['Xóa sự kiện "{name}"?', 'Delete "{name}"?'],
+    deleted: ['Đã xóa sự kiện', 'Event deleted'],
+    emptyList: ['Danh sách trống. Hãy thêm sự kiện đầu tiên nhé! ✨', 'Nothing here yet. Add your first event! ✨'],
+    evXmas: ['Giáng sinh', 'Christmas'], evNewYear: ['Năm mới', 'New Year'], evTet: ['Tết Nguyên Đán', 'Lunar New Year'],
+
+    p1n: ['Làm ngay', 'Do now'], p1s: ['Gấp · Quan trọng', 'Urgent · Important'],
+    p2n: ['Lên lịch', 'Schedule'], p2s: ['Quan trọng · Chưa gấp', 'Important · Not urgent'],
+    p3n: ['Uỷ thác', 'Delegate'], p3s: ['Gấp · Ít quan trọng', 'Urgent · Less important'],
+    p4n: ['Để sau', 'Later'], p4s: ['Không gấp · Ít quan trọng', 'Not urgent · Less important'],
+
+    prevMonth: ['Tháng trước', 'Previous month'], nextMonth: ['Tháng sau', 'Next month'],
+    today: ['Hôm nay', 'Today'],
+    calTitle: ['Tháng {m}, {y}', '{m} {y}'],
+    prio7: ['Ưu tiên · 7 ngày tới', 'Priority · next 7 days'],
+    filterHint: ['{sub} — bấm để lọc lịch', '{sub} — click to filter'],
+    clearFilter: ['✕ Bỏ lọc', '✕ Clear filter'],
+    tipOverdue: ['⏰ Có <b>{n}</b> việc ưu tiên đã qua ngày mà chưa đánh dấu xong.', '⏰ <b>{n}</b> priority item is past due and not done.|⏰ <b>{n}</b> priority items are past due and not done.'],
+    tipSoon: ['⚡ <b>{n}</b> việc "{p2}" sắp đến hạn — nên chuyển sang "{p1}".', '⚡ <b>{n}</b> "{p2}" item is due soon — consider moving it to "{p1}".|⚡ <b>{n}</b> "{p2}" items are due soon — consider moving them to "{p1}".'],
+    tipQ1: ['🔥 Tuần này có <b>{n}</b> việc "{p1}". Quá nhiều việc gấp thường do việc quan trọng không được lên lịch từ sớm.', '🔥 <b>{n}</b> "{p1}" items this week. Too many urgent tasks usually means important ones were not scheduled early.'],
+    tipNoQ2: ['📅 Chưa có việc nào "{p2}". Đây là nhóm tạo ra giá trị lâu dài — hãy lên lịch ít nhất 1 việc.', '📅 No "{p2}" items yet. This group creates long-term value — schedule at least one.'],
+    tipDefault: ['💡 Con người có xu hướng chọn việc gấp hơn việc quan trọng. Khi tạo sự kiện, hãy gắn mức ưu tiên và dành nhiều thời gian cho nhóm "{p2}".', '💡 People tend to pick urgent over important. Tag events with a priority and spend more time on "{p2}".'],
+    more: ['+{n} nữa', '+{n} more'],
+    relIn: ['Còn {n} ngày nữa', 'In {n} day|In {n} days'],
+    relAgo: ['{n} ngày trước', '{n} day ago|{n} days ago'],
+    lunarText: ['ngày {d} tháng {m}{leap} năm {cc}', 'day {d}, month {m}{leap}, year {cc}'],
+    leapWord: [' (nhuận)', ' (leap)'],
+    allDay: ['Cả ngày', 'All day'],
+    viewCountdown: ['Xem đếm ngược', 'View countdown'],
+    changePrio: ['Đổi mức ưu tiên', 'Change priority'],
+    addPrioOpt: ['＋ Ưu tiên', '＋ Priority'],
+    quickPh: ['Thêm sự kiện cho ngày này…', 'Add an event for this day…'],
+    quickTimeTitle: ['Giờ (tuỳ chọn, để trống nếu cả ngày)', 'Time (optional, leave empty for all day)'],
+    doneToast: ['Hoàn thành!', 'Done!'],
+    prioSet: ['Đã đặt ưu tiên: {p}', 'Priority set: {p}'],
+    prioCleared: ['Đã bỏ mức ưu tiên', 'Priority removed'],
+
+    stTimer: ['Hẹn giờ', 'Timer'], stSound: ['Âm thanh', 'Sound'], stNotify: ['Thông báo', 'Notifications'],
+    stLook: ['Giao diện', 'Appearance'], stGeneral: ['Chung', 'General'],
+    unitMin: ['phút', 'min'], unitSess: ['phiên', 'sessions'],
+    longAfter: ['Nghỉ dài sau', 'Long Break interval'],
+    longHint: ['{long} sau từng này phiên {focus}.', 'Take a {long} after this many {focus} sessions.'],
+    autoStart: ['Tự động bắt đầu', 'Automatic start'],
+    autoFocus: ['Tự bắt đầu {focus}', 'Auto start {focus}'],
+    autoBreak: ['Tự bắt đầu giờ nghỉ', 'Auto start breaks'],
+    tasksSub: ['Công việc', 'Tasks'],
+    autoComplete: ['Tự đánh dấu xong khi đủ số phiên', 'Auto-complete tasks when required sessions are done'],
+    shortcutsSub: ['Phím tắt', 'Keyboard shortcuts'],
+    shortcutsOn: ['Bật phím tắt', 'Enable shortcuts'],
+    kSpace: ['Bắt đầu / Tạm dừng', 'Start / Pause'],
+    kR: ['Đặt lại đồng hồ', 'Reset timer'],
+    k123: ['Chuyển sang Tập trung / Nghỉ ngắn / Nghỉ dài', 'Switch to Focus / Short / Long Break'],
+    kComma: ['Mở cài đặt', 'Open settings'],
+    kEsc: ['Đóng cài đặt', 'Close settings'],
+
+    ytPerMode: ['Nhạc YouTube cho từng chế độ', 'YouTube music per mode'],
+    musicAuto: ['Tự phát nhạc khi bấm Bắt đầu', 'Play music when the timer starts'],
+    volMusic: ['Âm lượng nhạc', 'Music volume'],
+    bellSub: ['Chuông báo hết giờ', 'Alarm sound'],
+    bkBell: ['Chuông', 'Bell'], bkDigital: ['Điện tử', 'Digital'], bkWood: ['Gỗ', 'Wood'], bkChime: ['Ngân', 'Chime'],
+    bellRepeat: ['Số lần reo', 'Repeat'],
+    volBell: ['Âm lượng chuông', 'Alarm volume'],
+    testBell: ['Thử chuông', 'Test'],
+    tickSub: ['Tiếng tích tắc', 'Ticking sound'],
+    tick: ['Tích tắc khi đang {focus}', 'Tick during {focus}'],
+    volTick: ['Âm lượng tích tắc', 'Ticking volume'],
+
+    browserSub: ['Thông báo trình duyệt', 'Browser notifications'],
+    browserNotify: ['Báo khi hết giờ', 'Notify when time is up'],
+    notifyHintOn: ['Hiện thông báo khi bạn đang ở tab hoặc ứng dụng khác.', 'Shows a notification while you are in another tab or app.'],
+    notifyUnsupported: ['Trình duyệt này không hỗ trợ thông báo. Trên iPhone, hãy "Thêm vào màn hình chính" rồi mở từ đó.', 'This browser does not support notifications. On iPhone, add the page to your Home Screen first.'],
+    notifyDenied: ['Bạn đã chặn thông báo. Hãy cho phép trong cài đặt trang của trình duyệt.', 'Notifications are blocked. Allow them in your browser site settings.'],
+    notifyOnToast: ['Đã bật thông báo', 'Notifications on'],
+    testNotify: ['Gửi thông báo thử', 'Send a test notification'],
+    testNotifyBody: ['Thông báo đang hoạt động 🎉', 'Notifications are working 🎉'],
+    notifyDoneTitle: ['Hết giờ "{a}"', '"{a}" is over'],
+    notifyDoneBody: ['Tiếp theo: {b}', 'Next up: {b}'],
+    warnSub: ['Báo trước', 'Heads-up'],
+    warnBefore: ['Báo trước khi hết giờ', 'Warn before time is up'],
+    warnHint: ['Kêu một tiếng ngắn (và hiện thông báo nếu đã bật) trước khi phiên kết thúc.', 'Plays a short sound (and a notification if enabled) before a session ends.'],
+    off: ['Tắt', 'Off'],
+    minBefore: ['{n} phút', '{n} min'],
+    remindSub: ['Nhắc sự kiện', 'Event reminders'],
+    remindBefore: ['Nhắc trước sự kiện có giờ', 'Remind before timed events'],
+    remindHint: ['Áp dụng cho các sự kiện có đặt giờ trong Đếm ngược và Lịch, khi trang đang mở.', 'Applies to events with a time in Countdown and Calendar while the page is open.'],
+    remindBody: ['Bắt đầu lúc {time} (còn {n} phút)', 'Starts at {time} (in {n} min)|Starts at {time} (in {n} mins)'],
+
+    modeSub: ['Chế độ', 'Mode'],
+    light: ['Sáng', 'Light'], dark: ['Tối', 'Dark'], customT: ['Tuỳ chỉnh', 'Custom'],
+    presetsSub: ['Chủ đề có sẵn', 'Presets'],
+    ownColor: ['Tự chọn màu', 'Custom colors'],
+    accent: ['Màu nhấn', 'Accent'], bg: ['Màu nền', 'Background'],
+    pr0: ['🌿 Bạc hà', '🌿 Mint'], pr1: ['🌊 Đại dương', '🌊 Ocean'], pr2: ['💜 Oải hương', '💜 Lavender'],
+    pr3: ['🌸 Anh đào', '🌸 Cherry'], pr4: ['🌌 Đêm xanh', '🌌 Midnight'], pr5: ['☕ Cà phê', '☕ Coffee'],
+    startSub: ['Khi mở app', 'On launch'],
+    defaultTab: ['Tab mở đầu tiên', 'Default tab'],
+    lastTab: ['Tab lần trước', 'Last used'],
+    calSub: ['Lịch', 'Calendar'],
+    weekStart: ['Tuần bắt đầu từ', 'Week starts on'],
+    monday: ['Thứ 2', 'Monday'], sunday: ['Chủ nhật', 'Sunday'],
+    showLunar: ['Hiện ngày âm lịch', 'Show lunar dates'],
+
+    langSub: ['Ngôn ngữ', 'Language'],
+    dataSub: ['Dữ liệu', 'Data'],
+    dataHint: ['Dữ liệu chỉ lưu trong trình duyệt này. Hãy sao lưu trước khi xoá dữ liệu duyệt web hoặc đổi máy.', 'Your data lives only in this browser. Back it up before clearing browsing data or switching devices.'],
+    exportBtn: ['Xuất bản sao lưu', 'Export backup'],
+    importBtn: ['Nhập bản sao lưu', 'Import backup'],
+    exported: ['Đã tải file sao lưu', 'Backup downloaded'],
+    importConfirm: ['Nhập bản sao lưu sẽ ghi đè toàn bộ dữ liệu hiện tại. Tiếp tục?', 'Importing will overwrite all current data. Continue?'],
+    importBad: ['⚠️ File sao lưu không hợp lệ', '⚠️ Invalid backup file'],
+    resetSub: ['Đặt lại', 'Reset'],
+    resetCount: ['Đặt lại bộ đếm phiên', 'Reset session counter'],
+    resetCountConfirm: ['Đặt bộ đếm phiên Tập trung về 0?', 'Reset the Focus session counter to 0?'],
+    resetCountDone: ['Đã đặt lại bộ đếm', 'Counter reset'],
+    resetSettings: ['Khôi phục cài đặt mặc định', 'Restore default settings'],
+    resetSettingsConfirm: ['Khôi phục mọi cài đặt về mặc định? Sự kiện và công việc vẫn được giữ nguyên.', 'Restore all settings to default? Events and tasks are kept.'],
+    resetSettingsDone: ['Đã khôi phục cài đặt mặc định', 'Settings restored'],
   };
-  const prioLabel = q => `${PRIO[q].icon} ${PRIO[q].name}`;
+  const WEEKDAYS = { vi: ['CN','T2','T3','T4','T5','T6','T7'], en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] };
+
+  /* ---------- Cài đặt ---------- */
+  const DEFAULT_SETTINGS = {
+    lang: 'vi',
+    theme: 'light',
+    custom: { bg: '#eef7f2', accent: '#2e9d6a' },
+    minutes: [25, 5, 15],
+    longInterval: 4,                    // nghỉ dài sau bao nhiêu phiên Tập trung
+    autoFocus: true, autoBreak: true,   // tự bắt đầu phiên tiếp theo khi hết giờ
+    autoComplete: true,                 // tự đánh dấu xong việc khi đủ số phiên
+    shortcuts: true,
+    music: [
+      'https://www.youtube.com/watch?v=lTRiuFIWV54', // 1 A.M Study Session – Lofi Girl
+      'https://www.youtube.com/watch?v=n61ULEU7CO0', // Best of lofi hip hop 2021 – Lofi Girl
+      'https://www.youtube.com/watch?v=tRsQsTMvPNg', // Claude FM
+    ],
+    musicAuto: true, musicVol: 40,
+    bellSound: 'bell', bellRepeat: 3, bellVol: 70,
+    tick: false, tickVol: 30,
+    notify: false,
+    warnBefore: 0,                      // phút; 0 = tắt
+    eventRemind: 0,                     // phút; 0 = tắt
+    defaultTab: 'last',
+    weekStart: 1,                       // 1 = Thứ 2, 0 = Chủ nhật
+    showLunar: true,
+  };
+  const PRESETS = [
+    { bg: '#eef7f2', accent: '#2e9d6a' }, { bg: '#eef4fb', accent: '#2f7fd1' }, { bg: '#f4f0fb', accent: '#8b5cf6' },
+    { bg: '#fdf0f3', accent: '#e0567c' }, { bg: '#0f1726', accent: '#60a5fa' }, { bg: '#1c1512', accent: '#e0a86b' },
+  ];
+
+  // Chuyển đổi dữ liệu từ phiên bản cũ
+  const storedSettings = store.get('settings', {});
+  if (storedSettings.accent && !storedSettings.theme) {
+    if (storedSettings.accent !== '#ad594e' || storedSettings.bg !== '#faf7f2') {
+      storedSettings.theme = 'custom';
+      storedSettings.custom = { bg: storedSettings.bg, accent: storedSettings.accent };
+    }
+  }
+  delete storedSettings.accent; delete storedSettings.bg;
+  store.del('texts'); // chữ tự sửa của chế độ Chỉnh sửa cũ (đã bỏ)
+  let settings = structuredClone({ ...DEFAULT_SETTINGS, ...storedSettings });
+  const saveSettings = () => store.set('settings', settings);
+
+  const t = (k, vars = {}) => {
+    let s = L[k]?.[settings.lang === 'en' ? 1 : 0] ?? k;
+    if (s.includes('|') && vars.n != null) s = s.split('|')[vars.n === 1 ? 0 : 1];
+    return s.replace(/\{(\w+)\}/g, (m, v) => vars[v] ?? m);
+  };
+  const modeVars = () => ({ focus: t('mode0'), short: t('mode1'), long: t('mode2') });
+  const locale = () => settings.lang === 'en' ? 'en-US' : 'vi-VN';
+  const fmtDate = d => d.toLocaleDateString(locale(), { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
+
+  /* ---------- Mức ưu tiên (Ma trận Eisenhower) ---------- */
+  const PRIO_ICON = { 1: '🔥', 2: '📅', 3: '🤝', 4: '💤' };
+  const prioName = q => t('p' + q + 'n'), prioSub = q => t('p' + q + 's');
+  const prioLabel = q => `${PRIO_ICON[q]} ${prioName(q)}`;
 
   /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
   const INT = Math.floor, TZ = 7, PI = Math.PI;
@@ -651,54 +1017,7 @@
   const CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
   const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
   const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
-  const lunarText = d => { const l = toLunar(d); return `ngày ${l.day} tháng ${l.month}${l.leap ? ' (nhuận)' : ''} năm ${canChi(l.year)}`; };
-
-  /* ---------- Nội dung & cài đặt ---------- */
-  const DEFAULTS = {};
-  $$('[data-edit]').forEach(el => DEFAULTS[el.dataset.edit] = el.textContent);
-  $$('.mode').forEach(m => DEFAULTS['label' + m.dataset.i] = m.dataset.label);
-  const DEFAULT_SETTINGS = {
-    theme: 'light',
-    custom: { bg: '#eef7f2', accent: '#2e9d6a' },
-    minutes: [25, 5, 15],
-    music: [
-      'https://www.youtube.com/watch?v=lTRiuFIWV54', // 1 A.M Study Session – Lofi Girl
-      'https://www.youtube.com/watch?v=n61ULEU7CO0', // Best of lofi hip hop 2021 – Lofi Girl
-      'https://www.youtube.com/watch?v=tRsQsTMvPNg', // Claude FM
-    ],
-    musicAuto: true, musicVol: 40, bellVol: 70,
-    longInterval: 4,                    // nghỉ dài sau bao nhiêu phiên Tập trung
-    autoFocus: true, autoBreak: true,   // tự bắt đầu phiên tiếp theo khi hết giờ
-    autoComplete: true,                 // tự đánh dấu xong việc khi đủ số phiên
-  };
-  const PRESETS = [
-    { name: '🌿 Bạc hà', bg: '#eef7f2', accent: '#2e9d6a' },
-    { name: '🌊 Đại dương', bg: '#eef4fb', accent: '#2f7fd1' },
-    { name: '💜 Oải hương', bg: '#f4f0fb', accent: '#8b5cf6' },
-    { name: '🌸 Anh đào', bg: '#fdf0f3', accent: '#e0567c' },
-    { name: '🌌 Đêm xanh', bg: '#0f1726', accent: '#60a5fa' },
-    { name: '☕ Cà phê', bg: '#1c1512', accent: '#e0a86b' },
-  ];
-
-  // Chuyển đổi dữ liệu từ phiên bản cũ
-  const storedSettings = store.get('settings', {});
-  if (storedSettings.accent && !storedSettings.theme) {
-    if (storedSettings.accent !== '#ad594e' || storedSettings.bg !== '#faf7f2') {
-      storedSettings.theme = 'custom';
-      storedSettings.custom = { bg: storedSettings.bg, accent: storedSettings.accent };
-    }
-  }
-  delete storedSettings.accent; delete storedSettings.bg;
-  let texts = store.get('texts', {});
-  ['tab4', 'q1', 'q2', 'q3', 'q4', 'axU', 'axNU', 'axI', 'axNI'].forEach(k => delete texts[k]);
-  let settings = structuredClone({ ...DEFAULT_SETTINGS, ...storedSettings });
-  const txt = k => texts[k] ?? DEFAULTS[k];
-  const saveSettings = () => store.set('settings', settings);
-
-  function applyTexts(){
-    $$('[data-edit]').forEach(el => el.textContent = txt(el.dataset.edit));
-    updateTitle();
-  }
+  const lunarText = d => { const l = toLunar(d); return t('lunarText', { d: l.day, m: l.month, leap: l.leap ? t('leapWord') : '', cc: canChi(l.year) }); };
 
   /* ---------- Giao diện: Sáng / Tối / Tuỳ chỉnh ---------- */
   const hexRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -727,40 +1046,52 @@
     }
     root.dataset.base = base;
     $('meta[name=theme-color]').content = bgColor;
-    const ico = encodeURIComponent(txt('brandEmoji'));
-    $('link[rel=icon]').href = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${ico}</text></svg>`;
     renderThemeSettings();
   }
   function renderThemeSettings(){
-    $$('#themeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === settings.theme));
     $('#customBox').hidden = settings.theme !== 'custom';
     const c = settings.custom;
     $('#presets').innerHTML = PRESETS.map((p, i) => `
       <button class="preset ${p.bg === c.bg && p.accent === c.accent ? 'on' : ''}" data-preset="${i}">
-        <span class="pv" style="background:${p.bg}"><i style="background:${p.accent}"></i></span>${p.name}
+        <span class="pv" style="background:${p.bg}"><i style="background:${p.accent}"></i></span>${t('pr' + i)}
       </button>`).join('');
     $('#cAccent').value = c.accent; $('#cBg').value = c.bg;
   }
-  const setTheme = t => { settings.theme = t; saveSettings(); applyTheme(); };
-  $('#themeSeg').onclick = e => { const b = e.target.closest('[data-theme]'); if (b) setTheme(b.dataset.theme); };
   $('#presets').onclick = e => {
     const b = e.target.closest('[data-preset]');
     if (!b) return;
     const p = PRESETS[b.dataset.preset];
-    settings.custom = { bg: p.bg, accent: p.accent }; setTheme('custom');
+    settings.custom = { ...p }; settings.theme = 'custom'; saveSettings(); applyTheme(); fillSettings();
   };
-  $('#cAccent').oninput = e => { settings.custom.accent = e.target.value; setTheme('custom'); };
-  $('#cBg').oninput = e => { settings.custom.bg = e.target.value; setTheme('custom'); };
+  $('#cAccent').oninput = e => { settings.custom.accent = e.target.value; settings.theme = 'custom'; saveSettings(); applyTheme(); };
+  $('#cBg').oninput = e => { settings.custom.bg = e.target.value; settings.theme = 'custom'; saveSettings(); applyTheme(); };
 
-  /* ---------- Cài đặt hẹn giờ ---------- */
+  /* ---------- Hộp Cài đặt ---------- */
   const clampInt = (v, lo, hi, d) => Math.min(hi, Math.max(lo, Math.round(+v) || d));
+  const hasNotify = () => 'Notification' in window;
+  function fillSettings(){
+    [0, 1, 2].forEach(i => $('#setM' + i).value = settings.minutes[i]);
+    $('#setInterval').value = settings.longInterval;
+    $$('#setModal [data-set]').forEach(el => {
+      const v = settings[el.dataset.set];
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = String(v);
+    });
+    $$('#setModal [data-seg]').forEach(seg => seg.querySelectorAll('[data-val]').forEach(b =>
+      b.setAttribute('aria-pressed', b.dataset.val === String(settings[seg.dataset.seg]))));
+    $$('#setModal [data-vol]').forEach(el => { el.value = settings[el.dataset.vol]; $('#' + el.id + 'Val').textContent = el.value + '%'; });
+    renderNotifyState();
+    renderMusicLinks();
+  }
+  function renderNotifyState(){
+    const ok = hasNotify(), granted = ok && Notification.permission === 'granted';
+    $('#notifySw').checked = settings.notify && granted;
+    $('#notifySw').disabled = !ok;
+    $('#testNotify').hidden = !($('#notifySw').checked);
+    $('#notifyHint').textContent = !ok ? t('notifyUnsupported') : (ok && Notification.permission === 'denied') ? t('notifyDenied') : t('notifyHintOn');
+  }
   function openSettings(tab){
     if (tab) showSetTab(tab);
-    [0, 1, 2].forEach(i => { $('#setL' + i).textContent = txt('mode' + i); $('#setM' + i).value = settings.minutes[i]; });
-    $('#setInterval').value = settings.longInterval;
-    $('#setIntervalHint').textContent = `${txt('mode2')} sau từng này phiên ${txt('mode0')}.`;
-    $('#setAF').textContent = `Tự bắt đầu ${txt('mode0')}`;
-    $$('[data-set]').forEach(el => el.checked = settings[el.dataset.set]);
+    fillSettings();
     $('#setModal').hidden = false;
   }
   const closeSettings = () => { $('#setModal').hidden = true; };
@@ -769,28 +1100,71 @@
     $$('[data-spanel]').forEach(p => p.hidden = p.dataset.spanel !== name);
   }
   $('.set-tabs').onclick = e => { const b = e.target.closest('[data-stab]'); if (b) showSetTab(b.dataset.stab); };
-  showSetTab('timer');
   $('#setBtn').onclick = () => openSettings();
   $('#soundBtn').onclick = () => openSettings('sound');
   $('#setOk').onclick = $('#setClose').onclick = closeSettings;
   $('#setModal').onclick = e => { if (e.target === e.currentTarget) closeSettings(); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#setModal').hidden) closeSettings(); });
-  $('#setModal').onchange = e => {
-    const t = e.target;
-    if (t.dataset.min != null) {
-      const i = +t.dataset.min, v = clampInt(t.value, 1, 180, DEFAULT_SETTINGS.minutes[i]);
-      settings.minutes[i] = v; t.value = v;
-      if (i === modeIdx && !timer) { total = left = v * 60; renderClock(); }
-    } else if (t.id === 'setInterval') {
-      settings.longInterval = clampInt(t.value, 1, 12, DEFAULT_SETTINGS.longInterval);
-      t.value = settings.longInterval;
-    } else if (t.dataset.set) {
-      settings[t.dataset.set] = t.checked;
-    }
-    saveSettings(); renderSessions();
-  };
 
-  function updateTitle(){ if (!timer) document.title = txt('brand'); }
+  // Tác dụng phụ khi một cài đặt thay đổi
+  function onSetting(key){
+    if (key === 'lang') { applyLang(); fillSettings(); }
+    if (key === 'theme') applyTheme();
+    if (key === 'musicAuto' && settings.musicAuto && timer) musicPlay();
+    if (key === 'bellSound') ring(1);
+    if (key === 'weekStart' || key === 'showLunar') renderAll();
+    if (key === 'eventRemind') checkReminders();
+    renderSessions();
+  }
+  $('#setModal').addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.min != null) {
+      const i = +el.dataset.min, v = clampInt(el.value, 1, 180, DEFAULT_SETTINGS.minutes[i]);
+      settings.minutes[i] = v; el.value = v;
+      if (i === modeIdx && !timer) { total = left = v * 60; renderClock(); }
+    } else if (el.id === 'setInterval') {
+      settings.longInterval = clampInt(el.value, 1, 12, DEFAULT_SETTINGS.longInterval);
+      el.value = settings.longInterval;
+    } else if (el.dataset.set) {
+      settings[el.dataset.set] = el.type === 'checkbox' ? el.checked : el.dataset.num != null ? +el.value : el.value;
+      onSetting(el.dataset.set);
+    } else if (el.dataset.vol) {
+      // đã cập nhật lúc kéo (input), chỉ cần lưu
+    } else return;
+    saveSettings();
+  });
+  $('#setModal').addEventListener('click', e => {
+    const b = e.target.closest('[data-seg] [data-val]');
+    if (!b) return;
+    const key = b.closest('[data-seg]').dataset.seg;
+    settings[key] = b.dataset.val; saveSettings();
+    b.parentElement.querySelectorAll('[data-val]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    onSetting(key);
+  });
+  $('#setModal').addEventListener('input', e => {
+    const el = e.target.closest('[data-vol]');
+    if (!el) return;
+    settings[el.dataset.vol] = +el.value;
+    $('#' + el.id + 'Val').textContent = el.value + '%';
+    if (el.dataset.vol === 'musicVol' && ytReady) { yt.setVolume(settings.musicVol); if (settings.musicVol > 0) yt.unMute(); }
+  });
+  $('#testBell').onclick = () => ring(1);
+
+  /* ---------- Ngôn ngữ ---------- */
+  function applyLang(){
+    document.documentElement.lang = settings.lang;
+    const v = modeVars();
+    $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n, v));
+    $$('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    $$('[data-i18n-title]').forEach(el => el.title = t(el.dataset.i18nTitle));
+    $$('#setModal select[data-set=warnBefore] option, #setModal select[data-set=eventRemind] option').forEach(o => {
+      if (+o.value) o.textContent = t('minBefore', { n: +o.value });
+    });
+    renderToday(); renderStartBtn(); renderClock();
+    $('#pomoLabel').textContent = t('label' + modeIdx);
+    renderPlayerMsg(); renderMusicLinks(); renderTasks(); renderThemeSettings();
+    $('#addPrio').innerHTML = pickerHTML();
+    renderAll();
+  }
 
   /* ---------- Tabs ---------- */
   function showTab(name){
@@ -804,24 +1178,8 @@
     b.onkeydown = e => { if (e.key === 'Enter') showTab(b.dataset.tab); };
   });
 
-  /* ---------- Pomodoro ---------- */
-  const RING = 2 * Math.PI * 128;
-  let modeIdx = 0, total = settings.minutes[0] * 60, left = total, timer = null, done = store.get('pomoDone', 0);
-  let cycle = store.get('pomoCycle', 0); // số phiên Tập trung đã xong kể từ lần Nghỉ dài gần nhất
-  const renderClock = () => {
-    $('#clock').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
-    $('#ringBar').style.strokeDashoffset = RING * (1 - left / total);
-    $('#panel-pomo').classList.toggle('running', !!timer);
-    document.title = timer ? `${$('#clock').textContent} · ${txt('brand')}` : txt('brand');
-  };
-  const stop = () => {
-    clearInterval(timer); timer = null;
-    $('#startBtn').textContent = '▶ Bắt đầu'; renderClock();
-    if (settings.musicAuto) musicPause();
-  };
-
-  // Chuông: tổng hợp tiếng chuông bằng Web Audio (không cần file âm thanh)
-  let actx = null;
+  /* ---------- Âm thanh: chuông, tích tắc (Web Audio, không cần file) ---------- */
+  let actx = null, noiseBuf = null;
   const audioCtx = () => {
     try {
       actx ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -829,29 +1187,71 @@
     } catch {}
     return actx;
   };
-  function ring(times = 3){
-    const ctx = audioCtx(), vol = settings.bellVol / 100;
+  function tone(ctx, out, t0, freq, amp, decay, type = 'sine'){
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(amp, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+    o.connect(g); g.connect(out);
+    o.start(t0); o.stop(t0 + decay + 0.05);
+  }
+  // Mỗi kiểu chuông: [độ dài 1 lần reo (giây), hàm phát]
+  const BELLS = {
+    bell: [1.2, (ctx, out, t0) => [[1, 1, 2.6], [2, .55, 1.8], [2.76, .4, 1.4], [5.4, .22, .9], [8.93, .12, .6]]
+      .forEach(([r, a, d]) => tone(ctx, out, t0, 659 * r, a, d))],
+    digital: [0.75, (ctx, out, t0) => [0, .16, .32, .48].forEach(dt => tone(ctx, out, t0 + dt, 1046, .22, .11, 'square'))],
+    wood: [0.6, (ctx, out, t0) => { tone(ctx, out, t0, 540, .9, .16, 'triangle'); tone(ctx, out, t0 + .22, 440, .8, .16, 'triangle'); }],
+    chime: [1.3, (ctx, out, t0) => [1046.5, 1318.5, 1568].forEach((f, k) => tone(ctx, out, t0 + k * .17, f, .45, 1.5))],
+  };
+  function ring(times = settings.bellRepeat, vol = settings.bellVol / 100){
+    const ctx = audioCtx(), [len, play] = BELLS[settings.bellSound] || BELLS.bell;
     if (!ctx || !vol) return;
     const master = ctx.createGain();
     master.gain.value = vol * 0.6;
     master.connect(ctx.destination);
-    for (let n = 0; n < times; n++) {
-      const t0 = ctx.currentTime + 0.05 + n * 1.2;
-      // Các hoạ âm không đều tạo nên âm sắc "chuông"
-      [[1, 1, 2.6], [2, .55, 1.8], [2.76, .4, 1.4], [5.4, .22, .9], [8.93, .12, .6]].forEach(([ratio, amp, decay]) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = 659 * ratio;
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(amp, t0 + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
-        o.connect(g); g.connect(master);
-        o.start(t0); o.stop(t0 + decay + 0.05);
-      });
+    for (let n = 0; n < times; n++) play(ctx, master, ctx.currentTime + 0.05 + n * (len + 0.25));
+  }
+  let tickAlt = false;
+  function tick(){
+    const ctx = audioCtx(), vol = settings.tickVol / 100;
+    if (!ctx || !vol) return;
+    if (!noiseBuf) {
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.03, ctx.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 4;
     }
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuf;
+    f.type = 'bandpass'; f.frequency.value = (tickAlt = !tickAlt) ? 3200 : 2500; f.Q.value = 4;
+    g.gain.value = vol * 1.6;
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.start();
   }
 
-  // Nhạc YouTube cho từng chế độ
-  let yt = null, ytReady = false, loadedUrl = null;
+  /* ---------- Thông báo trình duyệt ---------- */
+  // Chỉ hiện khi người dùng đang ở tab/ứng dụng khác (force = luôn hiện, dùng cho nút gửi thử)
+  function notify(title, body, force){
+    if (!settings.notify || !hasNotify() || Notification.permission !== 'granted') return;
+    if (!force && document.visibilityState === 'visible' && document.hasFocus()) return;
+    try {
+      const n = new Notification(title, { body, tag: 'pomodoro', icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>" });
+      n.onclick = () => { window.focus(); n.close(); };
+    } catch {}
+  }
+  $('#notifySw').onchange = async e => {
+    const sw = e.target;
+    if (!sw.checked) { settings.notify = false; saveSettings(); return renderNotifyState(); }
+    let p = Notification.permission;
+    if (p === 'default') p = await Notification.requestPermission();
+    settings.notify = p === 'granted'; saveSettings();
+    renderNotifyState();
+    toast(settings.notify ? t('notifyOnToast') : t('notifyDenied'), settings.notify);
+  };
+  $('#testNotify').onclick = () => notify('🍅 Pomodoro', t('testNotifyBody'), true);
+
+  /* ---------- Nhạc YouTube cho từng chế độ ---------- */
+  let yt = null, ytReady = false, loadedUrl = null, lastMsg = { key: 'ytLoading' };
   const parseYT = raw => {
     const url = (raw || '').trim();
     if (!url) return null;
@@ -866,13 +1266,14 @@
     } catch {}
     return null;
   };
-  const playerMsg = t => $('#playerMsg').textContent = t;
+  const playerMsg = (key, n) => { lastMsg = { key, n, m: modeIdx }; renderPlayerMsg(); };
+  const renderPlayerMsg = () => $('#playerMsg').textContent = t(lastMsg.key, { n: lastMsg.n, mode: t('mode' + (lastMsg.m ?? modeIdx)) });
   function musicLoad(play){
     if (!ytReady) return;
     const url = settings.music[modeIdx], src = parseYT(url);
     loadedUrl = url;
-    if (!src) { yt.stopVideo(); playerMsg(url ? '⚠️ Link YouTube không hợp lệ' : `Chưa có nhạc cho "${txt('mode' + modeIdx)}"`); return; }
-    playerMsg(`Nhạc cho "${txt('mode' + modeIdx)}"`);
+    if (!src) { yt.stopVideo(); playerMsg(url ? 'ytBadLink' : 'ytNone'); return; }
+    playerMsg('ytFor');
     const how = play ? 'load' : 'cue';
     if (src.videoId) yt[how + 'VideoById']({ videoId: src.videoId });
     else yt[how + 'Playlist']({ listType: 'playlist', list: src.list });
@@ -884,16 +1285,8 @@
   }
   function musicPause(){ if (ytReady) yt.pauseVideo(); }
 
-  const YT_ERRORS = {
-    2: '⚠️ Link video không hợp lệ',
-    5: '⚠️ Trình duyệt không phát được video này',
-    100: '⚠️ Video không tồn tại hoặc đã bị ẩn',
-    101: '⚠️ Video này không phát được ở đây (bị chặn nhúng hoặc đã ngừng) — hãy dán link khác',
-    150: '⚠️ Video này không phát được ở đây (bị chặn nhúng hoặc đã ngừng) — hãy dán link khác',
-    153: location.protocol === 'file:'
-      ? '⚠️ YouTube không phát khi mở file trực tiếp — hãy mở trang trên Vercel'
-      : '⚠️ Lỗi cấu hình trình phát YouTube',
-  };
+  const YT_ERRORS = { 2: 'ytErr2', 5: 'ytErr5', 100: 'ytErr100', 101: 'ytErr150', 150: 'ytErr150',
+    153: location.protocol === 'file:' ? 'ytErr153file' : 'ytErr153' };
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player('ytPlayer', {
       width: '100%', height: '100%',
@@ -910,76 +1303,87 @@
             if (parseYT(loadedUrl)?.list) yt.playVideoAt(0); else { yt.seekTo(0); yt.playVideo(); }
           }
         },
-        onError: e => playerMsg(YT_ERRORS[e.data] || `⚠️ Lỗi YouTube (${e.data})`),
+        onError: e => playerMsg(YT_ERRORS[e.data] || 'ytErrN', e.data),
       },
     });
   };
   const ytScript = document.createElement('script');
   ytScript.src = 'https://www.youtube.com/iframe_api';
-  ytScript.onerror = () => playerMsg('⚠️ Không tải được YouTube — kiểm tra kết nối mạng');
+  ytScript.onerror = () => playerMsg('ytLoadFail');
   document.head.append(ytScript);
 
   function renderMusicLinks(){
     $('#musicLinks').innerHTML = [0, 1, 2].map(i => `
       <div class="link-row ${i === modeIdx ? 'cur' : ''}">
-        <span class="ln" title="${esc(txt('mode' + i))}">${esc(txt('mode' + i))}</span>
-        <input type="url" data-music="${i}" value="${esc(settings.music[i] || '')}" placeholder="Dán link YouTube…" class="${settings.music[i] && !parseYT(settings.music[i]) ? 'bad' : ''}">
+        <span class="ln" title="${esc(t('mode' + i))}">${esc(t('mode' + i))}</span>
+        <input type="url" data-music="${i}" value="${esc(settings.music[i] || '')}" placeholder="${t('pasteYT')}" class="${settings.music[i] && !parseYT(settings.music[i]) ? 'bad' : ''}">
       </div>`).join('');
-  }
-  function renderMusicControls(){
-    $('#musicAuto').checked = settings.musicAuto;
-    $('#musicVol').value = settings.musicVol; $('#musicVolVal').textContent = settings.musicVol + '%';
-    $('#bellVol').value = settings.bellVol; $('#bellVolVal').textContent = settings.bellVol + '%';
-    renderMusicLinks();
   }
   $('#musicLinks').onchange = e => {
     const inp = e.target.closest('[data-music]');
     if (!inp) return;
-    const i = +inp.dataset.music, url = inp.value.trim();
+    const i = +inp.dataset.music, url = inp.value.trim(), mode = t('mode' + i);
     const ok = !url || parseYT(url);
     inp.classList.toggle('bad', !ok);
-    if (!ok) return toast('⚠️ Link YouTube không hợp lệ');
+    if (!ok) return toast(t('ytBadLink'));
     settings.music[i] = url; saveSettings();
     if (i === modeIdx) musicLoad(!!timer && settings.musicAuto);
-    toast(url ? `🎵 Đã lưu nhạc cho "${txt('mode' + i)}"` : `Đã xoá nhạc của "${txt('mode' + i)}"`);
+    toast(url ? t('musicSaved', { mode }) : t('musicCleared', { mode }));
   };
-  $('#musicAuto').onchange = e => {
-    settings.musicAuto = e.target.checked; saveSettings();
-    if (settings.musicAuto && timer) musicPlay();
+
+  /* ---------- Pomodoro ---------- */
+  const RING = 2 * Math.PI * 128;
+  let modeIdx = 0, total = settings.minutes[0] * 60, left = total, timer = null, done = store.get('pomoDone', 0);
+  let cycle = store.get('pomoCycle', 0); // số phiên Tập trung đã xong kể từ lần Nghỉ dài gần nhất
+  let warned = false;
+  const renderClock = () => {
+    $('#clock').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
+    $('#ringBar').style.strokeDashoffset = RING * (1 - left / total);
+    $('#panel-pomo').classList.toggle('running', !!timer);
+    document.title = timer ? `${$('#clock').textContent} · Pomodoro` : 'Pomodoro';
   };
-  $('#musicVol').oninput = e => {
-    settings.musicVol = +e.target.value; $('#musicVolVal').textContent = settings.musicVol + '%';
-    if (ytReady) { yt.setVolume(settings.musicVol); if (settings.musicVol > 0) yt.unMute(); }
+  const renderStartBtn = () => $('#startBtn').textContent = timer ? t('pause') : t('start');
+  const stop = () => {
+    clearInterval(timer); timer = null;
+    renderStartBtn(); renderClock();
+    if (settings.musicAuto) musicPause();
   };
-  $('#bellVol').oninput = e => { settings.bellVol = +e.target.value; $('#bellVolVal').textContent = settings.bellVol + '%'; };
-  $('#musicVol').onchange = $('#bellVol').onchange = saveSettings;
-  $('#testBell').onclick = () => ring(1);
+  const resetTimer = () => { stop(); left = total; warned = false; renderClock(); };
 
   function setMode(i){
     modeIdx = i;
     $('#panel-pomo').dataset.mode = i;
     $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
-    stop(); total = left = settings.minutes[i] * 60;
-    const lbl = $('#pomoLabel');
-    lbl.dataset.edit = 'label' + i; lbl.textContent = txt('label' + i);
+    stop(); total = left = settings.minutes[i] * 60; warned = false;
+    $('#pomoLabel').textContent = t('label' + i);
     renderClock(); renderSessions(); renderMusicLinks(); musicLoad(false);
   }
   function start(){
     if (timer) return;
     audioCtx(); // mở khoá âm thanh ngay khi người dùng bấm, để chuông kêu được lúc hết giờ
-    const end = Date.now() + left * 1000;
-    $('#startBtn').textContent = '⏸ Tạm dừng';
+    const end = Date.now() + left * 1000, warnAt = settings.warnBefore * 60;
+    if (left <= warnAt) warned = true; // phiên quá ngắn hoặc đã qua mốc báo trước
     timer = setInterval(() => {
+      const prev = left;
       left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      if (left === prev) return;
       renderClock();
-      if (left === 0) finish();
+      if (left === 0) return finish();
+      if (settings.tick && modeIdx === 0) tick();
+      if (warnAt && !warned && left <= warnAt) {
+        warned = true;
+        const n = Math.ceil(left / 60), mode = t('mode' + modeIdx);
+        ring(1, settings.bellVol / 200);
+        toast(t('warnToast', { n, mode }));
+        notify(t('warnToast', { n, mode }), '');
+      }
     }, 250);
-    renderClock();
+    renderStartBtn(); renderClock();
     if (settings.musicAuto) musicPlay();
   }
   // Hết giờ: Tập trung → Nghỉ ngắn (hoặc Nghỉ dài sau đủ số phiên), Nghỉ → Tập trung
   function finish(){
-    stop(); ring(3);
+    stop(); ring();
     const ended = modeIdx;
     let next = 0, taskMsg = '';
     if (ended === 0) {
@@ -991,47 +1395,66 @@
     if (next === 2 || ended === 2) cycle = 0;
     store.set('pomoCycle', cycle);
     setMode(next);
-    toast(`🔔 Hết giờ "${txt('mode' + ended)}" → ${txt('mode' + next)}${taskMsg ? ' · ' + taskMsg : ''}`, !!taskMsg);
+    const a = t('mode' + ended), b = t('mode' + next);
+    toast(t('timeUp', { a, b }) + (taskMsg ? ' · ' + taskMsg : ''), !!taskMsg);
+    notify('🍅 ' + t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
     if (next === 0 ? settings.autoFocus : settings.autoBreak) start();
   }
   $('#startBtn').onclick = () => timer ? stop() : start();
-  $('#resetBtn').onclick = () => { stop(); left = total; renderClock(); };
+  $('#resetBtn').onclick = resetTimer;
   $$('.mode').forEach(b => {
     b.onclick = () => setMode(+b.dataset.i);
     b.onkeydown = e => { if (e.key === 'Enter') setMode(+b.dataset.i); };
   });
 
+  /* ---------- Phím tắt ---------- */
+  document.addEventListener('keydown', e => {
+    const modalOpen = !$('#setModal').hidden;
+    if (e.key === 'Escape' && modalOpen) return closeSettings();
+    if (!settings.shortcuts || modalOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') {
+      if (e.target.closest?.('button, [role=button], [role=tab], a')) return; // để phím Space bấm nút đang được chọn
+      e.preventDefault(); timer ? stop() : start();
+    } else if (k === 'r') resetTimer();
+    else if (k === '1' || k === '2' || k === '3') setMode(+k - 1);
+    else if (k === ',') return openSettings();
+    else return;
+    if ($('#panel-pomo').hidden) showTab('pomo');
+  });
+
   /* ---------- Công việc trong Pomodoro ---------- */
   let tasks = store.get('pomoTasks', []), taskActive = store.get('pomoTaskActive', null);
   const saveTasks = () => { store.set('pomoTasks', tasks); store.set('pomoTaskActive', taskActive); };
-  const curTask = () => tasks.find(t => t.id === taskActive && !t.done);
-  const nextTaskId = () => tasks.find(t => !t.done)?.id ?? null;
+  const curTask = () => tasks.find(x => x.id === taskActive && !x.done);
+  const nextTaskId = () => tasks.find(x => !x.done)?.id ?? null;
 
   function renderSessions(){
-    const t = curTask(), toLong = Math.max(1, settings.longInterval - cycle);
-    $('#sessions').innerHTML = `🍅 ${done} phiên ${esc(txt('mode0'))} đã xong · ${esc(txt('mode2'))} sau ${toLong} phiên nữa`
-      + (t ? `<div class="cur-task">📝 Đang làm: <b>${esc(t.name)}</b> (${t.act}/${t.est})</div>` : '');
+    const task = curTask(), n = Math.max(1, settings.longInterval - cycle);
+    $('#sessions').innerHTML = esc(t('sessions', { done, n, ...modeVars() }))
+      + (task ? `<div class="cur-task">${t('workingOn')} <b>${esc(task.name)}</b> (${task.act}/${task.est})</div>` : '');
   }
   function renderTasks(){
-    $('#taskList').innerHTML = tasks.length ? tasks.map(t => `
-      <div class="task ${t.id === taskActive && !t.done ? 'on' : ''} ${t.done ? 'done' : ''}" data-tid="${t.id}" ${t.done ? '' : 'title="Bấm để chọn làm việc này"'}>
-        <input type="checkbox" class="cbx round" ${t.done ? 'checked' : ''} title="Đánh dấu đã xong">
-        <span class="tn">${esc(t.name)}</span>
-        <span class="tc">${t.act}/${t.est} 🍅</span>
-        <button class="del" data-tdel="${t.id}" title="Xóa">✕</button>
-      </div>`).join('') : '<div class="empty" style="padding:6px 0">Chưa có việc nào. Thêm việc kèm số phiên cần để theo dõi tiến độ.</div>';
-    $('#taskClear').hidden = !tasks.some(t => t.done);
+    $('#taskList').innerHTML = tasks.length ? tasks.map(x => `
+      <div class="task ${x.id === taskActive && !x.done ? 'on' : ''} ${x.done ? 'done' : ''}" data-tid="${x.id}" ${x.done ? '' : `title="${t('taskPick')}"`}>
+        <input type="checkbox" class="cbx round" ${x.done ? 'checked' : ''} title="${t('markDone')}">
+        <span class="tn">${esc(x.name)}</span>
+        <span class="tc">${x.act}/${x.est} 🍅</span>
+        <button class="del" data-tdel="${x.id}" title="${t('del')}">✕</button>
+      </div>`).join('') : `<div class="empty" style="padding:6px 0">${t('taskEmpty')}</div>`;
+    $('#taskClear').hidden = !tasks.some(x => x.done);
     renderSessions();
   }
   // Cộng 1 phiên cho việc đang làm; trả về thông báo nếu việc vừa xong
   function creditTask(){
-    const t = curTask();
-    if (!t) return '';
-    t.act++;
+    const task = curTask();
+    if (!task) return '';
+    task.act++;
     let msg = '';
-    if (settings.autoComplete && t.act >= t.est) {
-      t.done = true; taskActive = nextTaskId();
-      msg = `Xong việc "${t.name}"`;
+    if (settings.autoComplete && task.act >= task.est) {
+      task.done = true; taskActive = nextTaskId();
+      msg = t('taskDone', { name: task.name });
     }
     saveTasks(); renderTasks();
     return msg;
@@ -1041,9 +1464,9 @@
     e.preventDefault();
     const name = $('#taskName').value.trim();
     if (!name) return;
-    const t = { id: Date.now(), name, est: clampInt($('#taskEst').value, 1, 20, 1), act: 0, done: false };
-    tasks.push(t);
-    if (!curTask()) taskActive = t.id;
+    const task = { id: Date.now(), name, est: clampInt($('#taskEst').value, 1, 20, 1), act: 0, done: false };
+    tasks.push(task);
+    if (!curTask()) taskActive = task.id;
     saveTasks(); renderTasks();
     $('#taskName').value = ''; $('#taskEst').value = 1;
   };
@@ -1052,33 +1475,33 @@
     if (!row || e.target.matches('input')) return; // checkbox xử lý ở onchange
     const id = +row.dataset.tid;
     if (e.target.closest('[data-tdel]')) {
-      tasks = tasks.filter(t => t.id !== id);
+      tasks = tasks.filter(x => x.id !== id);
       if (taskActive === id) taskActive = nextTaskId();
-    } else if (!tasks.find(t => t.id === id)?.done) taskActive = id;
+    } else if (!tasks.find(x => x.id === id)?.done) taskActive = id;
     saveTasks(); renderTasks();
   };
   $('#taskList').onchange = e => {
-    const t = tasks.find(x => x.id === +e.target.closest('[data-tid]')?.dataset.tid);
-    if (!t) return;
-    t.done = e.target.checked;
-    if (t.done && taskActive === t.id) taskActive = nextTaskId();
-    if (!t.done && !curTask()) taskActive = t.id;
+    const task = tasks.find(x => x.id === +e.target.closest('[data-tid]')?.dataset.tid);
+    if (!task) return;
+    task.done = e.target.checked;
+    if (task.done && taskActive === task.id) taskActive = nextTaskId();
+    if (!task.done && !curTask()) taskActive = task.id;
     saveTasks(); renderTasks();
   };
-  $('#taskClear').onclick = () => { tasks = tasks.filter(t => !t.done); saveTasks(); renderTasks(); };
+  $('#taskClear').onclick = () => { tasks = tasks.filter(x => !x.done); saveTasks(); renderTasks(); };
 
   /* ---------- Sự kiện (dùng chung cho Đếm ngược & Lịch) ---------- */
   const thisYear = new Date().getFullYear();
   const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
   let events = store.get('countdownEvents', null) || [
-    { id: 1, emoji: '🎄', name: 'Giáng sinh', date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
-    { id: 2, emoji: '🎉', name: 'Năm mới', date: `${thisYear + 1}-01-01` },
-    { id: 3, emoji: '🧧', name: 'Tết Nguyên Đán', date: nextTet },
+    { id: 1, emoji: '🎄', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
+    { id: 2, emoji: '🎉', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
+    { id: 3, emoji: '🧧', name: t('evTet'), date: nextTet },
   ];
   // Chuyển các việc từ tab "Ưu tiên" cũ thành sự kiện có mức ưu tiên
   const oldTasks = store.get('tasks', null);
   if (oldTasks) {
-    oldTasks.filter(t => !t.done).forEach(t => events.push({ id: t.id, emoji: '📌', name: t.title, date: t.due || ymd(new Date()), prio: t.q }));
+    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: '📌', name: x.title, date: x.due || ymd(new Date()), prio: x.q }));
     store.del('tasks');
     store.set('countdownEvents', events);
   }
@@ -1104,13 +1527,13 @@
   const timeTag = e => e.time ? ` · 🕑 ${e.time}` : '';
   function status(e){
     const d = daysLeft(e.date);
-    if (d > 0) return [`Còn ${d} ngày`, ''];
-    if (d < 0) return [`Đã qua ${-d} ngày`, 'past'];
-    if (!e.time) return ['Hôm nay! 🎉', 'is-today'];
+    if (d > 0) return [t('daysLeft', { n: d }), ''];
+    if (d < 0) return [t('daysAgo', { n: -d }), 'past'];
+    if (!e.time) return [t('todayParty'), 'is-today'];
     const mins = Math.ceil((eventTime(e) - new Date()) / 6e4);
-    if (mins <= 0) return ['Đã diễn ra hôm nay', 'past'];
+    if (mins <= 0) return [t('happenedToday'), 'past'];
     const h = Math.floor(mins / 60), m = mins % 60;
-    return [`Còn ${h ? h + ' giờ ' : ''}${m ? m + ' phút' : ''}`.trim(), 'is-today'];
+    return [t('hm', { x: `${h ? h + t('hUnit') + ' ' : ''}${m ? m + t('mUnit') : ''}`.trim() }), 'is-today'];
   }
   const heroEvent = () => { const list = sorted(); return list.find(e => e.id === activeId) || list[0]; };
 
@@ -1119,19 +1542,40 @@
     if (time) e.time = time;
     if (prio) e.prio = prio;
     events.push(e); activeId = e.id; save(); renderAll();
-    toast(`Đã thêm "${name}"${time ? ' lúc ' + time : ''}${prio ? ' · ' + prioLabel(prio) : ''}`);
+    toast(t('added', { name }) + (time ? t('addedAt', { time }) : '') + (prio ? ' · ' + prioLabel(prio) : ''));
   }
   function deleteEvent(id){
     const e = events.find(x => x.id === id);
-    if (!e || !confirm(`Xóa sự kiện "${e.name}"?`)) return;
+    if (!e || !confirm(t('confirmDel', { name: e.name }))) return;
     events = events.filter(x => x.id !== id);
     if (activeId === id) activeId = null;
-    save(); renderAll(); toast('Đã xóa sự kiện');
+    save(); renderAll(); toast(t('deleted'));
+  }
+
+  /* ---------- Nhắc sự kiện ---------- */
+  let reminded = store.get('reminded', {});
+  const remindKey = e => `${e.id}@${e.date}T${e.time}`;
+  function checkReminders(){
+    const mins = settings.eventRemind;
+    if (!mins) return;
+    const now = Date.now();
+    events.forEach(e => {
+      if (!e.time || e.done || reminded[remindKey(e)]) return;
+      const diff = eventTime(e) - now;
+      if (diff <= 0 || diff > mins * 6e4) return;
+      reminded[remindKey(e)] = 1;
+      const body = t('remindBody', { time: e.time, n: Math.ceil(diff / 6e4) });
+      ring(1); toast(`🔔 ${e.name} · ${body}`);
+      notify(`${e.emoji} ${e.name}`, body);
+    });
+    const live = new Set(events.filter(e => e.time).map(remindKey));
+    Object.keys(reminded).forEach(k => { if (!live.has(k)) delete reminded[k]; });
+    store.set('reminded', reminded);
   }
 
   /* ---------- Bộ chọn mức ưu tiên ---------- */
   const pickerHTML = () => [1, 2, 3, 4].map(q =>
-    `<button type="button" class="pp p${q}" data-p="${q}" aria-pressed="false" title="${PRIO[q].sub}"><b>${prioLabel(q)}</b><small>${PRIO[q].sub}</small></button>`).join('');
+    `<button type="button" class="pp p${q}" data-p="${q}" aria-pressed="false" title="${prioSub(q)}"><b>${prioLabel(q)}</b><small>${prioSub(q)}</small></button>`).join('');
   const pickVal = el => +(el.querySelector('.pp[aria-pressed=true]')?.dataset.p || 0);
   document.addEventListener('click', e => {
     const b = e.target.closest('.pp');
@@ -1144,36 +1588,37 @@
   /* ---------- Đếm ngược ---------- */
   function renderHero(){
     const e = heroEvent(), h = $('#hero');
-    if (!e) { h.innerHTML = '<div class="hero-emoji">🗓️</div><div class="hero-title">Chưa có sự kiện nào</div><div class="hero-date">Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược</div>'; return; }
+    if (!e) { h.innerHTML = `<div class="hero-emoji">🗓️</div><div class="hero-title">${t('noEvTitle')}</div><div class="hero-date">${t('noEvSub')}</div>`; return; }
     const target = eventTime(e), diff = target - new Date();
     let units;
     if (diff > 0) {
       const s = Math.floor(diff / 1000);
-      units = [[Math.floor(s / 86400), 'Ngày'], [Math.floor(s % 86400 / 3600), 'Giờ'], [Math.floor(s % 3600 / 60), 'Phút'], [s % 60, 'Giây']];
+      units = [[Math.floor(s / 86400), 'uDays'], [Math.floor(s % 86400 / 3600), 'uHours'], [Math.floor(s % 3600 / 60), 'uMins'], [s % 60, 'uSecs']];
     }
     const l = toLunar(target);
+    const lunar = settings.showLunar ? ` · ${t('lunar')} ${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : '';
     h.innerHTML = `
       <div class="hero-emoji">${e.emoji}</div>
       <div class="hero-title">${esc(e.name)}</div>
-      <div class="hero-date">${fmtDate(target)}${timeTag(e)} · Âm lịch ${l.day}/${l.month}${l.leap ? 'N' : ''}${e.prio ? ' · ' + prioLabel(e.prio) : ''}</div>
-      ${units ? `<div class="units">${units.map(([v, lb]) => `<div class="unit"><b>${lb === 'Ngày' ? v : pad(v)}</b><small>${lb}</small></div>`).join('')}</div>`
+      <div class="hero-date">${fmtDate(target)}${timeTag(e)}${lunar}${e.prio ? ' · ' + prioLabel(e.prio) : ''}</div>
+      ${units ? `<div class="units">${units.map(([v, k], i) => `<div class="unit"><b>${i ? pad(v) : v}</b><small>${t(k)}</small></div>`).join('')}</div>`
               : `<div style="margin-top:20px"><span class="badge">${status(e)[0]}</span></div>`}`;
   }
 
   function renderList(){
     const list = sorted(), cur = heroEvent();
     $('#list').innerHTML = list.length ? list.map(e => {
-      const [t, cls] = status(e);
+      const [st, cls] = status(e);
       return `<div class="item ${cur && e.id === cur.id ? 'active' : ''}" data-id="${e.id}">
         <div class="em">${e.emoji}</div>
         <div class="info">
           <div class="name">${esc(e.name)}</div>
           <div class="date"><span>${fmtDate(toDate(e.date)) + timeTag(e)}</span>${e.prio ? `<span class="pill p${e.prio}">${prioLabel(e.prio)}</span>` : ''}</div>
         </div>
-        <span class="badge ${cls}">${t}</span>
-        <button class="del" title="Xóa" data-del="${e.id}">✕</button>
+        <span class="badge ${cls}">${st}</span>
+        <button class="del" title="${t('del')}" data-del="${e.id}">✕</button>
       </div>`;
-    }).join('') : '<div class="empty">Danh sách trống. Hãy thêm sự kiện đầu tiên nhé! ✨</div>';
+    }).join('') : `<div class="empty">${t('emptyList')}</div>`;
   }
 
   $('#list').onclick = ev => {
@@ -1184,7 +1629,6 @@
   };
 
   $('#emoji').innerHTML = emojiOptions;
-  $('#addPrio').innerHTML = pickerHTML();
   $('#addForm').onsubmit = ev => {
     ev.preventDefault();
     const name = $('#name').value.trim(), date = $('#date').value;
@@ -1201,42 +1645,42 @@
   function renderPrioBar(){
     // Đếm các việc có ưu tiên, chưa xong, trong 7 ngày tới
     const upcoming = events.filter(e => e.prio && !e.done && daysLeft(e.date) >= 0 && daysLeft(e.date) <= 6);
-    $('#prioBar').innerHTML = `<span class="pb-label">Ưu tiên · 7 ngày tới</span>` +
-      [1, 2, 3, 4].map(q => `<button class="pb p${q} ${calFilter === q ? 'on' : ''}" data-filter="${q}" title="${PRIO[q].sub} — bấm để lọc lịch">${prioLabel(q)}<b>${upcoming.filter(e => e.prio === q).length}</b></button>`).join('') +
-      (calFilter ? `<button class="pb-clear" data-filter="0">✕ Bỏ lọc</button>` : '');
+    $('#prioBar').innerHTML = `<span class="pb-label">${t('prio7')}</span>` +
+      [1, 2, 3, 4].map(q => `<button class="pb p${q} ${calFilter === q ? 'on' : ''}" data-filter="${q}" title="${t('filterHint', { sub: prioSub(q) })}">${prioLabel(q)}<b>${upcoming.filter(e => e.prio === q).length}</b></button>`).join('') +
+      (calFilter ? `<button class="pb-clear" data-filter="0">${t('clearFilter')}</button>` : '');
 
     // Gợi ý dựa trên nghiên cứu: người ta hay chọn việc gấp thay vì việc quan trọng
-    const open = events.filter(e => e.prio && !e.done), tips = [];
+    const open = events.filter(e => e.prio && !e.done), tips = [], p1 = prioLabel(1), p2 = prioLabel(2);
     const overdue = open.filter(e => daysLeft(e.date) < 0).length;
-    if (overdue) tips.push(`⏰ Có <b>${overdue}</b> việc ưu tiên đã qua ngày mà chưa đánh dấu xong.`);
+    if (overdue) tips.push(t('tipOverdue', { n: overdue }));
     const soon = open.filter(e => e.prio === 2 && daysLeft(e.date) >= 0 && daysLeft(e.date) <= 1).length;
-    if (soon) tips.push(`⚡ <b>${soon}</b> việc "${prioLabel(2)}" sắp đến hạn — nên chuyển sang "${prioLabel(1)}".`);
+    if (soon) tips.push(t('tipSoon', { n: soon, p1, p2 }));
     const q1 = upcoming.filter(e => e.prio === 1).length;
-    if (q1 > 5) tips.push(`🔥 Tuần này có <b>${q1}</b> việc "Làm ngay". Quá nhiều việc gấp thường do việc quan trọng không được lên lịch từ sớm.`);
-    else if (open.length && !open.some(e => e.prio === 2 && daysLeft(e.date) >= 0)) tips.push(`📅 Chưa có việc nào "${prioLabel(2)}". Đây là nhóm tạo ra giá trị lâu dài — hãy lên lịch ít nhất 1 việc.`);
-    if (!tips.length) tips.push(`💡 Con người có xu hướng chọn việc gấp hơn việc quan trọng. Khi tạo sự kiện, hãy gắn mức ưu tiên và dành nhiều thời gian cho nhóm "${prioLabel(2)}".`);
-    $('#tips').innerHTML = tips.slice(0, 2).map(t => `<div class="tip">${t}</div>`).join('');
+    if (q1 > 5) tips.push(t('tipQ1', { n: q1, p1 }));
+    else if (open.length && !open.some(e => e.prio === 2 && daysLeft(e.date) >= 0)) tips.push(t('tipNoQ2', { p2 }));
+    if (!tips.length) tips.push(t('tipDefault', { p2 }));
+    $('#tips').innerHTML = tips.slice(0, 2).map(x => `<div class="tip">${x}</div>`).join('');
   }
 
   function renderCal(){
-    const y = calView.getFullYear(), m = calView.getMonth();
-    $('#calTitle').textContent = `Tháng ${m + 1}, ${y}`;
-    const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+    const y = calView.getFullYear(), m = calView.getMonth(), ws = settings.weekStart;
+    $('#calTitle').textContent = t('calTitle', { m: settings.lang === 'en' ? calView.toLocaleDateString('en-US', { month: 'long' }) : m + 1, y });
+    const offset = (new Date(y, m, 1).getDay() - ws + 7) % 7;
     const weeks = Math.ceil((offset + new Date(y, m + 1, 0).getDate()) / 7);
     const todayS = ymd(new Date());
     const byDate = {};
     events.forEach(e => (byDate[e.date] ||= []).push(e));
     Object.values(byDate).forEach(list => list.sort(byTime));
 
-    let html = ['T2','T3','T4','T5','T6','T7','CN'].map((w, i) => `<div class="wd ${i === 6 ? 'sun' : ''}">${w}</div>`).join('');
+    let html = [0, 1, 2, 3, 4, 5, 6].map(i => { const wd = (ws + i) % 7; return `<div class="wd ${wd === 0 ? 'sun' : ''}">${WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][wd]}</div>`; }).join('');
     for (let i = 0; i < weeks * 7; i++) {
       const d = new Date(y, m, 1 - offset + i), s = ymd(d), l = toLunar(d);
       const evs = (byDate[s] || []).filter(e => !calFilter || e.prio === calFilter);
-      const lunar = l.day === 1 ? `${l.day}/${l.month}${l.leap ? 'N' : ''}` : l.day;
+      const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
       html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? e.time + ' ' : ''}${e.name}`).join('\n'))}">
         <span class="d-top"><span class="sd">${d.getDate()}</span><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span></span>
-        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p${e.prio || 0} ${e.done ? 'done' : ''}">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">+${evs.length - 2} nữa</span>` : ''}</span>
+        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p${e.prio || 0} ${e.done ? 'done' : ''}">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
       </button>`;
     }
     $('#calGrid').innerHTML = html;
@@ -1246,28 +1690,28 @@
 
   function renderDayDetail(evs){
     const d = toDate(selDay), dl = daysLeft(selDay);
-    const rel = dl === 0 ? 'Hôm nay' : dl > 0 ? `Còn ${dl} ngày nữa` : `${-dl} ngày trước`;
-    const prioOptions = q => `<option value="0" ${!q ? 'selected' : ''}>＋ Ưu tiên</option>` +
+    const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl });
+    const prioOptions = q => `<option value="0" ${!q ? 'selected' : ''}>${t('addPrioOpt')}</option>` +
       [1, 2, 3, 4].map(p => `<option value="${p}" ${q === p ? 'selected' : ''}>${prioLabel(p)}</option>`).join('');
     $('#dayDetail').innerHTML = `
       <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
-      <div class="dd-lunar">🌙 Âm lịch: ${lunarText(d)} · ${rel}</div>
+      <div class="dd-lunar">${settings.showLunar ? `🌙 ${t('lunar')}: ${lunarText(d)} · ` : ''}${rel}</div>
       <div class="dd-list">${evs.map(e => `
         <div class="dd-item p${e.prio || 0} ${e.done ? 'done' : ''}" data-id="${e.id}">
-          ${e.prio ? `<input type="checkbox" class="cbx dd-chk" ${e.done ? 'checked' : ''} title="Đánh dấu đã xong">` : ''}
+          ${e.prio ? `<input type="checkbox" class="cbx dd-chk" ${e.done ? 'checked' : ''} title="${t('markDone')}">` : ''}
           <span>${e.emoji}</span>
-          <span class="tm ${e.time ? '' : 'all'}">${e.time || 'Cả ngày'}</span>
-          <span class="n" data-go title="Xem đếm ngược">${esc(e.name)}</span>
-          <select class="prio-sel" title="Đổi mức ưu tiên">${prioOptions(e.prio || 0)}</select>
-          <button class="del" data-del="${e.id}" title="Xóa">✕</button>
+          <span class="tm ${e.time ? '' : 'all'}">${e.time || t('allDay')}</span>
+          <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
+          <select class="prio-sel" title="${t('changePrio')}">${prioOptions(e.prio || 0)}</select>
+          <button class="del" data-del="${e.id}" title="${t('del')}">✕</button>
         </div>`).join('')}</div>
       <form class="quick" id="quickForm">
         <select class="emoji" id="qEmoji">${emojiOptions}</select>
-        <input id="qName" placeholder="Thêm sự kiện cho ngày này…" maxlength="80" required>
-        <input id="qTime" type="time" title="Giờ (tuỳ chọn, để trống nếu cả ngày)">
-        <button class="btn btn-primary btn-sm" type="submit">+ Thêm</button>
+        <input id="qName" placeholder="${t('quickPh')}" maxlength="80" required>
+        <input id="qTime" type="time" title="${t('quickTimeTitle')}">
+        <button class="btn btn-primary btn-sm" type="submit">${t('add')}</button>
         <div class="prio-row">
-          <span class="prio-label" title="Ma trận Eisenhower: phân loại theo mức Khẩn cấp và Quan trọng để làm đúng việc trước">⚖️ Ưu tiên <span style="font-weight:400">(tuỳ chọn)</span></span>
+          <span class="prio-label" title="${t('prioHelp')}">${t('prio')} <span style="font-weight:400">${t('optional')}</span></span>
           <div class="prio-pick" id="qPrio">${pickerHTML()}</div>
         </div>
       </form>`;
@@ -1299,11 +1743,11 @@
   $('#dayDetail').onchange = e => {
     const ev = e.target.closest('[data-id]') && evOf(e.target);
     if (!ev) return;
-    if (e.target.matches('.dd-chk')) { ev.done = e.target.checked; if (ev.done) toast('Hoàn thành!', true); }
+    if (e.target.matches('.dd-chk')) { ev.done = e.target.checked; if (ev.done) toast(t('doneToast'), true); }
     if (e.target.matches('.prio-sel')) {
       const q = +e.target.value;
       if (q) ev.prio = q; else { delete ev.prio; delete ev.done; }
-      toast(q ? `Đã đặt ưu tiên: ${prioLabel(q)}` : 'Đã bỏ mức ưu tiên');
+      toast(q ? t('prioSet', { p: prioLabel(q) }) : t('prioCleared'));
     }
     save(); renderAll();
   };
@@ -1317,17 +1761,55 @@
   $('#calNext').onclick = () => shiftMonth(1);
   $('#calToday').onclick = () => { const n = new Date(); calView.setFullYear(n.getFullYear(), n.getMonth(), 1); selDay = ymd(n); renderCal(); };
 
+  /* ---------- Sao lưu & đặt lại ---------- */
+  const BACKUP_KEYS = ['settings', 'countdownEvents', 'countdownActive', 'pomoTasks', 'pomoTaskActive', 'pomoDone', 'pomoCycle', 'tab', 'reminded'];
+  $('#exportBtn').onclick = () => {
+    const data = {};
+    BACKUP_KEYS.forEach(k => { const v = store.get(k, undefined); if (v !== undefined) data[k] = v; });
+    const blob = new Blob([JSON.stringify({ app: 'pomodoro', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `pomodoro-backup-${ymd(new Date())}.json`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(t('exported'), true);
+  };
+  $('#importBtn').onclick = () => $('#importFile').click();
+  $('#importFile').onchange = async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    let backup;
+    try { backup = JSON.parse(await file.text()); } catch {}
+    if (backup?.app !== 'pomodoro' || typeof backup.data !== 'object' || !backup.data) return toast(t('importBad'));
+    if (!confirm(t('importConfirm'))) return;
+    BACKUP_KEYS.forEach(k => k in backup.data ? store.set(k, backup.data[k]) : store.del(k));
+    location.reload();
+  };
+  $('#resetCountBtn').onclick = () => {
+    if (!confirm(t('resetCountConfirm'))) return;
+    done = 0; cycle = 0; store.set('pomoDone', 0); store.set('pomoCycle', 0);
+    renderSessions(); toast(t('resetCountDone'), true);
+  };
+  $('#resetSetBtn').onclick = () => {
+    if (!confirm(t('resetSettingsConfirm'))) return;
+    settings = { ...structuredClone(DEFAULT_SETTINGS), lang: settings.lang };
+    saveSettings();
+    applyTheme(); setMode(modeIdx); applyLang(); fillSettings();
+    if (ytReady) yt.setVolume(settings.musicVol);
+    toast(t('resetSettingsDone'), true);
+  };
+
   /* ---------- Khởi động ---------- */
-  const renderToday = () => $('#today').textContent = 'Hôm nay: ' + fmtDate(new Date());
+  const renderToday = () => $('#today').textContent = t('todayIs', { d: fmtDate(new Date()) });
   const renderAll = () => { renderHero(); renderList(); renderCal(); };
 
-  applyTexts(); applyTheme(); renderToday();
-  renderMusicControls();
-  renderTasks();
+  applyTheme();
   setMode(0);
-  showTab(store.get('tab', 'cal'));
-  renderAll();
+  applyLang();
+  showTab(settings.defaultTab === 'last' ? store.get('tab', 'cal') : settings.defaultTab);
+  showSetTab('timer');
+  checkReminders();
   setInterval(renderHero, 1000);
+  setInterval(checkReminders, 20000);
   let lastDay = new Date().getDate();
   setInterval(() => {
     if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderCal(); }
