@@ -249,15 +249,15 @@
     font-size:12.5px;font-weight:600;color:var(--p1);animation:errIn .18s ease-out;pointer-events:none}
   .field-err .ic{width:15px;height:15px}
   form.has-err{transition:row-gap .15s, margin-bottom .15s}
-  form.task-add.has-err{margin-bottom:36px}
-  form.add.has-err,form.add .dt:has(.field-err){row-gap:34px}
-  form.quick.has-err{row-gap:34px;margin-bottom:26px}
+  form.task-add.has-err,form.add.has-err,form.add .dt:has(.field-err){row-gap:34px}
   @keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
   @keyframes errIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
   /* ============ Công việc trong Pomodoro ============ */
   .tasks{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);text-align:left}
-  form.task-add{display:grid;grid-template-columns:1fr 104px auto;gap:8px;margin-bottom:12px}
+  .head-tools{display:flex;align-items:center;gap:10px}
+  form.task-add{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px 10px;align-items:end}
+  form.task-add .modal-foot{grid-column:1 / -1;margin-top:6px}
   .task-list{display:grid;gap:8px}
   .task{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--card);cursor:pointer;transition:.15s}
   .task:hover{border-color:color-mix(in srgb, var(--mode) 40%, var(--line))}
@@ -335,6 +335,7 @@
   form.add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 10px;align-items:end}
   form.add .dt{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 10px}
   form.add .modal-foot{grid-column:1 / -1;margin-top:6px;gap:8px}
+  form.add .all-day{grid-column:1 / -1;padding:0}
 
   .list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:var(--card);cursor:pointer;transition:.18s}
@@ -424,7 +425,10 @@
   .day.sel{outline:2.5px solid var(--accent);outline-offset:1px}
   .day-detail{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
   .dd-title{font-weight:800;font-size:18px}
-  .dd-lunar{color:var(--muted);font-size:14px;margin:3px 0 14px}
+  .dd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .dd-head .btn{flex-shrink:0;white-space:nowrap}
+  .dd-lunar{color:var(--muted);font-size:14px;margin-top:3px}
+  .dd-empty{color:var(--muted);font-size:13.5px;padding:2px 0}
   .dd-list{display:grid;gap:8px;margin-bottom:14px}
   .dd-item{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:var(--soft);border-radius:13px;border-left:4px solid var(--pc);flex-wrap:wrap}
   .dd-item.p0{border-left-color:var(--line)}
@@ -432,8 +436,6 @@
   .dd-item .tm.all{color:var(--muted);font-weight:600}
   .dd-item .n{flex:1 1 120px;font-weight:600;min-width:0;cursor:pointer;overflow-wrap:anywhere}
   .dd-item .n:hover{color:var(--accent)}
-  form.quick{display:grid;grid-template-columns:auto minmax(0,1fr) 232px auto;gap:8px}
-  .tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;display:flex;align-items:center;gap:10px;
@@ -482,12 +484,8 @@
     .tg-hours span{font-size:9.5px;right:4px}
     .tg-ev{padding:2px 3px;font-size:10px;border-left-width:2px}
     .tg-ev span{font-size:9px}
-    form.quick{grid-template-columns:auto minmax(0,1fr)}
-    form.quick .tr,form.quick .btn{grid-column:1 / -1}
     form.yt-link{grid-template-columns:minmax(0,1fr) auto}
     .yt-mode{grid-column:1 / -1;justify-self:start;padding:6px 12px}
-    form.task-add{grid-template-columns:1fr 96px}
-    form.task-add .btn{grid-column:1 / -1}
     .modal{padding:20px 12px}
     .modal-box{padding:20px}
     .set-grid{gap:14px 12px}
@@ -544,15 +542,11 @@
     <div class="tasks">
       <div class="music-head">
         <div class="section-title" data-i18n="tasksTitle"></div>
-        <button class="pb-clear" id="taskClear" data-i18n="clearDone" hidden></button>
-      </div>
-      <form class="task-add" id="taskForm" novalidate>
-        <div class="field"><input id="taskName" data-i18n-ph="taskPh" maxlength="80" required></div>
-        <div class="unit-input sm" data-i18n-title="taskEstTitle">
-          <input id="taskEst" type="number" min="1" max="20" value="1"><span>🍅</span>
+        <div class="head-tools">
+          <button class="pb-clear" id="taskClear" data-i18n="clearDone" hidden></button>
+          <button class="btn btn-primary btn-sm" id="taskOpen" data-i18n="addTask"></button>
         </div>
-        <button class="btn btn-primary btn-sm" type="submit" data-i18n="add"></button>
-      </form>
+      </div>
       <div class="task-list" id="taskList"></div>
     </div>
     </div>
@@ -616,7 +610,7 @@
   <div class="modal-box sm" role="dialog" aria-modal="true" aria-labelledby="addTitle">
     <div class="modal-head">
       <div class="modal-title" id="addTitle" data-i18n="newEvent"></div>
-      <button class="del" id="addClose" data-i18n-title="close">✕</button>
+      <button class="del" data-close data-i18n-title="close">✕</button>
     </div>
     <form class="add" id="addForm" novalidate>
       <div>
@@ -627,18 +621,43 @@
         <label for="name" data-i18n="evName"></label>
         <input id="name" data-i18n-ph="evPh" maxlength="80" required>
       </div>
+      <label class="sw-row all-day"><span data-i18n="allDay"></span><input type="checkbox" class="switch" id="allDay"></label>
       <div class="dt">
         <div class="field">
           <label for="start" data-i18n="tStart"></label>
-          <input id="start" type="datetime-local" data-i18n-ph="dtPh" required>
+          <input id="start" type="datetime-local" required>
         </div>
         <div class="field">
           <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
-          <input id="finish" type="datetime-local" data-i18n-ph="dtPh" data-i18n-title="endHint">
+          <input id="finish" type="datetime-local" data-i18n-title="endHint">
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-ghost" type="button" id="addCancel" data-i18n="cancel"></button>
+        <button class="btn btn-ghost" type="button" data-close data-i18n="cancel"></button>
+        <button class="btn btn-primary" type="submit" data-i18n="add"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- THÊM CÔNG VIỆC -->
+<div class="modal" id="taskModal" hidden>
+  <div class="modal-box sm" role="dialog" aria-modal="true" aria-labelledby="taskTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="taskTitle" data-i18n="newTask"></div>
+      <button class="del" data-close data-i18n-title="close">✕</button>
+    </div>
+    <form class="task-add" id="taskForm" novalidate>
+      <div class="field">
+        <label for="taskName" data-i18n="taskNameLbl"></label>
+        <input id="taskName" data-i18n-ph="taskPh" maxlength="80" required>
+      </div>
+      <div>
+        <label for="taskEst" data-i18n="taskEstLbl"></label>
+        <div class="unit-input sm"><input id="taskEst" type="number" min="1" max="20" value="1"><span>🍅</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close data-i18n="cancel"></button>
         <button class="btn btn-primary" type="submit" data-i18n="add"></button>
       </div>
     </form>
@@ -858,20 +877,24 @@
     vis.focus();
   }
   /* Bảng chọn ngày giờ theo giao diện app (flatpickr). Trên điện thoại flatpickr tự dùng bảng chọn có sẵn của máy.
-     Giá trị thật vẫn nằm trong ô gốc: "YYYY-MM-DDTHH:MM" hoặc "HH:MM" (timeOnly). */
-  function picker(el, timeOnly){
-    if (!window.flatpickr || !el) return;
+     Giá trị thật vẫn nằm trong ô gốc: "YYYY-MM-DDTHH:MM" (datetime) hoặc "YYYY-MM-DD" (date). */
+  const PICK = {
+    datetime: { type: 'datetime-local', fmt: 'Y-m-d\\TH:i', alt: ['d/m/Y · H:i', 'M j, Y · H:i'] },
+    date: { type: 'date', fmt: 'Y-m-d', alt: ['d/m/Y', 'M j, Y'] },
+  };
+  function picker(el, mode, value = ''){
     el._flatpickr?.destroy();
+    el.type = PICK[mode].type; // không tải được flatpickr thì vẫn dùng ô chọn có sẵn của trình duyệt
+    el.defaultValue = el.value = value; // flatpickr đổi ô gốc thành type=hidden, ô ẩn lấy giá trị từ thuộc tính value
+    if (!window.flatpickr) return;
     const en = settings.lang === 'en';
     flatpickr(el, {
       locale: { ...(flatpickr.l10ns[en ? 'default' : 'vn'] || {}), firstDayOfWeek: settings.weekStart },
-      enableTime: true, noCalendar: !!timeOnly, time_24hr: true, minuteIncrement: 5,
-      dateFormat: timeOnly ? 'H:i' : 'Y-m-d\\TH:i',
-      altInput: true, altFormat: timeOnly ? 'H:i' : en ? 'M j, Y · H:i' : 'd/m/Y · H:i',
+      enableTime: mode === 'datetime', time_24hr: true, minuteIncrement: 5,
+      dateFormat: PICK[mode].fmt, altInput: true, altFormat: PICK[mode].alt[en ? 1 : 0],
       onChange: (dates, str, fp) => { const f = fp.input.form; if (f?.querySelector('.invalid')) clearErrors(f); },
     });
   }
-  const setPicked = (el, v) => el._flatpickr ? el._flatpickr.setDate(v, false) : (el.value = v);
   // Trả về true nếu mọi ô hợp lệ; [ô, khoá thông báo lỗi]
   const validate = checks => { for (const [input, key] of checks) if (!input.value.trim()) { fieldError(input, key); return false; } return true; };
   document.addEventListener('input', e => { if (e.target.classList?.contains('invalid') && e.target.form) clearErrors(e.target.form); });
@@ -911,7 +934,10 @@
     tasksTitle: ['📝 Công việc', '📝 Tasks'],
     clearDone: ['Xoá việc đã xong', 'Clear finished'],
     taskPh: ['Bạn đang làm việc gì?', 'What are you working on?'],
-    taskEstTitle: ['Số phiên Tập trung cần để xong việc', 'Focus sessions needed to finish'],
+    addTask: ['+ Thêm việc', '+ Add task'],
+    newTask: ['Thêm công việc', 'New task'],
+    taskNameLbl: ['Tên công việc', 'Task name'],
+    taskEstLbl: ['Số phiên cần', 'Sessions'],
     add: ['+ Thêm', '+ Add'],
     taskEmpty: ['Chưa có việc nào. Thêm việc kèm số phiên cần để theo dõi tiến độ.', 'No tasks yet. Add one with the sessions it needs to track progress.'],
     taskPick: ['Bấm để chọn làm việc này', 'Click to work on this'],
@@ -956,10 +982,9 @@
     tEnd: ['Kết thúc', 'End'],
     optional: ['(tuỳ chọn)', '(optional)'],
     dtPh: ['Chọn ngày và giờ', 'Pick a date & time'],
-    phStart: ['Từ --:--', 'From --:--'], phEnd: ['Đến --:--', 'To --:--'],
+    dPh: ['Chọn ngày', 'Pick a date'],
     endHint: ['Để trống thì tính 1 tiếng. Có thể chọn sang ngày khác cho sự kiện nhiều ngày.', 'Leave empty for 1 hour. Pick a later day for a multi-day event.'],
-    errStartFirst: ['Hãy chọn giờ bắt đầu', 'Pick a start time first'],
-    errEnd: ['Giờ kết thúc phải sau giờ bắt đầu', 'End time must be after the start'],
+    errStartD: ['Hãy chọn ngày bắt đầu', 'Please pick a start date'],
     yourEvents: ['Sự kiện của bạn', 'Your events'],
     addEvent: ['+ Thêm sự kiện', '+ Add event'],
     newEvent: ['Thêm sự kiện', 'New event'],
@@ -998,9 +1023,7 @@
     leapWord: [' (nhuận)', ' (leap)'],
     allDay: ['Cả ngày', 'All day'],
     viewCountdown: ['Xem đếm ngược', 'View countdown'],
-    quickPh: ['Thêm sự kiện cho ngày này…', 'Add an event for this day…'],
-    quickTimeTitle: ['Giờ bắt đầu (tuỳ chọn, để trống nếu cả ngày)', 'Start time (optional, leave empty for all day)'],
-    quickEndTitle: ['Giờ kết thúc (tuỳ chọn, mặc định 1 tiếng)', 'End time (optional, 1 hour by default)'],
+    dayEmpty: ['Chưa có sự kiện nào trong ngày này', 'No events on this day'],
 
     stTimer: ['Hẹn giờ', 'Timer'], stSound: ['Âm thanh', 'Sound'], stNotify: ['Thông báo', 'Notifications'],
     stLook: ['Giao diện', 'Appearance'], stGeneral: ['Chung', 'General'],
@@ -1679,12 +1702,11 @@
 
   /* ---------- Phím tắt ---------- */
   document.addEventListener('keydown', e => {
-    if (!$('#addModal').hidden) { if (e.key === 'Escape') closeAdd(); return; }
-    const modalOpen = !$('#setModal').hidden;
     if (e.key === 'Escape' && drag) return endDrag();
-    if (e.key === 'Escape' && modalOpen) return closeSettings();
+    const popup = $$('.modal').find(m => !m.hidden); // Cài đặt / Thêm sự kiện / Thêm việc
+    if (popup) { if (e.key === 'Escape') popup.hidden = true; return; }
     if (e.key === 'Escape' && theater && !e.target.closest?.('input, select')) return setTheater(false);
-    if (!settings.shortcuts || modalOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!settings.shortcuts || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
     if (k === ' ') {
@@ -1742,7 +1764,13 @@
     tasks.push(task);
     if (!curTask()) taskActive = task.id;
     saveTasks(); renderTasks();
-    $('#taskName').value = ''; $('#taskEst').value = 1;
+    $('#taskModal').hidden = true;
+  };
+  $('#taskOpen').onclick = () => {
+    const f = $('#taskForm');
+    f.reset(); clearErrors(f);
+    $('#taskModal').hidden = false;
+    $('#taskName').focus();
   };
   $('#taskList').onclick = e => {
     const row = e.target.closest('[data-tid]');
@@ -1804,11 +1832,12 @@
   const evStart = e => toMin(e.time);
   const evEnd = e => { const st = evStart(e), en = e.end ? toMin(e.end) : 0; return en > st ? en : Math.min(st + 60, 1440); };
   const timeRange = e => `${e.time}–${fromMin(evEnd(e))}`;
-  // Sự kiện nhiều ngày: có endDate sau ngày bắt đầu (luôn có giờ bắt đầu và giờ kết thúc)
-  const isMulti = e => !!(e.time && e.endDate && e.endDate > e.date);
+  // Sự kiện nhiều ngày: có endDate sau ngày bắt đầu (loại có giờ thì luôn có cả giờ kết thúc)
+  const isMulti = e => !!(e.endDate && e.endDate > e.date);
   const evEndDT = e => { const d = toDate(e.endDate || e.date); d.setHours(0, e.end ? toMin(e.end) : evStart(e) + 60); return d; };
   const dm = s => { const d = toDate(s); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
-  const timeLabel = e => !e.time ? t('allDay') : isMulti(e) ? `${e.time} → ${dm(e.endDate)} ${e.end}` : e.end ? timeRange(e) : e.time;
+  const timeLabel = e => !e.time ? (isMulti(e) ? `${t('allDay')} → ${dm(e.endDate)}` : t('allDay'))
+    : isMulti(e) ? `${e.time} → ${dm(e.endDate)} ${e.end}` : e.end ? timeRange(e) : e.time;
   // Các ngày mà sự kiện chiếm (tối đa 1 năm)
   const evDays = e => {
     if (!isMulti(e)) return [e.date];
@@ -1816,13 +1845,7 @@
     for (let d = toDate(e.date); d <= end && out.length < 366; d.setDate(d.getDate() + 1)) out.push(ymd(d));
     return out;
   };
-  const timeTag = e => e.time ? ` · 🕑 ${timeLabel(e)}` : '';
-  // Kiểm tra cặp ô giờ bắt đầu / kết thúc
-  function checkTimes(st, en){
-    if (en.value && !st.value) { fieldError(st, 'errStartFirst'); return false; }
-    if (en.value && toMin(en.value) <= toMin(st.value)) { fieldError(en, 'errEnd'); return false; }
-    return true;
-  }
+  const timeTag = e => e.time ? ` · 🕑 ${timeLabel(e)}` : isMulti(e) ? ` → ${fmtDate(toDate(e.endDate))}` : '';
   function status(e){
     const d = daysLeft(e.date);
     if (d > 0) return [t('daysLeft', { n: d }), ''];
@@ -1839,7 +1862,7 @@
     const e = { id: Date.now(), emoji, name, date };
     if (time) e.time = time;
     if (time && end) e.end = end;
-    if (time && end && endDate && endDate > date) e.endDate = endDate;
+    if (endDate && endDate > date && (!time || end)) e.endDate = endDate;
     events.push(e); activeId = e.id; save(); renderAll();
     toast(t('added', { name }) + (time ? t('addedAt', { time: timeLabel(e) }) : ''));
   }
@@ -1918,27 +1941,43 @@
   $('#emoji').innerHTML = emojiOptions;
   $('#addForm').onsubmit = ev => {
     ev.preventDefault();
-    const st = $('#start'), fin = $('#finish');
-    if (!validate([[$('#name'), 'errEvName'], [st, 'errStartDT']])) return;
-    if (fin.value && fin.value <= st.value) return fieldError(fin, 'errEndDT');
+    const st = $('#start'), fin = $('#finish'), allDay = $('#allDay').checked;
+    if (!validate([[$('#name'), 'errEvName'], [st, allDay ? 'errStartD' : 'errStartDT']])) return;
+    if (fin.value && (allDay ? fin.value < st.value : fin.value <= st.value)) return fieldError(fin, 'errEndDT');
     clearErrors($('#addForm'));
     const [date, time] = st.value.split('T'), [endDate, end] = fin.value ? fin.value.split('T') : [];
     addEvent($('#emoji').value, $('#name').value.trim(), date, time, end, endDate);
     closeAdd();
   };
-  // Popup thêm sự kiện
-  function openAdd(){
-    const f = $('#addForm');
+  /* Popup thêm sự kiện (dùng chung cho Đếm ngược và Lịch).
+     opts khi mở từ Lịch: { date, min } = ô giờ vừa bấm · { date, allDay: true } = cả ngày */
+  function openAdd(opts = {}){
+    const f = $('#addForm'), { date, min, allDay = false } = opts;
     f.reset(); clearErrors(f);
-    $('#start').value = ''; $('#finish').value = ''; // reset() không xoá giá trị do bảng chọn ghi vào
-    picker($('#start')); picker($('#finish'));
+    $('#allDay').checked = allDay;
+    const st = !date ? '' : allDay ? date : `${date}T${fromMin(min ?? 540)}`;
+    const fin = date && !allDay && min != null ? `${date}T${fromMin(Math.min(min + 60, 1439))}` : '';
+    setAddMode(allDay, st, fin);
     $('#addModal').hidden = false;
     $('#name').focus();
   }
   function closeAdd(){ $('#addModal').hidden = true; }
-  $('#addOpen').onclick = openAdd;
-  $('#addClose').onclick = $('#addCancel').onclick = closeAdd;
-  $('#addModal').onclick = e => { if (e.target === e.currentTarget) closeAdd(); };
+  // "Cả ngày" bật → chỉ chọn ngày; tắt → chọn ngày và giờ
+  function setAddMode(allDay, st, fin){
+    const mode = allDay ? 'date' : 'datetime';
+    $('#start').placeholder = $('#finish').placeholder = t(allDay ? 'dPh' : 'dtPh');
+    picker($('#start'), mode, st); picker($('#finish'), mode, fin);
+  }
+  $('#allDay').onchange = e => {
+    const on = e.target.checked, day = v => v.split('T')[0], st = $('#start').value, fin = $('#finish').value;
+    clearErrors($('#addForm'));
+    setAddMode(on, st && (on ? day(st) : `${day(st)}T09:00`), on && fin ? day(fin) : '');
+  };
+  $('#addOpen').onclick = () => openAdd();
+  // Popup Thêm sự kiện / Thêm việc: đóng bằng ✕, Huỷ hoặc bấm ra ngoài
+  $$('#addModal, #taskModal').forEach(m => m.addEventListener('click', e => {
+    if (e.target === m || e.target.closest('[data-close]')) m.hidden = true;
+  }));
 
   /* ---------- Lịch: xem theo Ngày / Tuần / Tháng ---------- */
   const calView = new Date(); calView.setDate(1);   // tháng đang xem (chế độ Tháng)
@@ -2051,27 +2090,21 @@
   function renderDayDetail(evs){
     const d = toDate(selDay), dl = daysLeft(selDay);
     const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl });
-    $$('#dayDetail input').forEach(i => i._flatpickr?.destroy());
     $('#dayDetail').innerHTML = `
-      <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
-      <div class="dd-lunar">${settings.showLunar ? `🌙 ${t('lunar')}: ${lunarText(d)} · ` : ''}${rel}</div>
-      <div class="dd-list">${evs.map(e => `
+      <div class="dd-head">
+        <div>
+          <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
+          <div class="dd-lunar">${settings.showLunar ? `🌙 ${t('lunar')}: ${lunarText(d)} · ` : ''}${rel}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" data-add-ev>${t('addEvent')}</button>
+      </div>
+      <div class="dd-list">${evs.length ? '' : `<div class="dd-empty">${t('dayEmpty')}</div>`}${evs.map(e => `
         <div class="dd-item p0" data-id="${e.id}">
           <span>${e.emoji}</span>
           <span class="tm ${e.time ? '' : 'all'}">${timeLabel(e)}</span>
           <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
           <button class="del" data-del="${e.id}" title="${t('del')}">✕</button>
-        </div>`).join('')}</div>
-      <form class="quick" id="quickForm" novalidate>
-        <select class="emoji" id="qEmoji">${emojiOptions}</select>
-        <div class="field"><input id="qName" placeholder="${t('quickPh')}" maxlength="80" required></div>
-        <div class="tr">
-          <div class="field"><input id="qTime" type="time" placeholder="${t('phStart')}" title="${t('quickTimeTitle')}"></div>
-          <div class="field"><input id="qEnd" type="time" placeholder="${t('phEnd')}" title="${t('quickEndTitle')}"></div>
-        </div>
-        <button class="btn btn-primary btn-sm" type="submit">${t('add')}</button>
-      </form>`;
-    picker($('#qTime'), true); picker($('#qEnd'), true);
+        </div>`).join('')}</div>`;
   }
 
   function setCalMode(m){
@@ -2085,12 +2118,6 @@
     if (calMode === 'month' && d.getMonth() !== calView.getMonth()) calView.setFullYear(d.getFullYear(), d.getMonth(), 1);
     renderCal();
   }
-  // Đưa con trỏ vào ô thêm nhanh, điền sẵn khung giờ vừa bấm (min = số phút)
-  function focusQuick(min){
-    if (min != null) { setPicked($('#qTime'), fromMin(min)); setPicked($('#qEnd'), fromMin(Math.min(min + 60, 1439))); }
-    $('#qName').focus({ preventScroll: true });
-    $('#quickForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
   $('#calViews').onclick = e => { const b = e.target.closest('[data-cv]'); if (b) setCalMode(b.dataset.cv); };
   $('#calGrid').onclick = e => {
     if (dragJustEnded) return;
@@ -2101,26 +2128,22 @@
     const ev = e.target.closest('[data-eid]');
     if (ev) return selectDay(ev.closest('[data-date]').dataset.date);
     const ad = e.target.closest('.tg-ad');
-    if (ad) { selectDay(ad.dataset.date); return focusQuick(); }
+    if (ad) { selectDay(ad.dataset.date); return openAdd({ date: ad.dataset.date, allDay: true }); }
     const col = e.target.closest('.tg-col');
     if (col) {
       const min = Math.floor((e.clientY - col.getBoundingClientRect().top) / HOUR * 2) * 30;
       selectDay(col.dataset.date);
-      focusQuick(Math.min(Math.max(min, 0), 1410));
+      openAdd({ date: col.dataset.date, min: Math.min(Math.max(min, 0), 1410) });
     }
   };
   const evOf = el => events.find(x => x.id === +el.closest('[data-id]')?.dataset.id);
   $('#dayDetail').onclick = e => {
     const del = e.target.closest('[data-del]');
     if (del) return deleteEvent(+del.dataset.del);
+    if (e.target.closest('[data-add-ev]')) return openAdd({ date: selDay, allDay: true });
     if (e.target.closest('[data-go]')) {
       activeId = evOf(e.target).id; save(); renderAll(); showTab('count'); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
-  $('#dayDetail').onsubmit = e => {
-    e.preventDefault();
-    if (!validate([[$('#qName'), 'errEvName']]) || !checkTimes($('#qTime'), $('#qEnd'))) return;
-    addEvent($('#qEmoji').value, $('#qName').value.trim(), selDay, $('#qTime').value, $('#qEnd').value);
   };
   function shiftCal(n){
     if (calMode === 'month') calView.setMonth(calView.getMonth() + n);
@@ -2227,7 +2250,11 @@
   }
   function moveEvent(ev, { date, time, end }, from){
     let endDate = null;
-    if (isMulti(ev)) {
+    if (isMulti(ev) && !ev.time) {
+      // Sự kiện cả ngày kéo dài nhiều ngày: dời cả khối theo số ngày đã kéo
+      const shift = Math.round((toDate(date) - toDate(from)) / 864e5);
+      date = ymd(addDays(toDate(ev.date), shift)); endDate = ymd(addDays(toDate(ev.endDate), shift)); time = end = null;
+    } else if (isMulti(ev)) {
       // Sự kiện nhiều ngày: dời cả khối theo số ngày đã kéo, giữ nguyên tổng thời lượng
       const dur = evEndDT(ev) - eventTime(ev), shift = Math.round((toDate(date) - toDate(from)) / 864e5);
       const ns = addDays(toDate(ev.date), shift), [h, m] = (time || ev.time).split(':').map(Number);
