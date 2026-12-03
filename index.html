@@ -139,7 +139,7 @@
   .preset .pv i{position:absolute;right:6px;bottom:6px;width:14px;height:14px;border-radius:50%}
   .tp-colors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .tp-colors label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 10px;background:var(--soft);border-radius:11px;font-size:13px;color:var(--text);font-weight:600}
-  .bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .bg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
   .bg-opt{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:6px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--text);
     text-align:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bg-opt.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -1166,6 +1166,10 @@
     bgNone: ['Không', 'None'], bgMine: ['Ảnh của bạn', 'Your photo'],
     bgAurora: ['Cực quang', 'Aurora'], bgArctic: ['Bắc cực', 'Arctic night'], bgPeaks: ['Núi & ngân hà', 'Milky Way'],
     bgNebula: ['Tinh vân', 'Nebula'], bgPurple: ['Đêm tím', 'Purple night'], bgLake: ['Hồ núi', 'Mountain lake'],
+    bgNightLake: ['Hồ đêm', 'Night lake'], bgSail: ['Thuyền & sao', 'Sailing stars'], bgLoneTree: ['Cây giữa hồ', 'Lone tree'],
+    bgIceland: ['Iceland', 'Iceland'], bgOrion: ['Tinh vân Orion', 'Orion Nebula'], bgAndromeda: ['Andromeda', 'Andromeda'],
+    bgGalaxy: ['Lõi thiên hà', 'Galactic core'], bgMilky: ['Ngân hà tím', 'Violet Milky Way'], bgEarthNight: ['Trái Đất đêm', 'Earth at night'],
+    bgOrbit: ['Quỹ đạo', 'Orbit'], bgFogForest: ['Rừng sương', 'Misty forest'], bgCloudPeak: ['Đỉnh mây', 'Cloud peak'],
     bgUpload: ['Tải ảnh từ máy', 'Upload a photo'],
     bgHint: ['Ảnh tải lên chỉ lưu trong trình duyệt này', 'Uploaded photos stay in this browser only'],
     bgDim: ['Làm tối nền', 'Dim background'],
@@ -1337,11 +1341,21 @@
   const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent'];
 
   /* ---------- Hình nền ---------- */
-  const BG_PRESETS = [
+  const BG_PRESETS = [ // ảnh Unsplash (miễn phí)
+    // Đêm & cực quang
     { key: 'bgAurora', id: '1483347756197-71ef80e95f73' }, { key: 'bgArctic', id: '1531366936337-7c912a4589a7' },
-    { key: 'bgPeaks', id: '1519681393784-d120267933ba' }, { key: 'bgNebula', id: '1462331940025-496dfbfc7564' },
-    { key: 'bgPurple', id: '1419242902214-272b3f66ee7a' }, { key: 'bgLake', id: '1501785888041-af3ef285b470' },
-  ]; // ảnh Unsplash (miễn phí)
+    { key: 'bgPeaks', id: '1519681393784-d120267933ba' }, { key: 'bgNightLake', id: '1502481851512-e9e2529bfbf9' },
+    { key: 'bgSail', id: '1534447677768-be436bb09401' }, { key: 'bgPurple', id: '1419242902214-272b3f66ee7a' },
+    { key: 'bgLoneTree', id: '1494500764479-0c8f2919a3d8' }, { key: 'bgIceland', id: '1511300636408-a63a89df3482' },
+    // Không gian
+    { key: 'bgNebula', id: '1462331940025-496dfbfc7564' }, { key: 'bgOrion', id: '1504333638930-c8787321eee0' },
+    { key: 'bgAndromeda', id: '1543722530-d2c3201371e7' }, { key: 'bgGalaxy', id: '1502134249126-9f3755a50d78' },
+    { key: 'bgMilky', id: '1464802686167-b939a6910659' }, { key: 'bgEarthNight', id: '1451187580459-43490279c0fa' },
+    { key: 'bgOrbit', id: '1446776811953-b23d57bd21aa' },
+    // Phong cảnh
+    { key: 'bgFogForest', id: '1418065460487-3e41a6c84dc5' }, { key: 'bgCloudPeak', id: '1505765050516-f72dcac9c60e' },
+    { key: 'bgLake', id: '1501785888041-af3ef285b470' },
+  ];
   const bgUrl = (p, w) => `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=${w}&q=${w > 800 ? 80 : 60}`;
   const ICON_NONE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>';
   function applyBg(){
