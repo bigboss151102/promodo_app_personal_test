@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf7f2">
 <title>Pomodoro</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='26' y='3' width='12' height='7' rx='3' fill='%23e0604e'/><circle cx='32' cy='36' r='24' fill='%23e0604e'/><path d='M32 22v14l9 6' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -86,8 +86,7 @@
   /* ============ Header ============ */
   header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand-emoji .bi{font-size:22px}
-  .brand-emoji{color:var(--accent);font-size:26px;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
+  .brand-emoji{font-size:26px;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
     background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
   .brand-name{font-weight:800;font-size:21px;letter-spacing:-.3px}
   .brand-sub{color:var(--muted);font-size:13px;margin-top:1px}
@@ -178,14 +177,7 @@
   label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
   input,select{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--text);outline:none;transition:border-color .15s, box-shadow .15s}
   input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-  .icon-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
-  .icon-grid button{aspect-ratio:1;display:grid;place-items:center;padding:0;border:1.5px solid var(--line);border-radius:10px;background:var(--card);
-    color:var(--muted);font-size:16px;cursor:pointer;transition:background .15s, color .15s, border-color .15s}
-  .icon-grid button:hover{color:var(--text);border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
-  .icon-grid button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-  .ic-field{grid-column:1 / -1}
-  .item .em,.dd-item .dd-ic{color:var(--accent)}
-  .dd-item .dd-ic{font-size:16px;line-height:1}
+  select.emoji{width:68px;text-align:center}
   input[type=range]{padding:0;border:0;height:24px;background:transparent;accent-color:var(--accent);box-shadow:none !important;cursor:pointer}
   .section-title{font-size:13px;font-weight:700;color:var(--muted);margin:4px 0 12px;text-transform:uppercase;letter-spacing:.6px;display:inline-block}
   .badge{font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
@@ -398,7 +390,7 @@
   .list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
   .list-head .section-title{margin:0}
   .modal-box.sm{max-width:500px}
-  form.add{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 10px;align-items:end}
+  form.add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 10px;align-items:end}
   form.add .dt{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 10px}
   form.add .modal-foot{grid-column:1 / -1;margin-top:6px;gap:8px}
   form.add .all-day{grid-column:1 / -1;padding:0}
@@ -535,7 +527,6 @@
     .set-tab[aria-selected=true]{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.08)}
     .seg.four{grid-template-columns:1fr 1fr}
     .bg-grid{grid-template-columns:repeat(3,1fr)}
-    .icon-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
     .link-row{grid-template-columns:1fr;gap:4px}
     .cal-grid{gap:3px}
     .day{min-height:58px;padding:5px 4px;border-radius:10px}
@@ -569,7 +560,7 @@
 <div class="app">
   <header>
     <div class="brand">
-      <span class="brand-emoji"><i class="bi bi-stopwatch-fill" aria-hidden="true"></i></span>
+      <span class="brand-emoji">🍅</span>
       <div>
         <div class="brand-name">Pomodoro</div>
         <div class="brand-sub" data-i18n="brandSub"></div>
@@ -696,14 +687,13 @@
       <button class="del" data-close data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
     <form class="add" id="addForm" novalidate>
+      <div>
+        <label for="emoji" data-i18n="emojiLbl"></label>
+        <select id="emoji" class="emoji"></select>
+      </div>
       <div class="field">
         <label for="name" data-i18n="evName"></label>
         <input id="name" data-i18n-ph="evPh" maxlength="80" required>
-      </div>
-      <div class="ic-field">
-        <label data-i18n="emojiLbl"></label>
-        <div class="icon-grid" id="iconGrid" role="radiogroup"></div>
-        <input type="hidden" id="emoji">
       </div>
       <label class="sw-row all-day"><span data-i18n="allDay"></span><input type="checkbox" class="switch" id="allDay"></label>
       <div class="dt">
@@ -1005,16 +995,8 @@
   const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  /* Biểu tượng sự kiện (Bootstrap Icons). Trường e.emoji giờ lưu tên icon;
-     sự kiện cũ còn emoji được đổi sang icon tương ứng lúc tải trang. */
-  const EV_ICONS = ['calendar-event', 'balloon', 'cake2', 'gift', 'envelope-paper-heart', 'tree', 'stars', 'airplane',
-    'suitcase-lg', 'umbrella', 'book', 'mortarboard', 'briefcase', 'laptop', 'hospital', 'heart-pulse',
-    'capsule', 'people', 'heart', 'star', 'trophy', 'cup-hot', 'music-note-beamed', 'pin-angle'];
-  const EMOJI_TO_ICON = { '🎉': 'balloon', '🎂': 'cake2', '✈️': 'airplane', '📚': 'book', '💼': 'briefcase', '📌': 'pin-angle',
-    '❤️': 'heart', '🎄': 'tree', '🧧': 'envelope-paper-heart', '🏖️': 'umbrella', '🎓': 'mortarboard', '⭐': 'star',
-    '🏥': 'hospital', '⚽': 'trophy', '🍜': 'cup-hot' };
-  const isIconName = v => /^[a-z0-9-]+$/.test(v || '');
-  const evIcon = e => `<i class="bi bi-${isIconName(e.emoji) ? e.emoji : 'calendar-event'} ev-ic" aria-hidden="true"></i>`;
+  const EMOJIS = ['🎉','🎂','✈️','📚','💼','📌','❤️','🎄','🧧','🏖️','🎓','⭐','🏥','⚽','🍜'];
+  const emojiOptions = EMOJIS.map(e => `<option>${e}</option>`).join('');
 
   /* ---------- Ngôn ngữ: mỗi khoá là [Tiếng Việt, English] ----------
      {x} là biến; "một|nhiều" chọn theo biến n (n = 1 → vế đầu). */
@@ -1651,7 +1633,7 @@
     if (!settings.notify || !hasNotify() || Notification.permission !== 'granted') return;
     if (!force && document.visibilityState === 'visible' && document.hasFocus()) return;
     try {
-      const n = new Notification(title, { body, tag: 'pomodoro', icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='26' y='3' width='12' height='7' rx='3' fill='%23e0604e'/><circle cx='32' cy='36' r='24' fill='%23e0604e'/><path d='M32 22v14l9 6' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/></svg>" });
+      const n = new Notification(title, { body, tag: 'pomodoro', icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>" });
       n.onclick = () => { window.focus(); n.close(); };
     } catch {}
   }
@@ -1664,7 +1646,7 @@
     renderNotifyState();
     toast(settings.notify ? t('notifyOnToast') : t('notifyDenied'), settings.notify || 'warn');
   };
-  $('#testNotify').onclick = () => notify('Pomodoro', t('testNotifyBody'), true);
+  $('#testNotify').onclick = () => notify('🍅 Pomodoro', t('testNotifyBody'), true);
 
   /* ---------- Nhạc YouTube cho từng chế độ ---------- */
   let yt = null, ytReady = false, loadedUrl = null, loadedMode = null, lastMsg = { key: 'ytLoading' };
@@ -1906,7 +1888,7 @@
     setMode(next, next === 0 ? settings.autoFocus : settings.autoBreak);
     const a = t('mode' + ended), b = t('mode' + next);
     toast(t('timeUp', { a, b }) + (taskMsg ? ' · ' + taskMsg : ''), taskMsg ? true : 'bell');
-    notify(t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
+    notify('🍅 ' + t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
   }
   $('#startBtn').onclick = () => timer ? stop() : start();
   $('#resetBtn').onclick = resetTimer;
@@ -2011,20 +1993,25 @@
   const thisYear = new Date().getFullYear();
   const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
   let events = store.get('countdownEvents', null) || [
-    { id: 1, emoji: 'tree', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
-    { id: 2, emoji: 'balloon', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
-    { id: 3, emoji: 'envelope-paper-heart', name: t('evTet'), date: nextTet },
+    { id: 1, emoji: '🎄', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
+    { id: 2, emoji: '🎉', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
+    { id: 3, emoji: '🧧', name: t('evTet'), date: nextTet },
   ];
   // Chuyển các việc từ tab "Ưu tiên" cũ thành sự kiện có mức ưu tiên
   const oldTasks = store.get('tasks', null);
   if (oldTasks) {
-    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: 'pin-angle', name: x.title, date: x.due || ymd(new Date()) }));
+    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: '📌', name: x.title, date: x.due || ymd(new Date()) }));
     store.del('tasks');
     store.set('countdownEvents', events);
   }
-  // Đổi emoji cũ sang tên icon
-  if (events.some(e => !isIconName(e.emoji))) {
-    events.forEach(e => { if (!isIconName(e.emoji)) e.emoji = EMOJI_TO_ICON[e.emoji] || 'calendar-event'; });
+  // Một bản trước đã đổi emoji sự kiện thành tên icon (vd. "tree"): đổi lại thành emoji
+  const ICON_TO_EMOJI = { balloon: '🎉', cake2: '🎂', airplane: '✈️', book: '📚', briefcase: '💼', 'pin-angle': '📌', heart: '❤️',
+    tree: '🎄', 'envelope-paper-heart': '🧧', umbrella: '🏖️', mortarboard: '🎓', star: '⭐', hospital: '🏥', trophy: '⚽',
+    'cup-hot': '🍜', gift: '🎉', stars: '⭐', 'suitcase-lg': '✈️', laptop: '💼', 'heart-pulse': '🏥', capsule: '🏥',
+    people: '❤️', 'music-note-beamed': '🎉', 'calendar-event': '📌' };
+  const isIconName = v => /^[a-z0-9-]+$/.test(v || '');
+  if (events.some(e => isIconName(e.emoji))) {
+    events.forEach(e => { if (isIconName(e.emoji)) e.emoji = ICON_TO_EMOJI[e.emoji] || '📌'; });
     store.set('countdownEvents', events);
   }
   let activeId = store.get('countdownActive', null);
@@ -2108,7 +2095,7 @@
       reminded[remindKey(e)] = 1;
       const body = t('remindBody', { time: e.time, n: Math.ceil(diff / 6e4) });
       ring(1); toast(`${e.name} · ${body}`, 'bell');
-      notify(e.name, body);
+      notify(`${e.emoji} ${e.name}`, body);
     });
     const live = new Set(events.filter(e => e.time).map(remindKey));
     Object.keys(reminded).forEach(k => { if (!live.has(k)) delete reminded[k]; });
@@ -2128,7 +2115,7 @@
     const l = toLunar(target);
     const lunar = settings.showLunar ? ` · ${t('lunar')} ${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : '';
     h.innerHTML = `
-      <div class="hero-emoji">${evIcon(e)}</div>
+      <div class="hero-emoji">${e.emoji}</div>
       <div class="hero-title">${esc(e.name)}</div>
       <div class="hero-date">${fmtDate(target)}${timeTag(e)}${lunar}</div>
       ${units ? `<div class="units">${units.map(([v, k], i) => `<div class="unit"><b>${i ? pad(v) : v}</b><small>${t(k)}</small></div>`).join('')}</div>`
@@ -2140,7 +2127,7 @@
     $('#list').innerHTML = list.length ? list.map(e => {
       const [st, cls] = status(e);
       return `<div class="item ${cur && e.id === cur.id ? 'active' : ''}" data-id="${e.id}">
-        <div class="em">${evIcon(e)}</div>
+        <div class="em">${e.emoji}</div>
         <div class="info">
           <div class="name">${esc(e.name)}</div>
           <div class="date"><span>${fmtDate(toDate(e.date)) + timeTag(e)}</span></div>
@@ -2158,16 +2145,7 @@
     if (item) { activeId = +item.dataset.id; save(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   };
 
-  // Bảng chọn biểu tượng trong popup Thêm sự kiện
-  function renderIconGrid(){
-    const cur = $('#emoji').value;
-    $('#iconGrid').innerHTML = EV_ICONS.map(n =>
-      `<button type="button" role="radio" aria-checked="${n === cur}" data-icon="${n}"><i class="bi bi-${n}" aria-hidden="true"></i></button>`).join('');
-  }
-  $('#iconGrid').onclick = e => {
-    const b = e.target.closest('[data-icon]');
-    if (b) { $('#emoji').value = b.dataset.icon; renderIconGrid(); }
-  };
+  $('#emoji').innerHTML = emojiOptions;
   $('#addForm').onsubmit = ev => {
     ev.preventDefault();
     const st = $('#start'), fin = $('#finish'), allDay = $('#allDay').checked;
@@ -2183,7 +2161,6 @@
   function openAdd(opts = {}){
     const f = $('#addForm'), { date, min, allDay = false } = opts;
     f.reset(); clearErrors(f);
-    $('#emoji').value = EV_ICONS[0]; renderIconGrid();
     $('#allDay').checked = allDay;
     const st = !date ? '' : allDay ? date : `${date}T${fromMin(min ?? 540)}`;
     const fin = date && !allDay && min != null ? `${date}T${fromMin(Math.min(min + 60, 1439))}` : '';
@@ -2258,7 +2235,7 @@
       const evs = byDate[s] || [];
       const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
-      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.time ? timeLabel(e) + ' ' : ''}${e.name}`).join('\n'))}">
+      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`).join('\n'))}">
         <span class="d-top"><span class="sd">${d.getDate()}</span><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span></span>
         <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
       </button>`;
@@ -2285,9 +2262,9 @@
   }
   const evBlock = ({ e, s, en, lane, n }) => {
     const h = (en - s) * HOUR / 60;
-    return `<div class="tg-ev ${h < 36 ? 'short' : ''}" data-eid="${e.id}" title="${esc(`${e.name}\n${timeRange(e)}`)}"
+    return `<div class="tg-ev ${h < 36 ? 'short' : ''}" data-eid="${e.id}" title="${esc(`${e.emoji} ${e.name}\n${timeRange(e)}`)}"
       style="top:${s * HOUR / 60}px;height:${Math.max(h, 18) - 2}px;left:calc(${lane * 100 / n}% + 2px);width:calc(${100 / n}% - 4px)">
-      <b>${evIcon(e)} ${esc(e.name)}</b><span>${timeRange(e)}</span><i class="tg-rz"></i></div>`;
+      <b>${e.emoji} ${esc(e.name)}</b><span>${timeRange(e)}</span><i class="tg-rz"></i></div>`;
   };
 
   function renderGrid(byDate){
@@ -2298,7 +2275,7 @@
       const s = ymd(d), evs = byDate[s] || [], l = toLunar(d);
       const cls = [d.getDay() === 0 && 'sun', s === todayS && 'is-today', calMode === 'week' && s === selDay && 'sel'].filter(Boolean).join(' ');
       head += `<button class="tg-dh ${cls}" data-date="${s}"><span>${wdName(d)}</span><b>${d.getDate()}</b>${settings.showLunar ? `<small>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</small>` : ''}</button>`;
-      allDay += `<div class="tg-ad" data-date="${s}">${evs.filter(e => !e.time || isMulti(e)).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${evIcon(e)} ${esc(e.name)}</span>`).join('')}</div>`;
+      allDay += `<div class="tg-ad" data-date="${s}">${evs.filter(e => !e.time || isMulti(e)).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`).join('')}</div>`;
       const timed = layoutDay(evs.filter(e => e.time && !isMulti(e)));
       timed.forEach(it => { if (firstMin == null || it.s < firstMin) firstMin = it.s; });
       cols += `<div class="tg-col ${s === todayS ? 'is-today' : ''}" data-date="${s}">${timed.map(evBlock).join('')}${s === todayS ? `<div class="tg-now" style="top:${nowMin() * HOUR / 60}px"></div>` : ''}</div>`;
@@ -2330,7 +2307,7 @@
       </div>
       <div class="dd-list">${evs.length ? '' : `<div class="dd-empty">${t('dayEmpty')}</div>`}${evs.map(e => `
         <div class="dd-item p0" data-id="${e.id}">
-          <span class="dd-ic">${evIcon(e)}</span>
+          <span>${e.emoji}</span>
           <span class="tm ${e.time ? '' : 'all'}">${timeLabel(e)}</span>
           <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
           <button class="del" data-del="${e.id}" title="${t('del')}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
@@ -2405,7 +2382,7 @@
     if (!drag.resize) {
       drag.ghost = document.createElement('div');
       drag.ghost.className = 'drag-ghost';
-      drag.ghost.innerHTML = `${evIcon(drag.ev)} ${esc(drag.ev.name)}`;
+      drag.ghost.textContent = `${drag.ev.emoji} ${drag.ev.name}`;
       document.body.append(drag.ghost);
     }
     if (drag.touch) navigator.vibrate?.(12);
@@ -2419,7 +2396,7 @@
     const h = (en - st) * HOUR / 60;
     p.classList.toggle('short', h < 36);
     p.style.cssText = `top:${st * HOUR / 60}px;height:${Math.max(h, 18) - 2}px;left:2px;right:2px`;
-    p.innerHTML = `<b>${evIcon(drag.ev)} ${esc(drag.ev.name)}</b><span>${fromMin(st)}–${fromMin(en)}</span>`;
+    p.innerHTML = `<b>${drag.ev.emoji} ${esc(drag.ev.name)}</b><span>${fromMin(st)}–${fromMin(en)}</span>`;
   }
   function moveDrag(){
     const { ev, x, y } = drag;
