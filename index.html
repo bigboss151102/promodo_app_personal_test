@@ -217,8 +217,7 @@
   .field-err .ic{width:15px;height:15px}
   form.has-err{transition:row-gap .15s, margin-bottom .15s}
   form.task-add.has-err{margin-bottom:36px}
-  form.add.has-err{row-gap:34px;margin-bottom:42px}
-  form.add.has-err .dt{row-gap:34px}
+  form.add.has-err,form.add .dt:has(.field-err){row-gap:34px}
   form.quick.has-err{row-gap:34px;margin-bottom:26px}
   @keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
   @keyframes errIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
@@ -278,7 +277,7 @@
   input.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
   input.switch:checked{background:var(--accent)}
   input.switch:checked::after{transform:translateX(20px)}
-  .modal-foot{display:flex;justify-content:flex-end;margin-top:20px}
+  .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 
   /* ============ Đếm ngược ============ */
   .hero{text-align:center;padding:34px 24px;margin-bottom:20px;color:#fff;border:0;position:relative;overflow:hidden;
@@ -297,8 +296,12 @@
   .hero .badge{background:rgba(255,255,255,.2);color:#fff;font-size:15px}
   .empty{color:var(--muted);text-align:center;padding:20px 0}
 
-  form.add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end;margin-bottom:22px}
-  form.add .dt{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+  .list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .list-head .section-title{margin:0}
+  .modal-box.sm{max-width:500px}
+  form.add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 10px;align-items:end}
+  form.add .dt{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 10px}
+  form.add .modal-foot{grid-column:1 / -1;margin-top:6px;gap:8px}
 
   .list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:var(--card);cursor:pointer;transition:.18s}
@@ -543,28 +546,10 @@
   <section class="panel" id="panel-count">
     <div class="card hero" id="hero"></div>
     <div class="card">
-      <form class="add" id="addForm" novalidate>
-        <div>
-          <label for="emoji" data-i18n="emojiLbl"></label>
-          <select id="emoji" class="emoji"></select>
-        </div>
-        <div class="field">
-          <label for="name" data-i18n="evName"></label>
-          <input id="name" data-i18n-ph="evPh" maxlength="80" required>
-        </div>
-        <div class="dt">
-          <div class="field">
-            <label for="start" data-i18n="tStart"></label>
-            <input id="start" type="datetime-local" required>
-          </div>
-          <div class="field">
-            <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
-            <input id="finish" type="datetime-local" data-i18n-title="endHint">
-          </div>
-          <button class="btn btn-primary" type="submit" data-i18n="add"></button>
-        </div>
-      </form>
-      <div class="section-title" data-i18n="yourEvents"></div>
+      <div class="list-head">
+        <div class="section-title" data-i18n="yourEvents"></div>
+        <button class="btn btn-primary btn-sm" id="addOpen" data-i18n="addEvent"></button>
+      </div>
       <div class="list" id="list"></div>
     </div>
   </section>
@@ -592,6 +577,40 @@
   <footer data-i18n="footer"></footer>
 </div>
 <div class="toast" id="toast"></div>
+
+<!-- THÊM SỰ KIỆN -->
+<div class="modal" id="addModal" hidden>
+  <div class="modal-box sm" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="addTitle" data-i18n="newEvent"></div>
+      <button class="del" id="addClose" data-i18n-title="close">✕</button>
+    </div>
+    <form class="add" id="addForm" novalidate>
+      <div>
+        <label for="emoji" data-i18n="emojiLbl"></label>
+        <select id="emoji" class="emoji"></select>
+      </div>
+      <div class="field">
+        <label for="name" data-i18n="evName"></label>
+        <input id="name" data-i18n-ph="evPh" maxlength="80" required>
+      </div>
+      <div class="dt">
+        <div class="field">
+          <label for="start" data-i18n="tStart"></label>
+          <input id="start" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
+          <input id="finish" type="datetime-local" data-i18n-title="endHint">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" id="addCancel" data-i18n="cancel"></button>
+        <button class="btn btn-primary" type="submit" data-i18n="add"></button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- CÀI ĐẶT -->
 <div class="modal" id="setModal" hidden>
@@ -887,8 +906,11 @@
     errStartFirst: ['Hãy chọn giờ bắt đầu', 'Pick a start time first'],
     errEnd: ['Giờ kết thúc phải sau giờ bắt đầu', 'End time must be after the start'],
     yourEvents: ['Sự kiện của bạn', 'Your events'],
+    addEvent: ['+ Thêm sự kiện', '+ Add event'],
+    newEvent: ['Thêm sự kiện', 'New event'],
+    cancel: ['Huỷ', 'Cancel'],
     noEvTitle: ['Chưa có sự kiện nào', 'No events yet'],
-    noEvSub: ['Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược', 'Add a special day below to start counting down'],
+    noEvSub: ['Bấm "+ Thêm sự kiện" bên dưới để bắt đầu đếm ngược', 'Click "+ Add event" below to start counting down'],
     uDays: ['Ngày', 'Days'], uHours: ['Giờ', 'Hours'], uMins: ['Phút', 'Minutes'], uSecs: ['Giây', 'Seconds'],
     lunar: ['Âm lịch', 'Lunar'],
     leapShort: ['N', 'L'],
@@ -1602,6 +1624,7 @@
 
   /* ---------- Phím tắt ---------- */
   document.addEventListener('keydown', e => {
+    if (!$('#addModal').hidden) { if (e.key === 'Escape') closeAdd(); return; }
     const modalOpen = !$('#setModal').hidden;
     if (e.key === 'Escape' && drag) return endDrag();
     if (e.key === 'Escape' && modalOpen) return closeSettings();
@@ -1846,8 +1869,19 @@
     clearErrors($('#addForm'));
     const [date, time] = st.value.split('T'), [endDate, end] = fin.value ? fin.value.split('T') : [];
     addEvent($('#emoji').value, $('#name').value.trim(), date, time, end, endDate);
-    $('#name').value = ''; st.value = ''; fin.value = '';
+    closeAdd();
   };
+  // Popup thêm sự kiện
+  function openAdd(){
+    const f = $('#addForm');
+    f.reset(); clearErrors(f);
+    $('#addModal').hidden = false;
+    $('#name').focus();
+  }
+  function closeAdd(){ $('#addModal').hidden = true; }
+  $('#addOpen').onclick = openAdd;
+  $('#addClose').onclick = $('#addCancel').onclick = closeAdd;
+  $('#addModal').onclick = e => { if (e.target === e.currentTarget) closeAdd(); };
 
   /* ---------- Lịch: xem theo Ngày / Tuần / Tháng ---------- */
   const calView = new Date(); calView.setDate(1);   // tháng đang xem (chế độ Tháng)
