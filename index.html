@@ -157,8 +157,9 @@
   .music{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:left}
   .music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .music-head .section-title{margin:0}
-  .chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;margin:0}
-  .music-body{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+    .music-body{max-width:460px}
+  .link-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:8px}
+  .link-btn:hover{color:var(--accent);background:var(--soft)}
   .player{aspect-ratio:16/9;background:var(--soft);border-radius:15px;overflow:hidden}
   .player iframe{width:100%;height:100%;display:block;border:0}
   .player-msg{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:1em}
@@ -168,8 +169,10 @@
   .link-row.cur .ln::before{content:'▶ '}
   .link-row input{padding:8px 10px;font-size:13px}
   .link-row input.bad{border-color:var(--p1)}
-  .vol{margin-top:12px}
-  .vol label{display:flex;justify-content:space-between;margin-bottom:2px}
+  .vol{margin-top:6px}
+  .vol + .vol{margin-top:14px}
+  .vol label{display:flex;justify-content:space-between;margin-bottom:2px;font-size:13.5px;font-weight:500;color:var(--text)}
+  .vol label span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
   .vol-row{display:flex;gap:10px;align-items:center}
   .cur-task{margin-top:6px;color:var(--text);font-size:13.5px}
 
@@ -191,7 +194,7 @@
     background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .modal-box{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.3);padding:26px;animation:pop .2s ease-out}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-  .set-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;background:var(--soft);border-radius:15px;margin-bottom:24px}
+  .set-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;background:var(--soft);border-radius:15px;margin-bottom:24px}
   .set-tab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;padding:11px 8px;border-radius:11px;
     font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:.2s}
   .set-tab:hover{color:var(--text)}
@@ -327,7 +330,7 @@
     .badge{font-size:12px;padding:5px 9px}
     .cal-title{font-size:17px;white-space:nowrap}
     .icon-btn{white-space:nowrap;height:36px;min-width:36px;padding:0 10px}
-    .music-body{grid-template-columns:1fr}
+    .set-tab{font-size:13px;gap:6px;padding:10px 4px}
     .link-row{grid-template-columns:1fr;gap:4px}
     .cal-grid{gap:3px}
     .day{min-height:58px;padding:5px 4px;border-radius:10px}
@@ -410,29 +413,12 @@
 
     <div class="music">
       <div class="music-head">
-        <div class="section-title">🎵 Nhạc & âm thanh</div>
-        <label class="chk"><input type="checkbox" class="cbx" id="musicAuto"> Tự phát nhạc khi bấm Bắt đầu</label>
+        <div class="section-title">🎵 Nhạc</div>
+        <button class="link-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> Đổi nhạc & âm lượng</button>
       </div>
       <div class="music-body">
-        <div>
-          <div class="player"><div id="ytPlayer"></div></div>
-          <div class="player-msg" id="playerMsg">Đang tải trình phát YouTube…</div>
-        </div>
-        <div>
-          <label>Link YouTube cho từng chế độ</label>
-          <div id="musicLinks"></div>
-          <div class="vol">
-            <label for="musicVol"><span>🎵 Âm lượng nhạc</span><span id="musicVolVal"></span></label>
-            <input type="range" id="musicVol" min="0" max="100">
-          </div>
-          <div class="vol">
-            <label for="bellVol"><span>🔔 Âm lượng chuông</span><span id="bellVolVal"></span></label>
-            <div class="vol-row">
-              <input type="range" id="bellVol" min="0" max="100">
-              <button class="btn btn-ghost btn-sm" id="testBell" style="white-space:nowrap">Thử chuông</button>
-            </div>
-          </div>
-        </div>
+        <div class="player"><div id="ytPlayer"></div></div>
+        <div class="player-msg" id="playerMsg">Đang tải trình phát YouTube…</div>
       </div>
     </div>
   </section>
@@ -499,6 +485,7 @@
     <div class="set-tabs" role="tablist">
       <button class="set-tab" role="tab" data-stab="timer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Hẹn giờ</button>
       <button class="set-tab" role="tab" data-stab="look"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Giao diện</button>
+      <button class="set-tab" role="tab" data-stab="sound"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg> Âm thanh</button>
     </div>
     <div data-spanel="timer">
     <div class="set-grid">
@@ -538,6 +525,23 @@
         <div class="tp-colors">
           <label>Màu nhấn <input type="color" id="cAccent"></label>
           <label>Màu nền <input type="color" id="cBg"></label>
+        </div>
+      </div>
+    </div>
+    <div data-spanel="sound" hidden>
+      <div class="tp-sub">Nhạc YouTube cho từng chế độ</div>
+      <div id="musicLinks"></div>
+      <label class="sw-row"><span>Tự phát nhạc khi bấm Bắt đầu</span><input type="checkbox" class="switch" id="musicAuto"></label>
+      <div class="tp-sub">Âm lượng</div>
+      <div class="vol">
+        <label for="musicVol"><span>Nhạc</span><span id="musicVolVal"></span></label>
+        <input type="range" id="musicVol" min="0" max="100">
+      </div>
+      <div class="vol">
+        <label for="bellVol"><span>Chuông báo hết giờ</span><span id="bellVolVal"></span></label>
+        <div class="vol-row">
+          <input type="range" id="bellVol" min="0" max="100">
+          <button class="btn btn-ghost btn-sm" id="testBell" style="white-space:nowrap">Thử chuông</button>
         </div>
       </div>
     </div>
@@ -750,7 +754,8 @@
 
   /* ---------- Cài đặt hẹn giờ ---------- */
   const clampInt = (v, lo, hi, d) => Math.min(hi, Math.max(lo, Math.round(+v) || d));
-  function openSettings(){
+  function openSettings(tab){
+    if (tab) showSetTab(tab);
     [0, 1, 2].forEach(i => { $('#setL' + i).textContent = txt('mode' + i); $('#setM' + i).value = settings.minutes[i]; });
     $('#setInterval').value = settings.longInterval;
     $('#setIntervalHint').textContent = `${txt('mode2')} sau từng này phiên ${txt('mode0')}.`;
@@ -765,7 +770,8 @@
   }
   $('.set-tabs').onclick = e => { const b = e.target.closest('[data-stab]'); if (b) showSetTab(b.dataset.stab); };
   showSetTab('timer');
-  $('#setBtn').onclick = openSettings;
+  $('#setBtn').onclick = () => openSettings();
+  $('#soundBtn').onclick = () => openSettings('sound');
   $('#setOk').onclick = $('#setClose').onclick = closeSettings;
   $('#setModal').onclick = e => { if (e.target === e.currentTarget) closeSettings(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#setModal').hidden) closeSettings(); });
