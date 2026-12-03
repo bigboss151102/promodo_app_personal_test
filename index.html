@@ -55,11 +55,17 @@
   .bg-layer::after{content:"";position:absolute;inset:0;background:rgb(0 0 0 / var(--bg-dim, .3))}
   body.has-bg .bg-layer{opacity:1}
   body.has-bg::before{opacity:0}
+  /* Có hình nền: luôn dùng kính tối + chữ sáng (đọc rõ trên cả ảnh tối lẫn ảnh sáng) */
+  body.has-bg{
+    --bg:#0f1115; --card:#15171c; --card-o:#15171c; --soft:#272a32; --soft-o:#272a32; --input:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.13); --text:#f4f2ef; --muted:rgba(244,242,239,.66);
+    --accent-soft:color-mix(in srgb, var(--accent) 24%, transparent);
+    color-scheme:dark; color:var(--text)}
   body.has-bg header,body.has-bg .tabs,body.has-bg .panel{
-    --card:color-mix(in srgb, var(--card-o) var(--glass, 65%), transparent);
-    --soft:color-mix(in srgb, var(--soft-o) var(--glass, 65%), transparent)}
+    --card:color-mix(in srgb, var(--card-o) var(--glass, 45%), transparent);
+    --soft:color-mix(in srgb, var(--soft-o) var(--glass, 45%), transparent)}
   body.has-bg .card:not(.hero),body.has-bg .tabs,body.has-bg .today,body.has-bg .brand-emoji,body.has-bg header .icon-btn,body.has-bg .tg-top{
-    backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
   body.has-bg .tabs{background:var(--card)}
   body.has-bg .tg-top{background:color-mix(in srgb, var(--card-o) 92%, transparent)}
   body.has-bg .brand-name{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
@@ -864,8 +870,8 @@
               <input type="range" id="bgDim" data-vol="bgDim" min="0" max="80">
             </div>
             <div class="vol">
-              <label for="glass"><span data-i18n="glass"></span><span id="glassVal"></span></label>
-              <input type="range" id="glass" data-vol="glass" min="0" max="85">
+              <label for="panelClear"><span data-i18n="glass"></span><span id="panelClearVal"></span></label>
+              <input type="range" id="panelClear" data-vol="panelClear" min="0" max="85">
             </div>
           </div>
 
@@ -1219,7 +1225,7 @@
     weekStart: 1,                       // 1 = Thứ 2, 0 = Chủ nhật
     showLunar: true,
     wallpaper: 'none',                  // hình nền: 'none' | khoá ảnh có sẵn | 'upload'
-    bgDim: 30, glass: 35,               // % làm tối nền · % trong suốt của khung
+    bgDim: 30, panelClear: 55,          // % làm tối nền · % trong suốt của khung
   };
   const PRESETS = [
     { bg: '#eef7f2', accent: '#2e9d6a' }, { bg: '#eef4fb', accent: '#2f7fd1' }, { bg: '#f4f0fb', accent: '#8b5cf6' },
@@ -1349,7 +1355,7 @@
   function applyBgVars(){
     const st = document.documentElement.style;
     st.setProperty('--bg-dim', settings.bgDim / 100);
-    st.setProperty('--glass', (100 - settings.glass) + '%');
+    st.setProperty('--glass', (100 - settings.panelClear) + '%');
   }
   function renderBgGrid(){
     const mine = store.get('bgImage', null), opt = (key, label, style, inner = '') =>
@@ -1507,7 +1513,7 @@
     settings[el.dataset.vol] = +el.value;
     $('#' + el.id + 'Val').textContent = el.value + '%';
     if (el.dataset.vol === 'musicVol' && ytReady) { yt.setVolume(settings.musicVol); if (settings.musicVol > 0) yt.unMute(); }
-    if (el.dataset.vol === 'bgDim' || el.dataset.vol === 'glass') applyBgVars();
+    if (el.dataset.vol === 'bgDim' || el.dataset.vol === 'panelClear') applyBgVars();
   });
   $('#testBell').onclick = () => ring(1);
 
