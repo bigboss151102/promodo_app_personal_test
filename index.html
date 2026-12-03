@@ -1287,7 +1287,7 @@
 
   /* ---------- Tabs ---------- */
   function showTab(name){
-    if (!['pomo', 'count', 'cal'].includes(name)) name = 'cal';
+    if (!['pomo', 'count', 'cal'].includes(name)) name = 'pomo';
     $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
     $$('.panel').forEach(p => p.hidden = p.id !== 'panel-' + name);
     store.set('tab', name);
@@ -2184,7 +2184,7 @@
   applyTheme();
   setMode(0);
   applyLang();
-  showTab(settings.defaultTab === 'last' ? store.get('tab', 'cal') : settings.defaultTab);
+  showTab(settings.defaultTab === 'last' ? store.get('tab', 'pomo') : settings.defaultTab);
   showSetTab('timer');
   checkReminders();
   setInterval(renderHero, 1000);
