@@ -155,12 +155,32 @@
   .music{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:left}
   .music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .music-head .section-title{margin:0}
-    .music-body{max-width:460px}
-  .link-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:8px}
-  .link-btn:hover{color:var(--accent);background:var(--soft)}
-  .player{aspect-ratio:16/9;background:var(--soft);border-radius:15px;overflow:hidden}
+  .music-tools{display:flex;gap:2px;flex-wrap:wrap}
+  .link-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:9px}
+  .link-btn:hover{color:var(--mode);background:var(--soft)}
+  .link-btn[aria-pressed=true]{color:var(--mode);background:color-mix(in srgb, var(--mode) 12%, var(--card))}
+  form.yt-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+  form.yt-link.has-err{margin-bottom:36px}
+  .yt-mode{display:inline-flex;align-items:center;gap:7px;padding:0 13px;border-radius:12px;font-size:13px;font-weight:700;white-space:nowrap;
+    color:var(--mode);background:color-mix(in srgb, var(--mode) 11%, var(--card));transition:color .3s, background .3s}
+  .yt-mode::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  form.yt-link input{padding:10px 12px;font-size:14px}
+  .player{aspect-ratio:16/9;background:var(--soft);border-radius:15px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
   .player iframe{width:100%;height:100%;display:block;border:0}
   .player-msg{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:1em}
+
+  /* Xem lớn: video 2/3 bên trái, đồng hồ 1/3 bên phải */
+  body.theater .app{max-width:1680px}
+  body.theater .pomo{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:0 32px;align-items:start}
+  body.theater .music{grid-column:1;grid-row:1;margin:0;padding:0;border:0}
+  body.theater .pomo-main{grid-column:2;grid-row:1}
+  body.theater .ring-wrap{margin-top:22px}
+  body.theater .player{max-height:calc(100vh - 250px);min-height:240px}
+  @media (max-width:900px){
+    body.theater .pomo{grid-template-columns:minmax(0,1fr)}
+    body.theater .pomo-main{grid-column:1;grid-row:2;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+    body.theater .player{max-height:none;min-height:0}
+  }
   .link-row{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin-bottom:8px}
   .link-row .ln{font-size:13px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .link-row.cur .ln{color:var(--accent)}
@@ -261,7 +281,7 @@
   .hero .badge{background:rgba(255,255,255,.2);color:#fff;font-size:15px}
   .empty{color:var(--muted);text-align:center;padding:20px 0}
 
-  form.add{display:grid;grid-template-columns:auto 1fr 150px 120px auto;gap:10px;align-items:end;margin-bottom:22px}
+  form.add{display:grid;grid-template-columns:auto minmax(0,1fr) 140px 220px auto;gap:10px;align-items:end;margin-bottom:22px}
 
   .list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:var(--card);cursor:pointer;transition:.18s}
@@ -273,9 +293,60 @@
   .item .date{color:var(--muted);font-size:13px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
   /* ============ Lịch ============ */
-  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-  .cal-title{font-size:22px;font-weight:800;letter-spacing:-.3px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .cal-title{font-size:22px;font-weight:800;letter-spacing:-.3px;flex:1 1 auto;min-width:0}
   .cal-nav{display:flex;gap:6px}
+  .seg.cal-views{width:228px;box-shadow:inset 0 0 0 1px var(--line)}
+  .cal-views button{padding:7px 4px}
+  .cal-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+
+  /* Xem theo Tuần / Ngày: lưới giờ */
+  .tg{--hour:48px;--gut:52px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .tg-scroll{max-height:min(620px, 68vh);overflow-y:auto;overscroll-behavior:contain;position:relative}
+  .tg-top{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line)}
+  .tg-row{display:grid;grid-template-columns:var(--gut) repeat(var(--cols), minmax(0,1fr))}
+  .tg-dh{border:0;background:transparent;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;
+    color:var(--muted);font-size:11.5px;font-weight:600;min-width:0}
+  .tg-dh b{font-size:19px;font-weight:700;color:var(--text);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .15s}
+  .tg-dh:hover b{background:var(--soft)}
+  .tg-dh.sun,.tg-dh.sun b{color:var(--p1)}
+  .tg-dh.sel b{box-shadow:inset 0 0 0 2px var(--accent)}
+  .tg-dh.is-today b{background:var(--accent);color:#fff}
+  .tg-dh small{font-size:10px;font-weight:500}
+  .tg-gl{font-size:10px;color:var(--muted);text-align:right;padding:8px 6px 0 0;white-space:nowrap;overflow:hidden}
+  .tg-ad{min-height:30px;padding:3px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer;transition:background .15s}
+  .tg-body{height:calc(24 * var(--hour))}
+  .tg-hours{position:relative}
+  .tg-hours span{position:absolute;right:6px;transform:translateY(-50%);font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tg-col{position:relative;border-left:1px solid var(--line);cursor:pointer;
+    background-image:linear-gradient(to bottom, var(--line) 1px, transparent 1px);background-size:100% var(--hour)}
+  .tg-col.is-today{background-color:color-mix(in srgb, var(--accent) 4%, transparent)}
+  .tg-ev{position:absolute;border-radius:7px;padding:3px 6px;font-size:11.5px;line-height:1.3;overflow:hidden;cursor:grab;z-index:1;
+    background:color-mix(in srgb, var(--accent) 17%, var(--card));color:var(--text);border-left:3px solid var(--accent);box-shadow:0 0 0 1px var(--card);
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:box-shadow .15s}
+  .tg-ev:hover{z-index:2;box-shadow:0 0 0 1px var(--card), 0 4px 12px rgba(0,0,0,.12)}
+  .tg-ev b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tg-ev span{display:block;font-size:10.5px;font-weight:600;color:color-mix(in srgb, var(--accent) 75%, var(--text));font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tg-ev.short{display:flex;align-items:center;gap:6px;padding-top:0;padding-bottom:0}
+  .tg-ev.short b{flex:0 0 auto;max-width:100%}
+  .tg-ev.short span{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tg-ev.preview{z-index:8;pointer-events:none;background:var(--accent);color:#fff;box-shadow:0 10px 24px color-mix(in srgb, var(--accent) 40%, transparent)}
+  .tg-ev.preview span{color:#fff}
+  .tg-rz{position:absolute;left:0;right:0;bottom:0;height:9px;cursor:ns-resize}
+  .tg-rz::after{content:"";position:absolute;left:50%;bottom:2px;width:20px;height:3px;margin-left:-10px;border-radius:2px;background:var(--accent);opacity:0;transition:opacity .15s}
+  .tg-ev:hover .tg-rz::after{opacity:.6}
+  .tg-now{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:var(--p1);z-index:4;pointer-events:none}
+  .tg-now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--p1)}
+
+  /* Kéo thả sự kiện */
+  .ev[data-eid]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .dragging-src{opacity:.35}
+  .day.drop{outline:2.5px dashed var(--accent);outline-offset:1px}
+  .tg-ad.drop{background:var(--accent-soft)}
+  .drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:6px 11px;border-radius:10px;background:var(--accent);color:#fff;
+    font-size:12.5px;font-weight:700;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+  body.cal-dragging,body.cal-dragging *{cursor:grabbing !important;user-select:none;-webkit-user-select:none}
+  body.cal-resizing,body.cal-resizing *{cursor:ns-resize !important;user-select:none;-webkit-user-select:none}
   .pb-clear{border:0;background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:underline}
   .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
   .wd{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
@@ -308,7 +379,8 @@
   .dd-item .tm.all{color:var(--muted);font-weight:600}
   .dd-item .n{flex:1 1 120px;font-weight:600;min-width:0;cursor:pointer;overflow-wrap:anywhere}
   .dd-item .n:hover{color:var(--accent)}
-  form.quick{display:grid;grid-template-columns:auto 1fr 120px auto;gap:8px}
+  form.quick{display:grid;grid-template-columns:auto minmax(0,1fr) 232px auto;gap:8px}
+  .tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;display:flex;align-items:center;gap:10px;
@@ -322,8 +394,8 @@
     .card{padding:18px}
     .today-text{display:none}
     .tab{font-size:12.5px;padding:11px 4px}
-    form.add{grid-template-columns:1fr 1fr}
-    form.add .btn{grid-column:1 / -1}
+    form.add{grid-template-columns:auto minmax(0,1fr)}
+    form.add .btn,form.add .f-date,form.add .tr{grid-column:1 / -1}
     .units{gap:6px}
     .item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;padding:12px}
     .item .em{width:40px;height:40px;font-size:22px;grid-row:1 / span 2}
@@ -344,12 +416,24 @@
     .day{min-height:58px;padding:5px 4px;border-radius:10px}
     .day .sd{font-size:13px}
     .day .ld{font-size:9px}
-    .evs{flex-direction:row;flex-wrap:wrap;gap:3px;margin-top:auto}
-    .ev{font-size:0;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--pc)}
+    .cal-grid .evs{flex-direction:row;flex-wrap:wrap;gap:3px;margin-top:auto}
+    .cal-grid .ev{font-size:0;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--pc)}
     .day.is-today .ev{background:#fff}
     .more{display:none}
-    form.quick{grid-template-columns:auto 1fr}
-    form.quick #qTime{width:auto}
+    .cal-views{order:3;flex:1 1 100%}
+    .seg.cal-views{width:auto}
+    .tg{--gut:38px;border-radius:12px}
+    .tg-dh{font-size:10px;padding:6px 0 4px}
+    .tg-dh b{font-size:14px;width:28px;height:28px}
+    .tg-dh small{font-size:9px}
+    .tg-gl{font-size:9px;padding-right:4px}
+    .tg-hours span{font-size:9.5px;right:4px}
+    .tg-ev{padding:2px 3px;font-size:10px;border-left-width:2px}
+    .tg-ev span{font-size:9px}
+    form.quick{grid-template-columns:auto minmax(0,1fr)}
+    form.quick .tr,form.quick .btn{grid-column:1 / -1}
+    form.yt-link{grid-template-columns:minmax(0,1fr) auto}
+    .yt-mode{grid-column:1 / -1;justify-self:start;padding:6px 12px}
     form.task-add{grid-template-columns:1fr 96px}
     form.task-add .btn{grid-column:1 / -1}
     .modal{padding:20px 12px}
@@ -383,6 +467,7 @@
 
   <!-- POMODORO -->
   <section class="panel card pomo" id="panel-pomo" data-mode="0">
+    <div class="pomo-main">
     <div class="modes">
       <div class="mode" role="button" tabindex="0" data-i="0"><span data-i18n="mode0"></span></div>
       <div class="mode" role="button" tabindex="0" data-i="1"><span data-i18n="mode1"></span></div>
@@ -418,16 +503,23 @@
       </form>
       <div class="task-list" id="taskList"></div>
     </div>
+    </div>
 
     <div class="music">
       <div class="music-head">
         <div class="section-title" data-i18n="musicTitle"></div>
-        <button class="link-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> <span data-i18n="soundBtn"></span></button>
+        <div class="music-tools">
+          <button class="link-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> <span data-i18n="soundBtn"></span></button>
+          <button class="link-btn" id="theaterBtn" aria-pressed="false"></button>
+        </div>
       </div>
-      <div class="music-body">
-        <div class="player"><div id="ytPlayer"></div></div>
-        <div class="player-msg" id="playerMsg"></div>
-      </div>
+      <form class="yt-link" id="ytForm" novalidate>
+        <span class="yt-mode" id="ytMode"></span>
+        <div class="field"><input id="ytUrl" type="url" autocomplete="off" spellcheck="false"></div>
+        <button class="btn btn-primary btn-sm" type="submit" data-i18n="ytSave"></button>
+      </form>
+      <div class="player"><div id="ytPlayer"></div></div>
+      <div class="player-msg" id="playerMsg"></div>
     </div>
   </section>
 
@@ -444,13 +536,19 @@
           <label for="name" data-i18n="evName"></label>
           <input id="name" data-i18n-ph="evPh" maxlength="80" required>
         </div>
-        <div class="field">
+        <div class="field f-date">
           <label for="date" data-i18n="date"></label>
           <input id="date" type="date" required>
         </div>
-        <div>
-          <label for="time"><span data-i18n="time"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
-          <input id="time" type="time">
+        <div class="tr">
+          <div class="field">
+            <label for="time" data-i18n="tStart"></label>
+            <input id="time" type="time" data-i18n-title="timeOptional">
+          </div>
+          <div class="field">
+            <label for="timeEnd" data-i18n="tEnd"></label>
+            <input id="timeEnd" type="time" data-i18n-title="timeOptional">
+          </div>
         </div>
         <button class="btn btn-primary" type="submit" data-i18n="add"></button>
       </form>
@@ -463,13 +561,19 @@
   <section class="panel card" id="panel-cal">
     <div class="cal-head">
       <div class="cal-title" id="calTitle"></div>
+      <div class="seg cal-views" id="calViews">
+        <button data-cv="day" data-i18n="vDay"></button>
+        <button data-cv="week" data-i18n="vWeek"></button>
+        <button data-cv="month" data-i18n="vMonth"></button>
+      </div>
       <div class="cal-nav">
-        <button class="icon-btn" id="calPrev" data-i18n-title="prevMonth">‹</button>
+        <button class="icon-btn" id="calPrev" data-i18n-title="prev">‹</button>
         <button class="icon-btn" id="calToday" data-i18n="today"></button>
-        <button class="icon-btn" id="calNext" data-i18n-title="nextMonth">›</button>
+        <button class="icon-btn" id="calNext" data-i18n-title="next">›</button>
       </div>
     </div>
     <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-hint" id="calHint"></div>
     <div class="day-detail" id="dayDetail"></div>
   </section>
 
@@ -525,6 +629,7 @@
             <span><kbd>Space</kbd></span><span data-i18n="kSpace"></span>
             <span><kbd>R</kbd></span><span data-i18n="kR"></span>
             <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><span data-i18n="k123"></span>
+            <span><kbd>V</kbd></span><span data-i18n="kV"></span>
             <span><kbd>,</kbd></span><span data-i18n="kComma"></span>
             <span><kbd>Esc</kbd></span><span data-i18n="kEsc"></span>
           </div>
@@ -732,12 +837,19 @@
     errEvName: ['Hãy nhập tên sự kiện', 'Please enter an event name'],
     errDate: ['Hãy chọn ngày', 'Please pick a date'],
 
-    musicTitle: ['🎵 Nhạc', '🎵 Music'],
-    soundBtn: ['Đổi nhạc & âm lượng', 'Music & volume'],
+    musicTitle: ['🎬 Video & nhạc', '🎬 Video & music'],
+    soundBtn: ['Âm lượng', 'Volume'],
+    theaterOn: ['Xem lớn', 'Theater'],
+    theaterOff: ['Thu nhỏ', 'Exit theater'],
+    ytSave: ['Lưu', 'Save'],
+    ytPh: ['Dán link YouTube cho "{mode}" (bài giảng, nhạc…)', 'Paste a YouTube link for "{mode}" (lecture, music…)'],
+    errYT: ['Link YouTube không hợp lệ', 'This is not a YouTube link'],
+    errYTEmpty: ['Hãy dán một link YouTube', 'Please paste a YouTube link'],
+    ytResume: ['Video cho "{mode}" · tiếp tục từ {x}', 'Video for "{mode}" · resuming at {x}'],
     ytLoading: ['Đang tải trình phát YouTube…', 'Loading YouTube player…'],
     ytBadLink: ['⚠️ Link YouTube không hợp lệ', '⚠️ Invalid YouTube link'],
-    ytNone: ['Chưa có nhạc cho "{mode}"', 'No music for "{mode}"'],
-    ytFor: ['Nhạc cho "{mode}"', 'Music for "{mode}"'],
+    ytNone: ['Chưa có video cho "{mode}" — dán link YouTube ở trên', 'No video for "{mode}" — paste a YouTube link above'],
+    ytFor: ['Video cho "{mode}"', 'Video for "{mode}"'],
     ytErr2: ['⚠️ Link video không hợp lệ', '⚠️ Invalid video link'],
     ytErr5: ['⚠️ Trình duyệt không phát được video này', '⚠️ This browser cannot play this video'],
     ytErr100: ['⚠️ Video không tồn tại hoặc đã bị ẩn', '⚠️ Video not found or private'],
@@ -747,15 +859,18 @@
     ytErrN: ['⚠️ Lỗi YouTube ({n})', '⚠️ YouTube error ({n})'],
     ytLoadFail: ['⚠️ Không tải được YouTube — kiểm tra kết nối mạng', '⚠️ Could not load YouTube — check your connection'],
     pasteYT: ['Dán link YouTube…', 'Paste a YouTube link…'],
-    musicSaved: ['🎵 Đã lưu nhạc cho "{mode}"', '🎵 Saved music for "{mode}"'],
-    musicCleared: ['Đã xoá nhạc của "{mode}"', 'Removed music for "{mode}"'],
+    musicSaved: ['Đã lưu video cho "{mode}"', 'Saved the video for "{mode}"'],
+    musicCleared: ['Đã xoá video của "{mode}"', 'Removed the video for "{mode}"'],
 
     emojiLbl: ['Biểu tượng', 'Icon'],
     evName: ['Tên sự kiện', 'Event name'],
     evPh: ['VD: Sinh nhật, Nộp báo cáo…', 'e.g. Birthday, Report due…'],
     date: ['Ngày', 'Date'],
-    time: ['Giờ', 'Time'],
-    optional: ['(tuỳ chọn)', '(optional)'],
+    tStart: ['Bắt đầu', 'Start'],
+    tEnd: ['Kết thúc', 'End'],
+    timeOptional: ['Tuỳ chọn — để trống nếu cả ngày', 'Optional — leave empty for all day'],
+    errStartFirst: ['Hãy chọn giờ bắt đầu', 'Pick a start time first'],
+    errEnd: ['Giờ kết thúc phải sau giờ bắt đầu', 'End time must be after the start'],
     yourEvents: ['Sự kiện của bạn', 'Your events'],
     noEvTitle: ['Chưa có sự kiện nào', 'No events yet'],
     noEvSub: ['Thêm một ngày đặc biệt bên dưới để bắt đầu đếm ngược', 'Add a special day below to start counting down'],
@@ -776,7 +891,12 @@
     evXmas: ['Giáng sinh', 'Christmas'], evNewYear: ['Năm mới', 'New Year'], evTet: ['Tết Nguyên Đán', 'Lunar New Year'],
 
 
-    prevMonth: ['Tháng trước', 'Previous month'], nextMonth: ['Tháng sau', 'Next month'],
+    prev: ['Trước', 'Previous'], next: ['Sau', 'Next'],
+    vDay: ['Ngày', 'Day'], vWeek: ['Tuần', 'Week'], vMonth: ['Tháng', 'Month'],
+    dragMouse: ['Kéo thả', 'Drag'], dragTouch: ['Nhấn giữ rồi kéo', 'Long-press and drag'],
+    hintMonth: ['{drag} sự kiện sang ngày khác để dời lịch · Bấm đúp vào một ngày để xem theo giờ', '{drag} an event to another day to move it · Double-click a day to see it by the hour'],
+    hintGrid: ['{drag} sự kiện để đổi ngày giờ · Kéo cạnh dưới để đổi thời lượng · Bấm vào ô trống để thêm sự kiện', '{drag} an event to change its day or time · Drag its bottom edge to change the length · Click an empty slot to add an event'],
+    moved: ['Đã dời "{name}" → {when}', 'Moved "{name}" → {when}'],
     today: ['Hôm nay', 'Today'],
     calTitle: ['Tháng {m}, {y}', '{m} {y}'],
     more: ['+{n} nữa', '+{n} more'],
@@ -787,7 +907,8 @@
     allDay: ['Cả ngày', 'All day'],
     viewCountdown: ['Xem đếm ngược', 'View countdown'],
     quickPh: ['Thêm sự kiện cho ngày này…', 'Add an event for this day…'],
-    quickTimeTitle: ['Giờ (tuỳ chọn, để trống nếu cả ngày)', 'Time (optional, leave empty for all day)'],
+    quickTimeTitle: ['Giờ bắt đầu (tuỳ chọn, để trống nếu cả ngày)', 'Start time (optional, leave empty for all day)'],
+    quickEndTitle: ['Giờ kết thúc (tuỳ chọn, mặc định 1 tiếng)', 'End time (optional, 1 hour by default)'],
 
     stTimer: ['Hẹn giờ', 'Timer'], stSound: ['Âm thanh', 'Sound'], stNotify: ['Thông báo', 'Notifications'],
     stLook: ['Giao diện', 'Appearance'], stGeneral: ['Chung', 'General'],
@@ -805,11 +926,12 @@
     kR: ['Đặt lại đồng hồ', 'Reset timer'],
     k123: ['Chuyển sang Tập trung / Nghỉ ngắn / Nghỉ dài', 'Switch to Focus / Short / Long Break'],
     kComma: ['Mở cài đặt', 'Open settings'],
-    kEsc: ['Đóng cài đặt', 'Close settings'],
+    kV: ['Bật / tắt chế độ xem video lớn', 'Toggle theater mode'],
+    kEsc: ['Đóng cài đặt / thoát xem lớn', 'Close settings / exit theater mode'],
 
-    ytPerMode: ['Nhạc YouTube cho từng chế độ', 'YouTube music per mode'],
-    musicAuto: ['Tự phát nhạc khi bấm Bắt đầu', 'Play music when the timer starts'],
-    volMusic: ['Âm lượng nhạc', 'Music volume'],
+    ytPerMode: ['Video YouTube cho từng chế độ', 'YouTube video per mode'],
+    musicAuto: ['Tự phát khi bấm Bắt đầu, tự dừng khi tạm dừng hoặc hết giờ', 'Play when the timer starts, pause when it stops'],
+    volMusic: ['Âm lượng video', 'Video volume'],
     bellSub: ['Chuông báo hết giờ', 'Alarm sound'],
     bkBell: ['Chuông', 'Bell'], bkDigital: ['Điện tử', 'Digital'], bkWood: ['Gỗ', 'Wood'], bkChime: ['Ngân', 'Chime'],
     bellRepeat: ['Số lần reo', 'Repeat'],
@@ -1141,7 +1263,7 @@
     });
     renderToday(); renderStartBtn(); renderClock();
     $('#pomoLabel').textContent = t('label' + modeIdx);
-    renderPlayerMsg(); renderMusicLinks(); renderTasks(); renderThemeSettings();
+    renderPlayerMsg(); renderMusicLinks(); renderYTForm(); applyTheater(); renderTasks(); renderThemeSettings();
     renderAll();
   }
 
@@ -1151,6 +1273,7 @@
     $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
     $$('.panel').forEach(p => p.hidden = p.id !== 'panel-' + name);
     store.set('tab', name);
+    applyTheater();
   }
   $$('.tab').forEach(b => {
     b.onclick = () => showTab(b.dataset.tab);
@@ -1230,7 +1353,9 @@
   $('#testNotify').onclick = () => notify('🍅 Pomodoro', t('testNotifyBody'), true);
 
   /* ---------- Nhạc YouTube cho từng chế độ ---------- */
-  let yt = null, ytReady = false, loadedUrl = null, lastMsg = { key: 'ytLoading' };
+  let yt = null, ytReady = false, loadedUrl = null, loadedMode = null, lastMsg = { key: 'ytLoading' };
+  // Vị trí đang xem của từng chế độ, để quay lại Tập trung thì xem tiếp đúng chỗ (bài giảng dài)
+  let ytPos = store.get('ytPos', {});
   const parseYT = raw => {
     const url = (raw || '').trim();
     if (!url) return null;
@@ -1245,23 +1370,35 @@
     } catch {}
     return null;
   };
-  const playerMsg = (key, n) => { lastMsg = { key, n, m: modeIdx }; renderPlayerMsg(); };
-  const renderPlayerMsg = () => $('#playerMsg').textContent = t(lastMsg.key, { n: lastMsg.n, mode: t('mode' + (lastMsg.m ?? modeIdx)) });
+  const playerMsg = (key, vars) => { lastMsg = { key, vars, m: modeIdx }; renderPlayerMsg(); };
+  const renderPlayerMsg = () => $('#playerMsg').textContent = t(lastMsg.key, { ...lastMsg.vars, mode: t('mode' + (lastMsg.m ?? modeIdx)) });
+  const fmtDur = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`; };
+  function savePos(){
+    if (!ytReady || loadedMode == null || !parseYT(loadedUrl) || !yt.getCurrentTime) return;
+    const st = yt.getPlayerState();
+    if (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED) return; // chưa phát lại: giữ vị trí cũ
+    ytPos[loadedMode] = { url: loadedUrl, t: st === YT.PlayerState.ENDED ? 0 : Math.floor(yt.getCurrentTime() || 0), i: Math.max(0, yt.getPlaylistIndex?.() ?? 0) };
+    store.set('ytPos', ytPos);
+  }
   function musicLoad(play){
     if (!ytReady) return;
+    savePos();
     const url = settings.music[modeIdx], src = parseYT(url);
-    loadedUrl = url;
+    loadedUrl = url; loadedMode = modeIdx;
     if (!src) { yt.stopVideo(); playerMsg(url ? 'ytBadLink' : 'ytNone'); return; }
-    playerMsg('ytFor');
+    const pos = ytPos[modeIdx]?.url === url ? ytPos[modeIdx] : null, startSeconds = pos?.t || 0;
+    playerMsg(startSeconds >= 5 ? 'ytResume' : 'ytFor', { x: fmtDur(startSeconds) });
     const how = play ? 'load' : 'cue';
-    if (src.videoId) yt[how + 'VideoById']({ videoId: src.videoId });
-    else yt[how + 'Playlist']({ listType: 'playlist', list: src.list });
+    if (src.videoId) yt[how + 'VideoById']({ videoId: src.videoId, startSeconds });
+    else yt[how + 'Playlist']({ listType: 'playlist', list: src.list, index: pos?.i || 0, startSeconds });
   }
   function musicPlay(){
     if (!ytReady) return;
-    if (loadedUrl !== settings.music[modeIdx]) musicLoad(true);
+    if (loadedMode !== modeIdx || loadedUrl !== settings.music[modeIdx]) musicLoad(true);
     else yt.playVideo();
   }
+  setInterval(() => { if (ytReady && yt.getPlayerState?.() === YT.PlayerState.PLAYING) savePos(); }, 5000);
+  addEventListener('pagehide', savePos);
   function musicPause(){ if (ytReady) yt.pauseVideo(); }
 
   const YT_ERRORS = { 2: 'ytErr2', 5: 'ytErr5', 100: 'ytErr100', 101: 'ytErr150', 150: 'ytErr150',
@@ -1282,7 +1419,7 @@
             if (parseYT(loadedUrl)?.list) yt.playVideoAt(0); else { yt.seekTo(0); yt.playVideo(); }
           }
         },
-        onError: e => playerMsg(YT_ERRORS[e.data] || 'ytErrN', e.data),
+        onError: e => playerMsg(YT_ERRORS[e.data] || 'ytErrN', { n: e.data }),
       },
     });
   };
@@ -1298,17 +1435,56 @@
         <input type="url" data-music="${i}" value="${esc(settings.music[i] || '')}" placeholder="${t('pasteYT')}" class="${settings.music[i] && !parseYT(settings.music[i]) ? 'bad' : ''}">
       </div>`).join('');
   }
+  // Ô dán link ngay trên trình phát, gắn với chế độ đang chọn
+  function renderYTForm(){
+    const mode = t('mode' + modeIdx);
+    $('#ytMode').textContent = mode;
+    $('#ytUrl').value = settings.music[modeIdx] || '';
+    $('#ytUrl').placeholder = t('ytPh', { mode });
+    clearErrors($('#ytForm'));
+  }
+  function setMusic(i, url){
+    const mode = t('mode' + i);
+    settings.music[i] = url; saveSettings();
+    if (i === modeIdx) { renderYTForm(); musicLoad(!!timer && settings.musicAuto); }
+    toast(url ? t('musicSaved', { mode }) : t('musicCleared', { mode }), !!url);
+  }
   $('#musicLinks').onchange = e => {
     const inp = e.target.closest('[data-music]');
     if (!inp) return;
-    const i = +inp.dataset.music, url = inp.value.trim(), mode = t('mode' + i);
-    const ok = !url || parseYT(url);
+    const url = inp.value.trim(), ok = !url || parseYT(url);
     inp.classList.toggle('bad', !ok);
     if (!ok) return toast(t('ytBadLink'));
-    settings.music[i] = url; saveSettings();
-    if (i === modeIdx) musicLoad(!!timer && settings.musicAuto);
-    toast(url ? t('musicSaved', { mode }) : t('musicCleared', { mode }));
+    setMusic(+inp.dataset.music, url);
   };
+  $('#ytForm').onsubmit = e => {
+    e.preventDefault();
+    const inp = $('#ytUrl'), url = inp.value.trim();
+    if (!url && !settings.music[modeIdx]) return fieldError(inp, 'errYTEmpty');
+    if (url && !parseYT(url)) return fieldError(inp, 'errYT');
+    if (url !== settings.music[modeIdx]) setMusic(modeIdx, url);
+    inp.blur();
+  };
+  // Dán link là lưu luôn, không cần bấm Lưu
+  $('#ytUrl').addEventListener('paste', () => setTimeout(() => { if (parseYT($('#ytUrl').value)) $('#ytForm').requestSubmit(); }));
+
+  /* ---------- Xem lớn: video 2/3 màn hình, đồng hồ 1/3 ---------- */
+  const ICON_MAX = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
+  const ICON_MIN = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>';
+  let theater = store.get('theater', false);
+  function applyTheater(){
+    document.body.classList.toggle('theater', theater && !$('#panel-pomo').hidden);
+    const b = $('#theaterBtn');
+    b.setAttribute('aria-pressed', theater);
+    b.innerHTML = (theater ? ICON_MIN : ICON_MAX) + ` <span>${t(theater ? 'theaterOff' : 'theaterOn')}</span>`;
+  }
+  function setTheater(on){
+    theater = on; store.set('theater', on);
+    if (on && $('#panel-pomo').hidden) showTab('pomo');
+    applyTheater();
+    if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('#theaterBtn').onclick = () => setTheater(!theater);
 
   /* ---------- Pomodoro ---------- */
   const RING = 2 * Math.PI * 128;
@@ -1335,7 +1511,7 @@
     $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
     stop(); total = left = settings.minutes[i] * 60; warned = false;
     $('#pomoLabel').textContent = t('label' + i);
-    renderClock(); renderSessions(); renderMusicLinks(); musicLoad(false);
+    renderClock(); renderSessions(); renderMusicLinks(); renderYTForm(); musicLoad(false);
   }
   function start(){
     if (timer) return;
@@ -1389,7 +1565,9 @@
   /* ---------- Phím tắt ---------- */
   document.addEventListener('keydown', e => {
     const modalOpen = !$('#setModal').hidden;
+    if (e.key === 'Escape' && drag) return endDrag();
     if (e.key === 'Escape' && modalOpen) return closeSettings();
+    if (e.key === 'Escape' && theater && !e.target.closest?.('input, select')) return setTheater(false);
     if (!settings.shortcuts || modalOpen || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
@@ -1399,6 +1577,7 @@
     } else if (k === 'r') resetTimer();
     else if (k === '1' || k === '2' || k === '3') setMode(+k - 1);
     else if (k === ',') return openSettings();
+    else if (k === 'v') return setTheater($('#panel-pomo').hidden || !theater);
     else return;
     if ($('#panel-pomo').hidden) showTab('pomo');
   });
@@ -1503,7 +1682,20 @@
   });
   // Trong cùng một ngày: sắp theo giờ
   const byTime = (a, b) => (a.time || '').localeCompare(b.time || '');
-  const timeTag = e => e.time ? ` · 🕑 ${e.time}` : '';
+  // Giờ dạng "HH:MM" ⇄ số phút trong ngày; sự kiện có giờ mà chưa có giờ kết thúc thì tính 1 tiếng
+  const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const fromMin = n => `${pad(Math.floor(n / 60))}:${pad(n % 60)}`;
+  const evStart = e => toMin(e.time);
+  const evEnd = e => { const st = evStart(e), en = e.end ? toMin(e.end) : 0; return en > st ? en : Math.min(st + 60, 1440); };
+  const timeRange = e => `${e.time}–${fromMin(evEnd(e))}`;
+  const timeLabel = e => e.time ? (e.end ? timeRange(e) : e.time) : t('allDay');
+  const timeTag = e => e.time ? ` · 🕑 ${timeLabel(e)}` : '';
+  // Kiểm tra cặp ô giờ bắt đầu / kết thúc
+  function checkTimes(st, en){
+    if (en.value && !st.value) { fieldError(st, 'errStartFirst'); return false; }
+    if (en.value && toMin(en.value) <= toMin(st.value)) { fieldError(en, 'errEnd'); return false; }
+    return true;
+  }
   function status(e){
     const d = daysLeft(e.date);
     if (d > 0) return [t('daysLeft', { n: d }), ''];
@@ -1516,11 +1708,12 @@
   }
   const heroEvent = () => { const list = sorted(); return list.find(e => e.id === activeId) || list[0]; };
 
-  function addEvent(emoji, name, date, time){
+  function addEvent(emoji, name, date, time, end){
     const e = { id: Date.now(), emoji, name, date };
     if (time) e.time = time;
+    if (time && end) e.end = end;
     events.push(e); activeId = e.id; save(); renderAll();
-    toast(t('added', { name }) + (time ? t('addedAt', { time }) : ''));
+    toast(t('added', { name }) + (time ? t('addedAt', { time: timeLabel(e) }) : ''));
   }
   function deleteEvent(id){
     const e = events.find(x => x.id === id);
@@ -1597,39 +1790,118 @@
   $('#emoji').innerHTML = emojiOptions;
   $('#addForm').onsubmit = ev => {
     ev.preventDefault();
-    if (!validate([[$('#name'), 'errEvName'], [$('#date'), 'errDate']])) return;
+    if (!validate([[$('#name'), 'errEvName'], [$('#date'), 'errDate']]) || !checkTimes($('#time'), $('#timeEnd'))) return;
     const name = $('#name').value.trim(), date = $('#date').value;
-    addEvent($('#emoji').value, name, date, $('#time').value);
-    $('#name').value = ''; $('#date').value = ''; $('#time').value = '';
+    addEvent($('#emoji').value, name, date, $('#time').value, $('#timeEnd').value);
+    $('#name').value = ''; $('#date').value = ''; $('#time').value = ''; $('#timeEnd').value = '';
   };
 
-  /* ---------- Lịch ---------- */
-  const calView = new Date(); calView.setDate(1);
-  let selDay = ymd(new Date());
+  /* ---------- Lịch: xem theo Ngày / Tuần / Tháng ---------- */
+  const calView = new Date(); calView.setDate(1);   // tháng đang xem (chế độ Tháng)
+  let selDay = ymd(new Date());                     // ngày đang chọn; chế độ Tuần/Ngày xem quanh ngày này
+  let calMode = store.get('calMode', 'month');
+  if (!['day', 'week', 'month'].includes(calMode)) calMode = 'month';
+  const HOUR = 48, SNAP = 15;                       // px cho mỗi giờ trong lưới · bước kéo thả (phút)
+  const coarse = matchMedia('(pointer: coarse)');
+  const wdName = d => WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][d.getDay()];
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+  // Các ngày hiện trong chế độ Tuần / Ngày
+  function gridDays(){
+    const d = toDate(selDay);
+    if (calMode === 'day') return [d];
+    const first = addDays(d, -((d.getDay() - settings.weekStart + 7) % 7));
+    return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(first, i));
+  }
+  function calTitle(){
+    const en = settings.lang === 'en';
+    if (calMode === 'month') return t('calTitle', { m: en ? calView.toLocaleDateString('en-US', { month: 'long' }) : calView.getMonth() + 1, y: calView.getFullYear() });
+    const days = gridDays(), a = days[0], b = days[days.length - 1];
+    if (calMode === 'day') return a.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: en ? 'short' : 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+    if (en) return `${a.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${b.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${b.getFullYear()}`;
+    return `${a.getDate()}/${a.getMonth() + 1} – ${b.getDate()}/${b.getMonth() + 1}/${b.getFullYear()}`;
+  }
 
   function renderCal(){
-    const y = calView.getFullYear(), m = calView.getMonth(), ws = settings.weekStart;
-    $('#calTitle').textContent = t('calTitle', { m: settings.lang === 'en' ? calView.toLocaleDateString('en-US', { month: 'long' }) : m + 1, y });
-    const offset = (new Date(y, m, 1).getDay() - ws + 7) % 7;
-    const weeks = Math.ceil((offset + new Date(y, m + 1, 0).getDate()) / 7);
-    const todayS = ymd(new Date());
     const byDate = {};
     events.forEach(e => (byDate[e.date] ||= []).push(e));
     Object.values(byDate).forEach(list => list.sort(byTime));
+    $('#calTitle').textContent = calTitle();
+    $$('#calViews [data-cv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cv === calMode));
+    if (calMode === 'month') renderMonth(byDate); else renderGrid(byDate);
+    const how = t(coarse.matches ? 'dragTouch' : 'dragMouse');
+    $('#calHint').textContent = calMode !== 'month' ? t('hintGrid', { drag: how }) : coarse.matches ? '' : t('hintMonth', { drag: how });
+    renderDayDetail(byDate[selDay] || []);
+  }
 
+  function renderMonth(byDate){
+    const y = calView.getFullYear(), m = calView.getMonth(), ws = settings.weekStart;
+    const offset = (new Date(y, m, 1).getDay() - ws + 7) % 7;
+    const weeks = Math.ceil((offset + new Date(y, m + 1, 0).getDate()) / 7);
+    const todayS = ymd(new Date());
     let html = [0, 1, 2, 3, 4, 5, 6].map(i => { const wd = (ws + i) % 7; return `<div class="wd ${wd === 0 ? 'sun' : ''}">${WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][wd]}</div>`; }).join('');
     for (let i = 0; i < weeks * 7; i++) {
       const d = new Date(y, m, 1 - offset + i), s = ymd(d), l = toLunar(d);
       const evs = byDate[s] || [];
       const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
-      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? e.time + ' ' : ''}${e.name}`).join('\n'))}">
+      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`).join('\n'))}">
         <span class="d-top"><span class="sd">${d.getDate()}</span><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span></span>
-        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
+        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0" data-eid="${e.id}">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
       </button>`;
     }
-    $('#calGrid').innerHTML = html;
-    renderDayDetail(byDate[selDay] || []);
+    const g = $('#calGrid');
+    g.className = 'cal-grid'; g.removeAttribute('style'); g.innerHTML = html;
+  }
+
+  // Sự kiện trùng giờ được chia thành các cột hẹp nằm cạnh nhau (như Google Calendar)
+  function layoutDay(list){
+    const items = list.map(e => { const s = evStart(e), en = evEnd(e); return { e, s, en, vis: Math.max(en, s + 25) }; })
+      .sort((a, b) => a.s - b.s || b.en - a.en);
+    let group = [], lanes = [], groupEnd = -1;
+    const flush = () => { group.forEach(it => it.n = lanes.length); group = []; lanes = []; };
+    items.forEach(it => {
+      if (it.s >= groupEnd) { flush(); groupEnd = -1; }
+      let li = lanes.findIndex(end => end <= it.s);
+      if (li < 0) { li = lanes.length; lanes.push(0); }
+      lanes[li] = it.vis; it.lane = li; group.push(it);
+      groupEnd = Math.max(groupEnd, it.vis);
+    });
+    flush();
+    return items;
+  }
+  const evBlock = ({ e, s, en, lane, n }) => {
+    const h = (en - s) * HOUR / 60;
+    return `<div class="tg-ev ${h < 36 ? 'short' : ''}" data-eid="${e.id}" title="${esc(`${e.emoji} ${e.name}\n${timeRange(e)}`)}"
+      style="top:${s * HOUR / 60}px;height:${Math.max(h, 18) - 2}px;left:calc(${lane * 100 / n}% + 2px);width:calc(${100 / n}% - 4px)">
+      <b>${e.emoji} ${esc(e.name)}</b><span>${timeRange(e)}</span><i class="tg-rz"></i></div>`;
+  };
+
+  function renderGrid(byDate){
+    const days = gridDays(), todayS = ymd(new Date()), g = $('#calGrid');
+    const keep = g.querySelector('.tg-scroll')?.scrollTop; // giữ vị trí cuộn khi chuyển tuần / vẽ lại
+    let head = '', allDay = '', cols = '', firstMin = null;
+    days.forEach(d => {
+      const s = ymd(d), evs = byDate[s] || [], l = toLunar(d);
+      const cls = [d.getDay() === 0 && 'sun', s === todayS && 'is-today', calMode === 'week' && s === selDay && 'sel'].filter(Boolean).join(' ');
+      head += `<button class="tg-dh ${cls}" data-date="${s}"><span>${wdName(d)}</span><b>${d.getDate()}</b>${settings.showLunar ? `<small>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</small>` : ''}</button>`;
+      allDay += `<div class="tg-ad" data-date="${s}">${evs.filter(e => !e.time).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`).join('')}</div>`;
+      const timed = layoutDay(evs.filter(e => e.time));
+      timed.forEach(it => { if (firstMin == null || it.s < firstMin) firstMin = it.s; });
+      cols += `<div class="tg-col ${s === todayS ? 'is-today' : ''}" data-date="${s}">${timed.map(evBlock).join('')}${s === todayS ? `<div class="tg-now" style="top:${nowMin() * HOUR / 60}px"></div>` : ''}</div>`;
+    });
+    const hours = Array.from({ length: 23 }, (_, i) => `<span style="top:${(i + 1) * HOUR}px">${pad(i + 1)}:00</span>`).join('');
+    g.className = 'tg';
+    g.style.setProperty('--cols', days.length); g.style.setProperty('--hour', HOUR + 'px');
+    g.innerHTML = `<div class="tg-scroll">
+      <div class="tg-top">
+        <div class="tg-row"><div></div>${head}</div>
+        <div class="tg-row"><div class="tg-gl">${t('allDay')}</div>${allDay}</div>
+      </div>
+      <div class="tg-row tg-body"><div class="tg-hours">${hours}</div>${cols}</div>
+    </div>`;
+    const inRange = days.some(d => ymd(d) === todayS);
+    g.querySelector('.tg-scroll').scrollTop = keep ?? Math.max(0, inRange ? nowMin() - 90 : (firstMin ?? 480) - 30) * HOUR / 60;
   }
 
   function renderDayDetail(evs){
@@ -1641,25 +1913,55 @@
       <div class="dd-list">${evs.map(e => `
         <div class="dd-item p0" data-id="${e.id}">
           <span>${e.emoji}</span>
-          <span class="tm ${e.time ? '' : 'all'}">${e.time || t('allDay')}</span>
+          <span class="tm ${e.time ? '' : 'all'}">${timeLabel(e)}</span>
           <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
           <button class="del" data-del="${e.id}" title="${t('del')}">✕</button>
         </div>`).join('')}</div>
       <form class="quick" id="quickForm" novalidate>
         <select class="emoji" id="qEmoji">${emojiOptions}</select>
         <div class="field"><input id="qName" placeholder="${t('quickPh')}" maxlength="80" required></div>
-        <input id="qTime" type="time" title="${t('quickTimeTitle')}">
+        <div class="tr">
+          <div class="field"><input id="qTime" type="time" title="${t('quickTimeTitle')}"></div>
+          <div class="field"><input id="qEnd" type="time" title="${t('quickEndTitle')}"></div>
+        </div>
         <button class="btn btn-primary btn-sm" type="submit">${t('add')}</button>
       </form>`;
   }
 
-  $('#calGrid').onclick = e => {
-    const b = e.target.closest('.day');
-    if (!b) return;
-    selDay = b.dataset.date;
-    const d = toDate(selDay);
-    if (d.getMonth() !== calView.getMonth()) calView.setFullYear(d.getFullYear(), d.getMonth(), 1);
+  function setCalMode(m){
+    calMode = m; store.set('calMode', m);
+    if (m === 'month') { const d = toDate(selDay); calView.setFullYear(d.getFullYear(), d.getMonth(), 1); }
     renderCal();
+  }
+  function selectDay(s){
+    selDay = s;
+    const d = toDate(s);
+    if (calMode === 'month' && d.getMonth() !== calView.getMonth()) calView.setFullYear(d.getFullYear(), d.getMonth(), 1);
+    renderCal();
+  }
+  // Đưa con trỏ vào ô thêm nhanh, điền sẵn khung giờ vừa bấm (min = số phút)
+  function focusQuick(min){
+    if (min != null) { $('#qTime').value = fromMin(min); $('#qEnd').value = fromMin(Math.min(min + 60, 1439)); }
+    $('#qName').focus({ preventScroll: true });
+    $('#quickForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  $('#calViews').onclick = e => { const b = e.target.closest('[data-cv]'); if (b) setCalMode(b.dataset.cv); };
+  $('#calGrid').onclick = e => {
+    if (dragJustEnded) return;
+    const day = e.target.closest('.day');
+    if (day) { selDay = day.dataset.date; return e.detail === 2 ? setCalMode('day') : selectDay(day.dataset.date); } // bấm đúp → xem ngày
+    const dh = e.target.closest('.tg-dh');
+    if (dh) { selDay = dh.dataset.date; return calMode === 'week' ? setCalMode('day') : renderCal(); }
+    const ev = e.target.closest('[data-eid]');
+    if (ev) return selectDay(ev.closest('[data-date]').dataset.date);
+    const ad = e.target.closest('.tg-ad');
+    if (ad) { selectDay(ad.dataset.date); return focusQuick(); }
+    const col = e.target.closest('.tg-col');
+    if (col) {
+      const min = Math.floor((e.clientY - col.getBoundingClientRect().top) / HOUR * 2) * 30;
+      selectDay(col.dataset.date);
+      focusQuick(Math.min(Math.max(min, 0), 1410));
+    }
   };
   const evOf = el => events.find(x => x.id === +el.closest('[data-id]')?.dataset.id);
   $('#dayDetail').onclick = e => {
@@ -1671,16 +1973,136 @@
   };
   $('#dayDetail').onsubmit = e => {
     e.preventDefault();
-    if (!validate([[$('#qName'), 'errEvName']])) return;
-    addEvent($('#qEmoji').value, $('#qName').value.trim(), selDay, $('#qTime').value);
+    if (!validate([[$('#qName'), 'errEvName']]) || !checkTimes($('#qTime'), $('#qEnd'))) return;
+    addEvent($('#qEmoji').value, $('#qName').value.trim(), selDay, $('#qTime').value, $('#qEnd').value);
   };
-  const shiftMonth = n => { calView.setMonth(calView.getMonth() + n); renderCal(); };
-  $('#calPrev').onclick = () => shiftMonth(-1);
-  $('#calNext').onclick = () => shiftMonth(1);
+  function shiftCal(n){
+    if (calMode === 'month') calView.setMonth(calView.getMonth() + n);
+    else selDay = ymd(addDays(toDate(selDay), n * (calMode === 'week' ? 7 : 1)));
+    renderCal();
+  }
+  $('#calPrev').onclick = () => shiftCal(-1);
+  $('#calNext').onclick = () => shiftCal(1);
   $('#calToday').onclick = () => { const n = new Date(); calView.setFullYear(n.getFullYear(), n.getMonth(), 1); selDay = ymd(n); renderCal(); };
 
+  /* ---------- Kéo thả sự kiện (chuột: kéo luôn · cảm ứng: nhấn giữ rồi kéo) ---------- */
+  let drag = null, dragJustEnded = false, autoScroll = 0;
+  const snap = m => Math.round(m / SNAP) * SNAP;
+  $('#calGrid').addEventListener('pointerdown', e => {
+    const el = e.target.closest('[data-eid]'), ev = el && events.find(x => x.id === +el.dataset.eid);
+    if (!ev || e.button !== 0 || drag) return;
+    drag = { el, ev, pid: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false, target: null,
+      resize: !!e.target.closest('.tg-rz'), touch: e.pointerType === 'touch',
+      grab: el.classList.contains('tg-ev') ? (e.clientY - el.getBoundingClientRect().top) * 60 / HOUR : 0 }; // chỗ nắm trong khối (phút)
+    if (drag.touch) drag.timer = setTimeout(startDrag, 380);
+    else e.preventDefault(); // không bôi đen chữ khi kéo
+  });
+  function startDrag(){
+    if (!drag) return;
+    drag.active = true;
+    document.body.classList.add(drag.resize ? 'cal-resizing' : 'cal-dragging');
+    drag.el.classList.add('dragging-src');
+    if (!drag.resize) {
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'drag-ghost';
+      drag.ghost.textContent = `${drag.ev.emoji} ${drag.ev.name}`;
+      document.body.append(drag.ghost);
+    }
+    if (drag.touch) navigator.vibrate?.(12);
+    moveDrag();
+  }
+  function showPreview(col, st, en){
+    let p = drag.preview;
+    if (!col) { p?.remove(); drag.preview = null; return; }
+    if (!p) { p = drag.preview = document.createElement('div'); p.className = 'tg-ev preview'; }
+    if (p.parentElement !== col) col.append(p);
+    const h = (en - st) * HOUR / 60;
+    p.classList.toggle('short', h < 36);
+    p.style.cssText = `top:${st * HOUR / 60}px;height:${Math.max(h, 18) - 2}px;left:2px;right:2px`;
+    p.innerHTML = `<b>${drag.ev.emoji} ${esc(drag.ev.name)}</b><span>${fromMin(st)}–${fromMin(en)}</span>`;
+  }
+  function moveDrag(){
+    const { ev, x, y } = drag;
+    $$('#calGrid .drop').forEach(c => c.classList.remove('drop'));
+    if (drag.resize) {
+      // Kéo cạnh dưới: đổi giờ kết thúc
+      const col = drag.el.parentElement, st = evStart(ev);
+      const en = Math.min(1440, Math.max(st + SNAP, snap((y - col.getBoundingClientRect().top) * 60 / HOUR)));
+      drag.target = { date: ev.date, time: ev.time, end: fromMin(en) };
+      showPreview(col, st, en);
+    } else {
+      const hit = document.elementFromPoint(x, y);
+      const col = hit?.closest('#calGrid .tg-col'), cell = hit?.closest('#calGrid .day, #calGrid .tg-ad');
+      if (col) {
+        // Thả vào lưới giờ: đổi ngày + giờ, giữ nguyên thời lượng
+        const dur = ev.time ? evEnd(ev) - evStart(ev) : 60;
+        const st = Math.min(1440 - dur, Math.max(0, snap((y - col.getBoundingClientRect().top) * 60 / HOUR - drag.grab)));
+        drag.target = { date: col.dataset.date, time: fromMin(st), end: ev.time && ev.end ? fromMin(st + dur) : null };
+        showPreview(col, st, st + dur);
+      } else {
+        // Thả vào ô ngày (Tháng) giữ nguyên giờ · thả vào hàng "Cả ngày" thì bỏ giờ
+        showPreview(null);
+        const allDay = cell?.classList.contains('tg-ad');
+        drag.target = cell ? { date: cell.dataset.date, time: allDay ? null : ev.time, end: allDay ? null : ev.end } : null;
+        cell?.classList.add('drop');
+      }
+      drag.ghost.hidden = !!col;
+      drag.ghost.style.transform = `translate(${x + 12}px, ${y + 14}px)`;
+    }
+    // Tự cuộn lưới giờ khi kéo sát mép trên / dưới
+    const sc = $('#calGrid .tg-scroll');
+    autoScroll = 0;
+    if (sc) {
+      const r = sc.getBoundingClientRect(), top = r.top + sc.querySelector('.tg-top').offsetHeight;
+      if (x >= r.left && x <= r.right && y > r.top - 40 && y < r.bottom + 40) autoScroll = y < top + 36 ? -1 : y > r.bottom - 36 ? 1 : 0;
+      if (autoScroll && !drag.raf) drag.raf = requestAnimationFrame(stepScroll);
+    }
+  }
+  function stepScroll(){
+    if (!drag) return;
+    drag.raf = 0;
+    const sc = $('#calGrid .tg-scroll');
+    if (!autoScroll || !sc) return;
+    sc.scrollTop += autoScroll * 10;
+    moveDrag();
+  }
+  function endDrag(commit){
+    clearTimeout(drag.timer); cancelAnimationFrame(drag.raf);
+    const { ev, target, active } = drag;
+    drag.ghost?.remove(); drag.preview?.remove();
+    drag.el.classList.remove('dragging-src');
+    $$('#calGrid .drop').forEach(c => c.classList.remove('drop'));
+    document.body.classList.remove('cal-dragging', 'cal-resizing');
+    drag = null; autoScroll = 0;
+    if (!active) return;
+    dragJustEnded = true; setTimeout(() => dragJustEnded = false, 300); // bỏ qua cú click ngay sau khi thả
+    if (commit && target) moveEvent(ev, target);
+  }
+  function moveEvent(ev, { date, time, end }){
+    if (date === ev.date && (time || null) === (ev.time || null) && (end || null) === (ev.end || null)) return;
+    ev.date = date;
+    if (time) ev.time = time; else delete ev.time;
+    if (time && end) ev.end = end; else delete ev.end;
+    selDay = date;
+    save(); renderAll();
+    const when = toDate(date).toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit' }) + (time ? ` · ${timeLabel(ev)}` : '');
+    toast(t('moved', { name: ev.name, when }), true);
+  }
+  document.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (drag.active) return moveDrag();
+    if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < (drag.touch ? 8 : 4)) return;
+    if (drag.touch) return endDrag(); // vuốt trước khi giữ đủ lâu = cuộn trang
+    startDrag();
+  });
+  document.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pid) endDrag(true); });
+  document.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pid) endDrag(); });
+  document.addEventListener('touchmove', e => { if (drag?.active) e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', e => { if (drag) e.preventDefault(); });
+
   /* ---------- Sao lưu & đặt lại ---------- */
-  const BACKUP_KEYS = ['settings', 'countdownEvents', 'countdownActive', 'pomoTasks', 'pomoTaskActive', 'pomoDone', 'pomoCycle', 'tab', 'reminded'];
+  const BACKUP_KEYS = ['settings', 'countdownEvents', 'countdownActive', 'pomoTasks', 'pomoTaskActive', 'pomoDone', 'pomoCycle', 'tab', 'reminded', 'ytPos', 'theater', 'calMode'];
   $('#exportBtn').onclick = () => {
     const data = {};
     BACKUP_KEYS.forEach(k => { const v = store.get(k, undefined); if (v !== undefined) data[k] = v; });
@@ -1732,6 +2154,8 @@
   setInterval(() => {
     if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderCal(); }
     renderList(); // cập nhật "Còn X giờ Y phút" cho sự kiện hôm nay
+    const now = $('#calGrid .tg-now');
+    if (now) now.style.top = nowMin() * HOUR / 60 + 'px';
   }, 60000);
 })();
 </script>
