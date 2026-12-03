@@ -75,6 +75,20 @@
   .icon-btn:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
   .icon-btn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 
+  /* ============ Icon SVG & checkbox tự vẽ ============ */
+  .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex-shrink:0}
+  input.cbx{appearance:none;-webkit-appearance:none;width:20px;height:20px;padding:0;margin:0;flex-shrink:0;cursor:pointer;
+    border:2px solid color-mix(in srgb, var(--cbx, var(--accent)) 45%, var(--line));border-radius:6px;background:var(--card);
+    display:grid;place-items:center;transition:background .15s, border-color .15s, box-shadow .15s}
+  input.cbx.round{border-radius:50%}
+  input.cbx::after{content:"";width:12px;height:12px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+    transform:scale(0);transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+  input.cbx:hover{border-color:var(--cbx, var(--accent))}
+  input.cbx:checked{background:var(--cbx, var(--accent));border-color:var(--cbx, var(--accent))}
+  input.cbx:checked::after{transform:scale(1)}
+  input.cbx:focus{box-shadow:none}
+  input.cbx:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb, var(--cbx, var(--accent)) 22%, transparent)}
+
   /* ============ Bảng chọn giao diện ============ */
   .theme-pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;z-index:30;background:var(--card);border:1px solid var(--line);
     border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.18);padding:16px;animation:pop .18s ease-out}
@@ -94,11 +108,6 @@
   .tp-colors input{width:34px;height:28px;padding:2px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--card)}
 
   /* ============ Thanh chỉnh sửa ============ */
-  .edit-bar{background:color-mix(in srgb, var(--accent) 6%, var(--card));border:1.5px dashed var(--accent);border-radius:18px;padding:16px 18px;margin-bottom:20px}
-  .edit-bar p{margin:0 0 14px;font-size:14px}
-  .edit-grid{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
-  .editing [data-edit],.editing [data-ev-name]{outline:1.5px dashed var(--accent);outline-offset:3px;border-radius:4px;cursor:text;min-width:20px}
-  .editing [data-edit]:focus,.editing [data-ev-name]:focus{outline-style:solid;background:var(--accent-soft)}
 
   /* ============ Tabs ============ */
   .tabs{display:flex;gap:4px;padding:5px;margin-bottom:20px;border-radius:17px;border:1px solid var(--line);
@@ -107,7 +116,6 @@
   .tab:hover{color:var(--text)}
   .tab[aria-selected=true]{color:#fff;background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
     box-shadow:0 8px 18px color-mix(in srgb, var(--accent) 32%, transparent)}
-  .editing .tab{user-select:text}
 
   /* ============ Thẻ chung ============ */
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;transition:background .35s, border-color .35s}
@@ -152,7 +160,6 @@
   .music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .music-head .section-title{margin:0}
   .chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;margin:0}
-  .chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   .music-body{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
   .player{aspect-ratio:16/9;background:var(--soft);border-radius:15px;overflow:hidden}
   .player iframe{width:100%;height:100%;display:block;border:0}
@@ -179,7 +186,7 @@
   .task.done .tn{text-decoration:line-through;opacity:.55}
   .task .tn{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
   .task .tc{font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .task input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--mode);cursor:pointer;flex-shrink:0}
+  .task .cbx{--cbx:var(--mode)}
 
   /* ============ Cài đặt hẹn giờ ============ */
   .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:48px 16px;overflow-y:auto;
@@ -238,9 +245,7 @@
   .item .em{font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--soft);border-radius:14px;flex-shrink:0}
   .item .info{flex:1;min-width:0}
   .item .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .editing .item .name{white-space:normal}
   .item .date{color:var(--muted);font-size:13px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .item .date input{width:auto;padding:5px 8px;font-size:13px}
 
   /* ============ Lịch ============ */
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -284,7 +289,7 @@
   .dd-item{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:var(--soft);border-radius:13px;border-left:4px solid var(--pc);flex-wrap:wrap}
   .dd-item.p0{border-left-color:var(--line)}
   .dd-item.done .n{text-decoration:line-through;opacity:.55}
-  .dd-chk{width:18px !important;height:18px;margin:0;accent-color:var(--pc);cursor:pointer;flex-shrink:0}
+  .dd-chk{--cbx:var(--pc)}
   .dd-item .tm{font-size:12px;font-weight:700;color:var(--accent);background:var(--card);padding:3px 8px;border-radius:7px;font-variant-numeric:tabular-nums}
   .dd-item .tm.all{color:var(--muted);font-weight:600}
   .dd-item .n{flex:1 1 120px;font-weight:600;min-width:0;cursor:pointer;overflow-wrap:anywhere}
@@ -296,9 +301,11 @@
   form.quick .prio-row{margin-top:4px}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;display:flex;align-items:center;gap:10px;
     font-size:14px;font-weight:500;transition:.3s;opacity:0;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.2);max-width:calc(100vw - 32px)}
   .toast.show{transform:translateX(-50%);opacity:1}
+  .toast-ic{width:22px;height:22px;border-radius:50%;background:var(--p2);color:#fff;display:grid;place-items:center;flex-shrink:0}
+  .toast-ic .ic{width:13px;height:13px}
 
   @media (max-width:600px){
     body{padding-top:20px}
@@ -353,7 +360,6 @@
       <span class="today-text" id="today"></span>
       <button class="icon-btn" id="themeBtn" aria-expanded="false" title="Giao diện">🎨 <span>Giao diện</span></button>
       <button class="icon-btn" id="setBtn" title="Cài đặt hẹn giờ">⚙️ <span>Cài đặt</span></button>
-      <button class="icon-btn" id="editBtn">✏️ Chỉnh sửa</button>
       <div class="theme-pop" id="themePop" hidden>
         <div class="tp-title">Giao diện</div>
         <div class="seg" id="themeSeg">
@@ -373,18 +379,6 @@
       </div>
     </div>
   </header>
-
-  <!-- THANH CHỈNH SỬA -->
-  <div class="edit-bar" id="editBar" hidden>
-    <p>✏️ <b>Chế độ chỉnh sửa:</b> bấm vào chữ có <u>viền nét đứt</u> để sửa trực tiếp. Mọi thay đổi được lưu tự động. Đổi màu ở nút 🎨 Giao diện, đổi thời gian ở nút ⚙️ Cài đặt.</p>
-    <div class="edit-grid">
-      <button class="btn btn-ghost btn-sm" id="editSetBtn">⚙️ Cài đặt hẹn giờ</button>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-ghost btn-sm" id="resetBtnAll">↺ Khôi phục mặc định</button>
-        <button class="btn btn-primary btn-sm" id="doneBtn">✅ Xong</button>
-      </div>
-    </div>
-  </div>
 
   <div class="tabs" role="tablist">
     <div class="tab" role="tab" tabindex="0" data-tab="pomo">⏱️ <span data-edit="tab1">Pomodoro</span></div>
@@ -433,7 +427,7 @@
     <div class="music">
       <div class="music-head">
         <div class="section-title">🎵 Nhạc & âm thanh</div>
-        <label class="chk"><input type="checkbox" id="musicAuto"> Tự phát nhạc khi bấm Bắt đầu</label>
+        <label class="chk"><input type="checkbox" class="cbx" id="musicAuto"> Tự phát nhạc khi bấm Bắt đầu</label>
       </div>
       <div class="music-body">
         <div>
@@ -553,7 +547,9 @@
     set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
     del(k){ try { localStorage.removeItem(k); } catch {} }
   };
-  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+  const ICON_CHECK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  // toast(msg, true) → kèm icon dấu tích
+  const toast = (msg, ok) => { const t = $('#toast'); t.innerHTML = (ok ? `<span class="toast-ic">${ICON_CHECK}</span>` : '') + `<span>${esc(msg)}</span>`; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
   const pad = n => String(n).padStart(2, '0');
   const fmtDate = d => d.toLocaleDateString('vi-VN', { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
   const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -689,7 +685,7 @@
   const saveSettings = () => store.set('settings', settings);
 
   function applyTexts(){
-    $$('[data-edit]').forEach(el => { if (document.activeElement !== el) el.textContent = txt(el.dataset.edit); });
+    $$('[data-edit]').forEach(el => el.textContent = txt(el.dataset.edit));
     updateTitle();
   }
 
@@ -765,7 +761,7 @@
     $('#setModal').hidden = false;
   }
   const closeSettings = () => { $('#setModal').hidden = true; };
-  $('#setBtn').onclick = $('#editSetBtn').onclick = openSettings;
+  $('#setBtn').onclick = openSettings;
   $('#setOk').onclick = $('#setClose').onclick = closeSettings;
   $('#setModal').onclick = e => { if (e.target === e.currentTarget) closeSettings(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#setModal').hidden) closeSettings(); });
@@ -784,62 +780,6 @@
     saveSettings(); renderSessions();
   };
 
-  /* ---------- Chế độ chỉnh sửa ---------- */
-  let editing = false;
-  function setEditing(on){
-    editing = on;
-    document.body.classList.toggle('editing', on);
-    $('#editBar').hidden = !on;
-    $('#editBtn').textContent = on ? '✅ Xong' : '✏️ Chỉnh sửa';
-    $$('[data-edit]').forEach(el => on ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
-    if (!on) { document.activeElement?.blur?.(); toast('Đã lưu thay đổi ✨'); }
-    renderList();
-  }
-  $('#editBtn').onclick = () => setEditing(!editing);
-  $('#doneBtn').onclick = () => setEditing(false);
-  $('#resetBtnAll').onclick = () => {
-    if (!confirm('Khôi phục toàn bộ chữ, giao diện, thời gian và nhạc về mặc định? (Sự kiện của bạn vẫn được giữ nguyên)')) return;
-    texts = {}; settings = structuredClone(DEFAULT_SETTINGS);
-    store.del('texts'); store.del('settings');
-    applyTexts(); applyTheme(); renderMusicControls(); setMode(modeIdx); renderAll();
-    toast('Đã khôi phục mặc định');
-  };
-
-  document.addEventListener('input', e => {
-    if (!editing) return;
-    const el = e.target.closest?.('[data-edit]');
-    if (el) {
-      texts[el.dataset.edit] = el.textContent.trim();
-      store.set('texts', texts);
-      if (el.dataset.edit === 'brand') updateTitle();
-      if (el.dataset.edit === 'brandEmoji') applyTheme();
-      return;
-    }
-    const ev = e.target.closest?.('[data-ev-name]');
-    if (ev) {
-      const item = events.find(x => x.id === +ev.dataset.evName);
-      if (item) { item.name = ev.textContent.trim() || 'Sự kiện'; save(); renderHero(); }
-    }
-  });
-  document.addEventListener('focusout', e => {
-    const el = e.target.closest?.('[data-edit]');
-    if (el && !el.textContent.trim()) {
-      delete texts[el.dataset.edit]; store.set('texts', texts);
-      el.textContent = txt(el.dataset.edit); updateTitle(); applyTheme();
-    }
-    if (el && el.dataset.edit.startsWith('mode') && editing) { renderMusicLinks(); renderSessions(); }
-    if (e.target.closest?.('[data-ev-name]')) renderCal();
-  });
-  document.addEventListener('keydown', e => {
-    const ed = e.target.closest?.('[contenteditable]');
-    if (ed && e.key === 'Enter') { e.preventDefault(); ed.blur(); }
-  });
-  document.addEventListener('paste', e => {
-    if (!e.target.closest?.('[contenteditable]')) return;
-    e.preventDefault();
-    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' '));
-  });
-
   function updateTitle(){ if (!timer) document.title = txt('brand'); }
 
   /* ---------- Tabs ---------- */
@@ -851,7 +791,7 @@
   }
   $$('.tab').forEach(b => {
     b.onclick = () => showTab(b.dataset.tab);
-    b.onkeydown = e => { if (e.key === 'Enter' && !e.target.isContentEditable) showTab(b.dataset.tab); };
+    b.onkeydown = e => { if (e.key === 'Enter') showTab(b.dataset.tab); };
   });
 
   /* ---------- Pomodoro ---------- */
@@ -1012,7 +952,6 @@
     stop(); total = left = settings.minutes[i] * 60;
     const lbl = $('#pomoLabel');
     lbl.dataset.edit = 'label' + i; lbl.textContent = txt('label' + i);
-    if (editing) lbl.setAttribute('contenteditable', 'true');
     renderClock(); renderSessions(); renderMusicLinks(); musicLoad(false);
   }
   function start(){
@@ -1042,14 +981,14 @@
     if (next === 2 || ended === 2) cycle = 0;
     store.set('pomoCycle', cycle);
     setMode(next);
-    toast(`🔔 Hết giờ "${txt('mode' + ended)}" → ${txt('mode' + next)}${taskMsg ? ' · ' + taskMsg : ''}`);
+    toast(`🔔 Hết giờ "${txt('mode' + ended)}" → ${txt('mode' + next)}${taskMsg ? ' · ' + taskMsg : ''}`, !!taskMsg);
     if (next === 0 ? settings.autoFocus : settings.autoBreak) start();
   }
   $('#startBtn').onclick = () => timer ? stop() : start();
   $('#resetBtn').onclick = () => { stop(); left = total; renderClock(); };
   $$('.mode').forEach(b => {
-    b.onclick = () => { if (+b.dataset.i !== modeIdx || !editing) setMode(+b.dataset.i); };
-    b.onkeydown = e => { if (e.key === 'Enter' && !e.target.isContentEditable) setMode(+b.dataset.i); };
+    b.onclick = () => setMode(+b.dataset.i);
+    b.onkeydown = e => { if (e.key === 'Enter') setMode(+b.dataset.i); };
   });
 
   /* ---------- Công việc trong Pomodoro ---------- */
@@ -1066,7 +1005,7 @@
   function renderTasks(){
     $('#taskList').innerHTML = tasks.length ? tasks.map(t => `
       <div class="task ${t.id === taskActive && !t.done ? 'on' : ''} ${t.done ? 'done' : ''}" data-tid="${t.id}" ${t.done ? '' : 'title="Bấm để chọn làm việc này"'}>
-        <input type="checkbox" ${t.done ? 'checked' : ''} title="Đánh dấu đã xong">
+        <input type="checkbox" class="cbx round" ${t.done ? 'checked' : ''} title="Đánh dấu đã xong">
         <span class="tn">${esc(t.name)}</span>
         <span class="tc">${t.act}/${t.est} 🍅</span>
         <button class="del" data-tdel="${t.id}" title="Xóa">✕</button>
@@ -1082,7 +1021,7 @@
     let msg = '';
     if (settings.autoComplete && t.act >= t.est) {
       t.done = true; taskActive = nextTaskId();
-      msg = `✅ Xong việc "${t.name}"`;
+      msg = `Xong việc "${t.name}"`;
     }
     saveTasks(); renderTasks();
     return msg;
@@ -1218,10 +1157,8 @@
       return `<div class="item ${cur && e.id === cur.id ? 'active' : ''}" data-id="${e.id}">
         <div class="em">${e.emoji}</div>
         <div class="info">
-          <div class="name" ${editing ? `contenteditable="true" data-ev-name="${e.id}"` : ''}>${esc(e.name)}</div>
-          <div class="date">${editing
-            ? `<input type="date" value="${e.date}" data-ev-date="${e.id}"> <input type="time" value="${e.time || ''}" data-ev-time="${e.id}" title="Để trống nếu cả ngày">`
-            : `<span>${fmtDate(toDate(e.date)) + timeTag(e)}</span>${e.prio ? `<span class="pill p${e.prio}">${prioLabel(e.prio)}</span>` : ''}`}</div>
+          <div class="name">${esc(e.name)}</div>
+          <div class="date"><span>${fmtDate(toDate(e.date)) + timeTag(e)}</span>${e.prio ? `<span class="pill p${e.prio}">${prioLabel(e.prio)}</span>` : ''}</div>
         </div>
         <span class="badge ${cls}">${t}</span>
         <button class="del" title="Xóa" data-del="${e.id}">✕</button>
@@ -1232,17 +1169,8 @@
   $('#list').onclick = ev => {
     const del = ev.target.closest('[data-del]');
     if (del) return deleteEvent(+del.dataset.del);
-    if (ev.target.closest('[data-ev-name], input')) return;
     const item = ev.target.closest('.item');
     if (item) { activeId = +item.dataset.id; save(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  };
-  $('#list').onchange = ev => {
-    const d = ev.target.closest('[data-ev-date]'), t = ev.target.closest('[data-ev-time]');
-    const e = events.find(x => x.id === +(d?.dataset.evDate ?? t?.dataset.evTime));
-    if (!e) return;
-    if (d && d.value) e.date = d.value;
-    if (t) { if (t.value) e.time = t.value; else delete e.time; }
-    save(); renderAll();
   };
 
   $('#emoji').innerHTML = emojiOptions;
@@ -1316,7 +1244,7 @@
       <div class="dd-lunar">🌙 Âm lịch: ${lunarText(d)} · ${rel}</div>
       <div class="dd-list">${evs.map(e => `
         <div class="dd-item p${e.prio || 0} ${e.done ? 'done' : ''}" data-id="${e.id}">
-          ${e.prio ? `<input type="checkbox" class="dd-chk" ${e.done ? 'checked' : ''} title="Đánh dấu đã xong">` : ''}
+          ${e.prio ? `<input type="checkbox" class="cbx dd-chk" ${e.done ? 'checked' : ''} title="Đánh dấu đã xong">` : ''}
           <span>${e.emoji}</span>
           <span class="tm ${e.time ? '' : 'all'}">${e.time || 'Cả ngày'}</span>
           <span class="n" data-go title="Xem đếm ngược">${esc(e.name)}</span>
@@ -1361,7 +1289,7 @@
   $('#dayDetail').onchange = e => {
     const ev = e.target.closest('[data-id]') && evOf(e.target);
     if (!ev) return;
-    if (e.target.matches('.dd-chk')) { ev.done = e.target.checked; if (ev.done) toast('✅ Hoàn thành!'); }
+    if (e.target.matches('.dd-chk')) { ev.done = e.target.checked; if (ev.done) toast('Hoàn thành!', true); }
     if (e.target.matches('.prio-sel')) {
       const q = +e.target.value;
       if (q) ev.prio = q; else { delete ev.prio; delete ev.done; }
@@ -1393,7 +1321,7 @@
   let lastDay = new Date().getDate();
   setInterval(() => {
     if (new Date().getDate() !== lastDay) { lastDay = new Date().getDate(); renderToday(); renderCal(); }
-    if (!editing) renderList(); // cập nhật "Còn X giờ Y phút" cho sự kiện hôm nay
+    renderList(); // cập nhật "Còn X giờ Y phút" cho sự kiện hôm nay
   }, 60000);
 })();
 </script>
