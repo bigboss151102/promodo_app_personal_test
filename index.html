@@ -218,6 +218,7 @@
   form.has-err{transition:row-gap .15s, margin-bottom .15s}
   form.task-add.has-err{margin-bottom:36px}
   form.add.has-err{row-gap:34px;margin-bottom:42px}
+  form.add.has-err .dt{row-gap:34px}
   form.quick.has-err{row-gap:34px;margin-bottom:26px}
   @keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
   @keyframes errIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
@@ -296,7 +297,8 @@
   .hero .badge{background:rgba(255,255,255,.2);color:#fff;font-size:15px}
   .empty{color:var(--muted);text-align:center;padding:20px 0}
 
-  form.add{display:grid;grid-template-columns:auto minmax(0,1fr) 140px 220px auto;gap:10px;align-items:end;margin-bottom:22px}
+  form.add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end;margin-bottom:22px}
+  form.add .dt{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
 
   .list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:var(--card);cursor:pointer;transition:.18s}
@@ -409,8 +411,7 @@
     .card{padding:18px}
     .today-text{display:none}
     .tab{font-size:12.5px;padding:11px 4px}
-    form.add{grid-template-columns:auto minmax(0,1fr)}
-    form.add .btn,form.add .f-date,form.add .tr{grid-column:1 / -1}
+    form.add .dt{grid-template-columns:minmax(0,1fr)}
     .units{gap:6px}
     .item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;padding:12px}
     .item .em{width:40px;height:40px;font-size:22px;grid-row:1 / span 2}
@@ -551,21 +552,17 @@
           <label for="name" data-i18n="evName"></label>
           <input id="name" data-i18n-ph="evPh" maxlength="80" required>
         </div>
-        <div class="field f-date">
-          <label for="date" data-i18n="date"></label>
-          <input id="date" type="date" required>
-        </div>
-        <div class="tr">
+        <div class="dt">
           <div class="field">
-            <label for="time" data-i18n="tStart"></label>
-            <input id="time" type="time" data-i18n-title="timeOptional">
+            <label for="start" data-i18n="tStart"></label>
+            <input id="start" type="datetime-local" required>
           </div>
           <div class="field">
-            <label for="timeEnd" data-i18n="tEnd"></label>
-            <input id="timeEnd" type="time" data-i18n-title="timeOptional">
+            <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
+            <input id="finish" type="datetime-local" data-i18n-title="endHint">
           </div>
+          <button class="btn btn-primary" type="submit" data-i18n="add"></button>
         </div>
-        <button class="btn btn-primary" type="submit" data-i18n="add"></button>
       </form>
       <div class="section-title" data-i18n="yourEvents"></div>
       <div class="list" id="list"></div>
@@ -851,7 +848,8 @@
     taskDone: ['Xong việc "{name}"', 'Finished "{name}"'],
     errTaskName: ['Hãy nhập tên công việc', 'Please enter a task name'],
     errEvName: ['Hãy nhập tên sự kiện', 'Please enter an event name'],
-    errDate: ['Hãy chọn ngày', 'Please pick a date'],
+    errStartDT: ['Hãy chọn ngày và giờ bắt đầu', 'Please pick a start date and time'],
+    errEndDT: ['Kết thúc phải sau lúc bắt đầu', 'The end must be after the start'],
 
     musicTitle: ['🎬 Video & nhạc', '🎬 Video & music'],
     soundBtn: ['Âm lượng', 'Volume'],
@@ -884,7 +882,8 @@
     date: ['Ngày', 'Date'],
     tStart: ['Bắt đầu', 'Start'],
     tEnd: ['Kết thúc', 'End'],
-    timeOptional: ['Tuỳ chọn — để trống nếu cả ngày', 'Optional — leave empty for all day'],
+    optional: ['(tuỳ chọn)', '(optional)'],
+    endHint: ['Để trống thì tính 1 tiếng. Có thể chọn sang ngày khác cho sự kiện nhiều ngày.', 'Leave empty for 1 hour. Pick a later day for a multi-day event.'],
     errStartFirst: ['Hãy chọn giờ bắt đầu', 'Pick a start time first'],
     errEnd: ['Giờ kết thúc phải sau giờ bắt đầu', 'End time must be after the start'],
     yourEvents: ['Sự kiện của bạn', 'Your events'],
@@ -1727,7 +1726,18 @@
   const evStart = e => toMin(e.time);
   const evEnd = e => { const st = evStart(e), en = e.end ? toMin(e.end) : 0; return en > st ? en : Math.min(st + 60, 1440); };
   const timeRange = e => `${e.time}–${fromMin(evEnd(e))}`;
-  const timeLabel = e => e.time ? (e.end ? timeRange(e) : e.time) : t('allDay');
+  // Sự kiện nhiều ngày: có endDate sau ngày bắt đầu (luôn có giờ bắt đầu và giờ kết thúc)
+  const isMulti = e => !!(e.time && e.endDate && e.endDate > e.date);
+  const evEndDT = e => { const d = toDate(e.endDate || e.date); d.setHours(0, e.end ? toMin(e.end) : evStart(e) + 60); return d; };
+  const dm = s => { const d = toDate(s); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
+  const timeLabel = e => !e.time ? t('allDay') : isMulti(e) ? `${e.time} → ${dm(e.endDate)} ${e.end}` : e.end ? timeRange(e) : e.time;
+  // Các ngày mà sự kiện chiếm (tối đa 1 năm)
+  const evDays = e => {
+    if (!isMulti(e)) return [e.date];
+    const out = [], end = toDate(e.endDate);
+    for (let d = toDate(e.date); d <= end && out.length < 366; d.setDate(d.getDate() + 1)) out.push(ymd(d));
+    return out;
+  };
   const timeTag = e => e.time ? ` · 🕑 ${timeLabel(e)}` : '';
   // Kiểm tra cặp ô giờ bắt đầu / kết thúc
   function checkTimes(st, en){
@@ -1747,10 +1757,11 @@
   }
   const heroEvent = () => { const list = sorted(); return list.find(e => e.id === activeId) || list[0]; };
 
-  function addEvent(emoji, name, date, time, end){
+  function addEvent(emoji, name, date, time, end, endDate){
     const e = { id: Date.now(), emoji, name, date };
     if (time) e.time = time;
     if (time && end) e.end = end;
+    if (time && end && endDate && endDate > date) e.endDate = endDate;
     events.push(e); activeId = e.id; save(); renderAll();
     toast(t('added', { name }) + (time ? t('addedAt', { time: timeLabel(e) }) : ''));
   }
@@ -1829,10 +1840,13 @@
   $('#emoji').innerHTML = emojiOptions;
   $('#addForm').onsubmit = ev => {
     ev.preventDefault();
-    if (!validate([[$('#name'), 'errEvName'], [$('#date'), 'errDate']]) || !checkTimes($('#time'), $('#timeEnd'))) return;
-    const name = $('#name').value.trim(), date = $('#date').value;
-    addEvent($('#emoji').value, name, date, $('#time').value, $('#timeEnd').value);
-    $('#name').value = ''; $('#date').value = ''; $('#time').value = ''; $('#timeEnd').value = '';
+    const st = $('#start'), fin = $('#finish');
+    if (!validate([[$('#name'), 'errEvName'], [st, 'errStartDT']])) return;
+    if (fin.value && fin.value <= st.value) return fieldError(fin, 'errEndDT');
+    clearErrors($('#addForm'));
+    const [date, time] = st.value.split('T'), [endDate, end] = fin.value ? fin.value.split('T') : [];
+    addEvent($('#emoji').value, $('#name').value.trim(), date, time, end, endDate);
+    $('#name').value = ''; st.value = ''; fin.value = '';
   };
 
   /* ---------- Lịch: xem theo Ngày / Tuần / Tháng ---------- */
@@ -1863,7 +1877,7 @@
 
   function renderCal(){
     const byDate = {};
-    events.forEach(e => (byDate[e.date] ||= []).push(e));
+    events.forEach(e => evDays(e).forEach(d => (byDate[d] ||= []).push(e)));
     Object.values(byDate).forEach(list => list.sort(byTime));
     $('#calTitle').textContent = calTitle();
     $$('#calViews [data-cv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cv === calMode));
@@ -1886,7 +1900,7 @@
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
       html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`).join('\n'))}">
         <span class="d-top"><span class="sd">${d.getDate()}</span><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span></span>
-        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0" data-eid="${e.id}">${e.time ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
+        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
       </button>`;
     }
     const g = $('#calGrid');
@@ -1924,8 +1938,8 @@
       const s = ymd(d), evs = byDate[s] || [], l = toLunar(d);
       const cls = [d.getDay() === 0 && 'sun', s === todayS && 'is-today', calMode === 'week' && s === selDay && 'sel'].filter(Boolean).join(' ');
       head += `<button class="tg-dh ${cls}" data-date="${s}"><span>${wdName(d)}</span><b>${d.getDate()}</b>${settings.showLunar ? `<small>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</small>` : ''}</button>`;
-      allDay += `<div class="tg-ad" data-date="${s}">${evs.filter(e => !e.time).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`).join('')}</div>`;
-      const timed = layoutDay(evs.filter(e => e.time));
+      allDay += `<div class="tg-ad" data-date="${s}">${evs.filter(e => !e.time || isMulti(e)).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`).join('')}</div>`;
+      const timed = layoutDay(evs.filter(e => e.time && !isMulti(e)));
       timed.forEach(it => { if (firstMin == null || it.s < firstMin) firstMin = it.s; });
       cols += `<div class="tg-col ${s === todayS ? 'is-today' : ''}" data-date="${s}">${timed.map(evBlock).join('')}${s === todayS ? `<div class="tg-now" style="top:${nowMin() * HOUR / 60}px"></div>` : ''}</div>`;
     });
@@ -2032,7 +2046,8 @@
     if (!ev || e.button !== 0 || drag) return;
     drag = { el, ev, pid: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false, target: null,
       resize: !!e.target.closest('.tg-rz'), touch: e.pointerType === 'touch',
-      grab: el.classList.contains('tg-ev') ? (e.clientY - el.getBoundingClientRect().top) * 60 / HOUR : 0 }; // chỗ nắm trong khối (phút)
+      grab: el.classList.contains('tg-ev') ? (e.clientY - el.getBoundingClientRect().top) * 60 / HOUR : 0, // chỗ nắm trong khối (phút)
+      from: el.closest('[data-date]').dataset.date }; // ngày của ô đang nắm (sự kiện nhiều ngày nằm ở nhiều ô)
     if (drag.touch) drag.timer = setTimeout(startDrag, 380);
     else e.preventDefault(); // không bôi đen chữ khi kéo
   });
@@ -2074,7 +2089,7 @@
       const col = hit?.closest('#calGrid .tg-col'), cell = hit?.closest('#calGrid .day, #calGrid .tg-ad');
       if (col) {
         // Thả vào lưới giờ: đổi ngày + giờ, giữ nguyên thời lượng
-        const dur = ev.time ? evEnd(ev) - evStart(ev) : 60;
+        const dur = ev.time && !isMulti(ev) ? evEnd(ev) - evStart(ev) : 60;
         const st = Math.min(1440 - dur, Math.max(0, snap((y - col.getBoundingClientRect().top) * 60 / HOUR - drag.grab)));
         drag.target = { date: col.dataset.date, time: fromMin(st), end: ev.time && ev.end ? fromMin(st + dur) : null };
         showPreview(col, st, st + dur);
@@ -2107,7 +2122,7 @@
   }
   function endDrag(commit){
     clearTimeout(drag.timer); cancelAnimationFrame(drag.raf);
-    const { ev, target, active } = drag;
+    const { ev, target, active, from: dragFrom } = drag;
     drag.ghost?.remove(); drag.preview?.remove();
     drag.el.classList.remove('dragging-src');
     $$('#calGrid .drop').forEach(c => c.classList.remove('drop'));
@@ -2115,13 +2130,23 @@
     drag = null; autoScroll = 0;
     if (!active) return;
     dragJustEnded = true; setTimeout(() => dragJustEnded = false, 300); // bỏ qua cú click ngay sau khi thả
-    if (commit && target) moveEvent(ev, target);
+    if (commit && target) moveEvent(ev, target, dragFrom);
   }
-  function moveEvent(ev, { date, time, end }){
-    if (date === ev.date && (time || null) === (ev.time || null) && (end || null) === (ev.end || null)) return;
+  function moveEvent(ev, { date, time, end }, from){
+    let endDate = null;
+    if (isMulti(ev)) {
+      // Sự kiện nhiều ngày: dời cả khối theo số ngày đã kéo, giữ nguyên tổng thời lượng
+      const dur = evEndDT(ev) - eventTime(ev), shift = Math.round((toDate(date) - toDate(from)) / 864e5);
+      const ns = addDays(toDate(ev.date), shift), [h, m] = (time || ev.time).split(':').map(Number);
+      ns.setHours(h, m);
+      const ne = new Date(+ns + dur);
+      date = ymd(ns); time = fromMin(h * 60 + m); end = fromMin(ne.getHours() * 60 + ne.getMinutes()); endDate = ymd(ne);
+    }
+    if (date === ev.date && (time || null) === (ev.time || null) && (end || null) === (ev.end || null) && (endDate || null) === (ev.endDate || null)) return;
     ev.date = date;
     if (time) ev.time = time; else delete ev.time;
     if (time && end) ev.end = end; else delete ev.end;
+    if (endDate && endDate > date) ev.endDate = endDate; else delete ev.endDate;
     selDay = date;
     save(); renderAll();
     const when = toDate(date).toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit' }) + (time ? ` · ${timeLabel(ev)}` : '');
