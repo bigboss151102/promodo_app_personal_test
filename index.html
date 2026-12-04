@@ -266,6 +266,7 @@
   body.theater .clock{font-size:25cqi}
   body.theater .tasks{margin-top:18px;padding-top:16px}
   @media (max-width:900px){
+    .cal-year{grid-template-columns:repeat(3,minmax(0,1fr))}
     body.theater .pomo{grid-template-columns:minmax(0,1fr)}
     body.theater .pomo-main{grid-column:1;grid-row:2;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
     body.theater .player{width:100%}
@@ -445,7 +446,7 @@
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
   .cal-title{font-size:22px;font-weight:800;letter-spacing:-.3px;flex:1 1 auto;min-width:0}
   .cal-nav{display:flex;gap:6px}
-  .seg.cal-views{width:228px;box-shadow:inset 0 0 0 1px var(--line)}
+  .seg.cal-views{width:300px;grid-template-columns:repeat(4,1fr);box-shadow:inset 0 0 0 1px var(--line)}
   .cal-views button{padding:7px 4px}
   .cal-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
 
@@ -498,14 +499,14 @@
   body.cal-resizing,body.cal-resizing *{cursor:ns-resize !important;user-select:none;-webkit-user-select:none}
   .pb-clear{border:0;background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:underline}
   .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-  .wd{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+  .wd{text-align:right;font-size:12px;font-weight:700;color:var(--muted);padding:4px 7px 4px 0}
   .wd.sun{color:var(--p1)}
   .day{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:92px;padding:7px 6px 6px;min-width:0;
     display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--text);text-align:left;transition:.15s}
   .day:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
   .day.out{opacity:.4}
   .d-top{display:flex;justify-content:space-between;align-items:baseline;gap:2px}
-  .day .sd{font-weight:700;font-size:15px}
+  .day .sd{font-weight:700;font-size:15px;margin-left:auto}
   .day.sun .sd{color:var(--p1)}
   .day .ld{font-size:10.5px;color:var(--muted)}
   .day .ld.hl{color:var(--accent);font-weight:700}
@@ -518,6 +519,21 @@
   .day.is-today .sd,.day.is-today .ld{color:#fff}
   .day.is-today .ev{background:rgba(255,255,255,.22);color:#fff;border-left-color:#fff}
   .day.sel{outline:2.5px solid var(--accent);outline-offset:1px}
+  /* Chế độ Năm: 12 tháng thu nhỏ */
+  .cal-year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 22px;padding:4px 2px 0}
+  .ym-name{display:block;border:0;background:none;padding:0 0 8px 3px;font:inherit;font-size:16px;font-weight:800;color:var(--accent);cursor:pointer;text-align:left}
+  .ym-name:hover{text-decoration:underline;text-underline-offset:3px}
+  .ym-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:1px}
+  .ym-wd{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding-bottom:5px}
+  .ym-wd.sun,.yd.sun{color:var(--p1)}
+  .yd{position:relative;border:0;background:none;padding:0;width:100%;max-width:30px;aspect-ratio:1;justify-self:center;display:grid;place-items:center;
+    font:inherit;font-size:12px;font-weight:600;color:var(--text);border-radius:50%;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s}
+  .yd:hover{background:var(--soft)}
+  .yd.out{opacity:.35;font-weight:500}
+  .yd.has::after{content:'';position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
+  .yd.sel{box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .yd.is-today{background:var(--accent);color:#fff;box-shadow:0 4px 10px color-mix(in srgb, var(--accent) 35%, transparent)}
+  .yd.is-today.has::after{background:#fff}
   .day-detail{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
   .dd-title{font-weight:800;font-size:18px}
   .dd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
@@ -545,6 +561,7 @@
   .toast-ic.warn{background:var(--p3)} .toast-ic.bell{background:var(--accent)}
 
   @media (max-width:600px){
+    .cal-year{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
     body{padding-top:20px}
     .card{padding:18px}
     .today{height:40px;padding:0 3px;border-radius:13px}
@@ -706,6 +723,7 @@
         <button data-cv="day" data-i18n="vDay"></button>
         <button data-cv="week" data-i18n="vWeek"></button>
         <button data-cv="month" data-i18n="vMonth"></button>
+        <button data-cv="year" data-i18n="vYear"></button>
       </div>
       <div class="cal-nav">
         <button class="icon-btn" id="calPrev" data-i18n-title="prev"><i class="bi bi-chevron-left ic" aria-hidden="true"></i></button>
@@ -1153,7 +1171,9 @@
 
 
     prev: ['Trước', 'Previous'], next: ['Sau', 'Next'],
-    vDay: ['Ngày', 'Day'], vWeek: ['Tuần', 'Week'], vMonth: ['Tháng', 'Month'],
+    vDay: ['Ngày', 'Day'], vWeek: ['Tuần', 'Week'], vMonth: ['Tháng', 'Month'], vYear: ['Năm', 'Year'],
+    monthName: ['Tháng {m}', '{m}'],
+    hintYear: ['Bấm tên tháng để mở tháng đó · Bấm đúp vào một ngày để xem theo giờ', 'Click a month name to open it · Double-click a day to see it by the hour'],
     dragMouse: ['Kéo thả', 'Drag'], dragTouch: ['Nhấn giữ rồi kéo', 'Long-press and drag'],
     hintMonth: ['{drag} sự kiện sang ngày khác để dời lịch · Bấm đúp vào một ngày để xem theo giờ', '{drag} an event to another day to move it · Double-click a day to see it by the hour'],
     hintGrid: ['{drag} sự kiện để đổi ngày giờ · Kéo cạnh dưới để đổi thời lượng · Bấm vào ô trống để thêm sự kiện', '{drag} an event to change its day or time · Drag its bottom edge to change the length · Click an empty slot to add an event'],
@@ -2262,7 +2282,7 @@
   const calView = new Date(); calView.setDate(1);   // tháng đang xem (chế độ Tháng)
   let selDay = ymd(new Date());                     // ngày đang chọn; chế độ Tuần/Ngày xem quanh ngày này
   let calMode = store.get('calMode', 'month');
-  if (!['day', 'week', 'month'].includes(calMode)) calMode = 'month';
+  if (!['day', 'week', 'month', 'year'].includes(calMode)) calMode = 'month';
   const HOUR = 48, SNAP = 15;                       // px cho mỗi giờ trong lưới · bước kéo thả (phút)
   const coarse = matchMedia('(pointer: coarse)');
   const wdName = d => WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][d.getDay()];
@@ -2277,6 +2297,7 @@
   }
   function calTitle(){
     const en = settings.lang === 'en';
+    if (calMode === 'year') return String(calView.getFullYear());
     if (calMode === 'month') return t('calTitle', { m: en ? calView.toLocaleDateString('en-US', { month: 'long' }) : calView.getMonth() + 1, y: calView.getFullYear() });
     const days = gridDays(), a = days[0], b = days[days.length - 1];
     if (calMode === 'day') return a.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: en ? 'short' : 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
@@ -2290,9 +2311,9 @@
     Object.values(byDate).forEach(list => list.sort(byTime));
     $('#calTitle').textContent = calTitle();
     $$('#calViews [data-cv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cv === calMode));
-    if (calMode === 'month') renderMonth(byDate); else renderGrid(byDate);
+    if (calMode === 'year') renderYear(byDate); else if (calMode === 'month') renderMonth(byDate); else renderGrid(byDate);
     const how = t(coarse.matches ? 'dragTouch' : 'dragMouse');
-    $('#calHint').textContent = calMode !== 'month' ? t('hintGrid', { drag: how }) : coarse.matches ? '' : t('hintMonth', { drag: how });
+    $('#calHint').textContent = calMode === 'year' ? t('hintYear') : calMode !== 'month' ? t('hintGrid', { drag: how }) : coarse.matches ? '' : t('hintMonth', { drag: how });
     renderDayDetail(byDate[selDay] || []);
   }
 
@@ -2308,12 +2329,33 @@
       const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
       const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
       html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`).join('\n'))}">
-        <span class="d-top"><span class="sd">${d.getDate()}</span><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span></span>
+        <span class="d-top"><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span><span class="sd">${d.getDate()}</span></span>
         <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
       </button>`;
     }
     const g = $('#calGrid');
     g.className = 'cal-grid'; g.removeAttribute('style'); g.innerHTML = html;
+  }
+
+  // Chế độ Năm: 12 tháng thu nhỏ, mỗi tháng luôn 6 hàng như Calendar của Mac
+  function renderYear(byDate){
+    const y = calView.getFullYear(), ws = settings.weekStart, en = settings.lang === 'en', todayS = ymd(new Date());
+    const wds = [0, 1, 2, 3, 4, 5, 6].map(i => { const wd = (ws + i) % 7, n = WEEKDAYS[en ? 'en' : 'vi'][wd];
+      return `<span class="ym-wd ${wd === 0 ? 'sun' : ''}">${en ? n[0] : n}</span>`; }).join('');
+    let html = '';
+    for (let m = 0; m < 12; m++) {
+      const offset = (new Date(y, m, 1).getDay() - ws + 7) % 7;
+      const name = t('monthName', { m: en ? new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long' }) : m + 1 });
+      let days = '';
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(y, m, 1 - offset + i), s = ymd(d), out = d.getMonth() !== m;
+        const cls = ['yd', out && 'out', d.getDay() === 0 && 'sun', !out && byDate[s] && 'has', !out && s === todayS && 'is-today', !out && s === selDay && 'sel'].filter(Boolean).join(' ');
+        days += `<button class="${cls}" data-yd="${s}">${d.getDate()}</button>`;
+      }
+      html += `<div class="ym"><button class="ym-name" data-month="${m}">${name}</button><div class="ym-grid">${wds}${days}</div></div>`;
+    }
+    const g = $('#calGrid');
+    g.className = 'cal-year'; g.removeAttribute('style'); g.innerHTML = html;
   }
 
   // Sự kiện trùng giờ được chia thành các cột hẹp nằm cạnh nhau (như Google Calendar)
@@ -2392,18 +2434,23 @@
 
   function setCalMode(m){
     calMode = m; store.set('calMode', m);
-    if (m === 'month') { const d = toDate(selDay); calView.setFullYear(d.getFullYear(), d.getMonth(), 1); }
+    if (m === 'month' || m === 'year') { const d = toDate(selDay); calView.setFullYear(d.getFullYear(), d.getMonth(), 1); }
     renderCal();
   }
   function selectDay(s){
     selDay = s;
     const d = toDate(s);
-    if (calMode === 'month' && d.getMonth() !== calView.getMonth()) calView.setFullYear(d.getFullYear(), d.getMonth(), 1);
+    if (calMode === 'month' && d.getMonth() !== calView.getMonth() || calMode === 'year' && d.getFullYear() !== calView.getFullYear())
+      calView.setFullYear(d.getFullYear(), d.getMonth(), 1);
     renderCal();
   }
   $('#calViews').onclick = e => { const b = e.target.closest('[data-cv]'); if (b) setCalMode(b.dataset.cv); };
   $('#calGrid').onclick = e => {
     if (dragJustEnded) return;
+    const ym = e.target.closest('[data-month]');
+    if (ym) { calView.setMonth(+ym.dataset.month); calMode = 'month'; store.set('calMode', calMode); return renderCal(); }
+    const yd = e.target.closest('[data-yd]');
+    if (yd) { selDay = yd.dataset.yd; return e.detail === 2 ? setCalMode('day') : selectDay(selDay); }
     const day = e.target.closest('.day');
     if (day) { selDay = day.dataset.date; return e.detail === 2 ? setCalMode('day') : selectDay(day.dataset.date); } // bấm đúp → xem ngày
     const dh = e.target.closest('.tg-dh');
@@ -2429,7 +2476,8 @@
     }
   };
   function shiftCal(n){
-    if (calMode === 'month') calView.setMonth(calView.getMonth() + n);
+    if (calMode === 'year') calView.setFullYear(calView.getFullYear() + n);
+    else if (calMode === 'month') calView.setMonth(calView.getMonth() + n);
     else selDay = ymd(addDays(toDate(selDay), n * (calMode === 'week' ? 7 : 1)));
     renderCal();
   }
