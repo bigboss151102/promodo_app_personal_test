@@ -1,4 +1,4 @@
-/* Hộp Cài đặt */
+/* Settings dialog */
 .tp-sub {
   font-size: 12px;
   font-weight: 700;
@@ -117,7 +117,7 @@
   background: var(--card);
 }
 
-/* Menu bên trái (desktop) · thanh ngang vuốt được (mobile) */
+/* Left menu (desktop) · swipeable horizontal bar (mobile) */
 .set-layout {
   display: grid;
   grid-template-columns: 184px minmax(0, 1fr);
@@ -161,7 +161,7 @@
 .set-body {
   min-width: 0;
 }
-/* Cài đặt vừa khít màn hình: tiêu đề, menu trái và nút OK đứng yên, chỉ nội dung bên phải cuộn */
+/* Settings fit the screen: title, left menu and OK button stay fixed, only the right-hand content scrolls */
 .modal-box.set-box {
   display: flex;
   flex-direction: column;
@@ -229,7 +229,7 @@
   margin: -4px 0 6px;
   line-height: 1.45;
 }
-/* Danh sách phím tắt: mô tả bên trái, phím bên phải */
+/* Shortcut list: description on the left, key on the right */
 .kbd-list {
   margin: 8px 0 2px;
   border: 1px solid var(--line);

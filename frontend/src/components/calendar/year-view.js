@@ -1,4 +1,4 @@
-/* Lịch → Năm: 12 tháng thu nhỏ, mỗi tháng luôn 6 hàng như Calendar của Mac */
+/* Calendar → Year view: 12 mini months, each always 6 rows like the Mac's Calendar */
 import { $, esc } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
 import { ymd } from '../../lib/date.js';

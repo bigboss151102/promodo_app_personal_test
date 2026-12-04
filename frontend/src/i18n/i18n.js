@@ -1,4 +1,4 @@
-/* Ngôn ngữ: t('khoá', { biến }) trả về chữ theo ngôn ngữ đang chọn. */
+/* Language: t('key', { vars }) returns the text in the currently selected language. */
 import { STRINGS } from './strings.js';
 import { settings } from '../data/settings.repo.js';
 import { $$ } from '../core/dom.js';
@@ -9,14 +9,14 @@ export const t = (k, vars = {}) => {
   if (s.includes('|') && vars.n != null) s = s.split('|')[vars.n === 1 ? 0 : 1];
   return s.replace(/\{(\w+)\}/g, (m, v) => vars[v] ?? m);
 };
-// Tên 3 chế độ, dùng làm biến {focus} {short} {long} trong chữ
+// Names of the 3 modes, used as the {focus} {short} {long} variables in text
 export const modeVars = () => ({ focus: t('mode0'), short: t('mode1'), long: t('mode2') });
 export const locale = () => (settings.lang === 'en' ? 'en-US' : 'vi-VN');
 export const fmtDate = d => d.toLocaleDateString(locale(), { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
 export const capitalize = s => s.replace(/^./, c => c.toUpperCase());
 
-/* Dịch chữ cố định trong HTML (data-i18n, data-i18n-ph, data-i18n-title),
-   rồi báo 'lang:changed' để từng component vẽ lại phần chữ của mình. */
+/* Translate static text in the HTML (data-i18n, data-i18n-ph, data-i18n-title),
+   then emit 'lang:changed' so each component re-renders its own text. */
 export function applyLang() {
   document.documentElement.lang = settings.lang;
   const v = modeVars();

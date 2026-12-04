@@ -1,4 +1,4 @@
-/* Đồng hồ Pomodoro: chọn chế độ, chạy / dừng / đặt lại, hết giờ thì chuyển phiên, vạch phiên trong vòng tròn */
+/* Pomodoro timer: mode selection, start / pause / reset, switching sessions when time is up, session ticks in the ring */
 import html from './pomodoro.html?raw';
 import { $, $$, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -27,7 +27,7 @@ function renderClock() {
 const renderStartBtn = () =>
   ($('#startBtn').innerHTML = `<i class="bi bi-${pomo.timer ? 'pause-fill' : 'play-fill'} ic" aria-hidden="true"></i> ${t(pomo.timer ? 'pause' : 'start')}`);
 
-// Vạch phiên trong vòng tròn + việc đang làm dưới nút Bắt đầu
+// Session ticks in the ring + current task below the Start button
 function renderSessions() {
   const task = currentTask(),
     v = modeVars(),
@@ -63,7 +63,7 @@ export function resetTimer() {
 }
 export const toggleTimer = () => (pomo.timer ? stop() : start());
 
-// run = chạy luôn đồng hồ (và nhạc) sau khi chuyển chế độ
+// run = start the timer (and music) right after switching modes
 export function setMode(i, run) {
   pomo.modeIdx = i;
   pomo.cycleDone = false;
@@ -76,20 +76,20 @@ export function setMode(i, run) {
   renderClock();
   renderSessions();
   onModeChange();
-  if (run) start(); // start() tự nạp và phát video của chế độ mới
+  if (run) start(); // start() loads and plays the new mode's video itself
   if (!run || !settings.musicAuto) musicLoad(false);
 }
-// Bấm chọn chế độ (hoặc phím 1/2/3): chuyển và chạy luôn nếu bật trong Cài đặt
+// Clicking a mode (or pressing 1/2/3): switch, and auto-start if enabled in Settings
 export function pickMode(i) {
   if (i === pomo.modeIdx && pomo.timer) return;
   setMode(i, settings.modeAutoStart);
 }
 function start() {
   if (pomo.timer) return;
-  audioCtx(); // mở khoá âm thanh ngay khi người dùng bấm, để chuông kêu được lúc hết giờ
+  audioCtx(); // unlock audio on the user click so the alarm can ring when time is up
   const end = Date.now() + pomo.left * 1000,
     warnAt = settings.warnBefore * 60;
-  if (pomo.left <= warnAt) pomo.warned = true; // phiên quá ngắn hoặc đã qua mốc báo trước
+  if (pomo.left <= warnAt) pomo.warned = true; // session too short or already past the heads-up point
   pomo.timer = setInterval(() => {
     const prev = pomo.left;
     pomo.left = Math.max(0, Math.round((end - Date.now()) / 1000));
@@ -110,7 +110,7 @@ function start() {
   renderClock();
   if (settings.musicAuto) musicPlay();
 }
-// Hết giờ: Tập trung → Nghỉ ngắn (hoặc Nghỉ dài sau đủ số phiên), Nghỉ → Tập trung
+// Time is up: Focus → Short Break (or Long Break after enough sessions), Break → Focus
 function finish() {
   stop();
   ring();
@@ -136,7 +136,7 @@ function finish() {
   toast(t('timeUp', { a, b }) + (taskMsg ? ' · ' + taskMsg : ''), taskMsg ? true : 'bell');
   notify('🍅 ' + t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
 }
-// Cài đặt → Chung → Đặt lại bộ đếm phiên
+// Settings → General → Reset session counter
 export function resetCounter() {
   pomo.done = 0;
   pomo.cycle = 0;
@@ -163,7 +163,7 @@ export function initTimer() {
     renderSessions();
   });
   on('settings:changed', (key, i) => {
-    // Đổi số phút của chế độ đang chọn khi đồng hồ đang dừng: cập nhật luôn
+    // Minutes changed for the current mode while the timer is stopped: apply right away
     if (key === 'minutes' && i === pomo.modeIdx && !pomo.timer) {
       pomo.total = pomo.left = settings.minutes[i] * 60;
       renderClock();

@@ -1,4 +1,4 @@
-/* Lịch: tiêu đề, chọn chế độ xem (Ngày / Tuần / Tháng / Năm), điều hướng, bấm vào lưới */
+/* Calendar: title, view switcher (Day / Week / Month / Year), navigation, grid clicks */
 import html from './calendar.html?raw';
 import { $, $$, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -92,7 +92,7 @@ function onGridClick(e) {
   if (day) {
     cal.selDay = day.dataset.date;
     return e.detail === 2 ? setCalMode('day') : selectDay(day.dataset.date);
-  } // bấm đúp → xem ngày
+  } // double-click → Day view
   const dh = e.target.closest('.tg-dh');
   if (dh) {
     cal.selDay = dh.dataset.date;

@@ -1,16 +1,16 @@
-/* Trạng thái đồng hồ Pomodoro, dùng chung cho timer.js, music.js, tasks.js */
+/* Pomodoro timer state, shared by timer.js, music.js, tasks.js */
 import { store } from '../../core/storage.js';
 import { settings } from '../../data/settings.repo.js';
 
 export const pomo = {
-  modeIdx: 0, // 0 = Tập trung · 1 = Nghỉ ngắn · 2 = Nghỉ dài
+  modeIdx: 0, // 0 = Focus · 1 = Short Break · 2 = Long Break
   total: 0,
-  left: 0, // số giây của phiên · số giây còn lại
-  timer: null, // setInterval đang chạy (null = đang dừng)
-  done: 0, // tổng số phiên Tập trung đã xong
-  cycle: 0, // số phiên Tập trung đã xong kể từ lần Nghỉ dài gần nhất
-  warned: false, // đã báo trước khi hết giờ chưa
-  cycleDone: false, // đang Nghỉ dài sau khi xong đủ chu kỳ
+  left: 0, // session length in seconds · seconds remaining
+  timer: null, // active setInterval (null = stopped)
+  done: 0, // total Focus sessions completed
+  cycle: 0, // Focus sessions completed since the last Long Break
+  warned: false, // whether the heads-up before time is up has fired
+  cycleDone: false, // in a Long Break after completing a full cycle
 };
 export const isRunning = () => !!pomo.timer;
 

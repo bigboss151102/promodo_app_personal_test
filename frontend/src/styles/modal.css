@@ -1,4 +1,4 @@
-/* Hộp thoại (popup) dùng chung */
+/* Shared dialog (popup) */
 @keyframes pop {
   from {
     opacity: 0;

@@ -1,4 +1,4 @@
-/* Popup Thêm sự kiện (dùng chung cho Đếm ngược và Lịch) */
+/* Add event popup (shared by Countdown and Calendar) */
 import html from './add-event-modal.html?raw';
 import { $, mount } from '../../core/dom.js';
 import { fromMin } from '../../lib/date.js';
@@ -10,7 +10,7 @@ import { createEvent } from '../events/actions.js';
 
 const EMOJIS = ['🎉', '🎂', '✈️', '📚', '💼', '📌', '❤️', '🎄', '🧧', '🏖️', '🎓', '⭐', '🏥', '⚽', '🍜'];
 
-/* opts khi mở từ Lịch: { date, min } = ô giờ vừa bấm · { date, allDay: true } = cả ngày */
+/* opts when opened from Calendar: { date, min } = the clicked time slot · { date, allDay: true } = all day */
 export function openAdd(opts = {}) {
   const f = $('#addForm'),
     { date, min, allDay = false } = opts;
@@ -26,7 +26,7 @@ export function openAdd(opts = {}) {
 const closeAdd = () => {
   $('#addModal').hidden = true;
 };
-// "Cả ngày" bật → chỉ chọn ngày; tắt → chọn ngày và giờ
+// "All day" on → pick a date only; off → pick date and time
 function setAddMode(allDay, st, fin) {
   const mode = allDay ? 'date' : 'datetime';
   $('#start').placeholder = $('#finish').placeholder = t(allDay ? 'dPh' : 'dtPh');

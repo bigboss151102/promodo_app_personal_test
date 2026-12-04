@@ -1,4 +1,4 @@
-/* Thanh tab Pomodoro / Đếm ngược / Lịch */
+/* Tab bar: Pomodoro / Countdown / Calendar */
 .tabs {
   display: flex;
   gap: 4px;

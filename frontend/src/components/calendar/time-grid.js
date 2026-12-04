@@ -1,4 +1,4 @@
-/* Lịch → Tuần / Ngày: lưới giờ */
+/* Calendar → Week / Day view: time grid */
 import { $, esc } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
 import { pad, ymd, toDate, addDays, nowMin } from '../../lib/date.js';
@@ -10,7 +10,7 @@ import { cal, HOUR, calHolidays, isOff, holLabel } from './state.js';
 
 const wdName = d => WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][d.getDay()];
 
-// Các ngày hiện trong chế độ Tuần / Ngày
+// Days shown in Week / Day view
 export function gridDays() {
   const d = toDate(cal.selDay);
   if (cal.mode === 'day') return [d];
@@ -18,7 +18,7 @@ export function gridDays() {
   return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(first, i));
 }
 
-// Sự kiện trùng giờ được chia thành các cột hẹp nằm cạnh nhau (như Google Calendar)
+// Overlapping events are split into narrow side-by-side columns (like Google Calendar)
 function layoutDay(list) {
   const items = list
     .map(e => {
@@ -64,7 +64,7 @@ export function renderGrid(byDate) {
   const days = gridDays(),
     todayS = ymd(new Date()),
     g = $('#calGrid');
-  const keep = g.querySelector('.tg-scroll')?.scrollTop; // giữ vị trí cuộn khi chuyển tuần / vẽ lại
+  const keep = g.querySelector('.tg-scroll')?.scrollTop; // keep the scroll position when changing week / re-rendering
   let head = '',
     allDay = '',
     cols = '',
@@ -102,7 +102,7 @@ export function renderGrid(byDate) {
   const inRange = days.some(d => ymd(d) === todayS);
   g.querySelector('.tg-scroll').scrollTop = keep ?? (Math.max(0, inRange ? nowMin() - 90 : (firstMin ?? 480) - 30) * HOUR) / 60;
 }
-// Vạch "bây giờ" trong lưới giờ (gọi mỗi phút)
+// "Now" line in the time grid (called every minute)
 export function updateNowLine() {
   const now = $('#calGrid .tg-now');
   if (now) now.style.top = (nowMin() * HOUR) / 60 + 'px';

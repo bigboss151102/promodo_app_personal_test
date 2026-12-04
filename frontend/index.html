@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-  // Áp dụng giao diện tối sớm để tránh nháy trắng khi tải trang
+  // Apply dark theme early to avoid a white flash on page load
   try { if (JSON.parse(localStorage.getItem('settings') || '{}').theme === 'dark') document.documentElement.dataset.base = 'dark'; } catch {}
 </script>
 </head>
@@ -26,7 +26,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- Popup: mỗi component tự gắn HTML của mình vào đây -->
+<!-- Popups: each component mounts its own HTML here -->
 <div data-slot="add-event-modal"></div>
 <div data-slot="task-modal"></div>
 <div data-slot="settings-modal"></div>

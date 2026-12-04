@@ -1,5 +1,5 @@
-/* Bảng chọn ngày giờ theo giao diện app (flatpickr). Trên điện thoại flatpickr tự dùng bảng chọn có sẵn của máy.
-   Giá trị thật vẫn nằm trong ô gốc: "YYYY-MM-DDTHH:MM" (datetime) hoặc "YYYY-MM-DD" (date). */
+/* Date/time picker styled to match the app (flatpickr). On phones flatpickr falls back to the device's native picker.
+   The real value still lives in the original input: "YYYY-MM-DDTHH:MM" (datetime) or "YYYY-MM-DD" (date). */
 import flatpickr from 'flatpickr';
 import { Vietnamese } from 'flatpickr/dist/esm/l10n/vn.js';
 import { settings } from '../data/settings.repo.js';
@@ -12,7 +12,7 @@ const PICK = {
 export function picker(el, mode, value = '') {
   el._flatpickr?.destroy();
   el.type = PICK[mode].type;
-  el.defaultValue = el.value = value; // flatpickr đổi ô gốc thành type=hidden, ô ẩn lấy giá trị từ thuộc tính value
+  el.defaultValue = el.value = value; // flatpickr turns the original input into type=hidden, which reads its value from the value attribute
   const en = settings.lang === 'en';
   flatpickr(el, {
     locale: { ...(en ? flatpickr.l10ns.default : Vietnamese), firstDayOfWeek: settings.weekStart },

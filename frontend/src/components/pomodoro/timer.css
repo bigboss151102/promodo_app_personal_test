@@ -1,4 +1,4 @@
-/* Pomodoro: chọn chế độ, vòng tròn đồng hồ, vạch phiên, nút Bắt đầu */
+/* Pomodoro: mode selector, timer ring, session ticks, Start button */
 .pomo {
   text-align: center;
   --mode: var(--accent);
@@ -88,7 +88,7 @@
   display: inline-block;
   max-width: 200px;
 }
-/* Vạch phiên trong vòng tròn: mỗi vạch là một phiên Tập trung tới lần Nghỉ dài, xong thì tô màu */
+/* Session ticks in the ring: one tick per Focus session until the Long Break, filled when done */
 .pips {
   display: flex;
   gap: 3.4cqi;

@@ -12,42 +12,42 @@ describe('date', () => {
     expect(ymd(addDays(toDate('2026-12-31'), 1))).toBe('2027-01-01');
     expect(dm('2026-03-07')).toBe('07/03');
   });
-  it('phút ⇄ HH:MM', () => {
+  it('minutes ⇄ HH:MM', () => {
     expect(toMin('09:30')).toBe(570);
     expect(fromMin(570)).toBe('09:30');
   });
 });
 
 describe('event-time', () => {
-  it('sự kiện có giờ mà không có giờ kết thúc thì tính 1 tiếng', () => {
+  it('a timed event with no end time counts as 1 hour', () => {
     expect(evEnd({ time: '09:00' })).toBe(600);
     expect(timeRange({ time: '09:00' })).toBe('09:00–10:00');
     expect(timeRange({ time: '09:00', end: '10:30' })).toBe('09:00–10:30');
   });
-  it('sự kiện nhiều ngày', () => {
+  it('multi-day events', () => {
     const e = { date: '2026-12-30', endDate: '2027-01-02' };
     expect(isMulti(e)).toBe(true);
     expect(evDays(e)).toEqual(['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
     expect(evDays({ date: '2026-12-30' })).toEqual(['2026-12-30']);
   });
-  it('sắp xếp: sắp tới trước, đã qua sau', () => {
+  it('sort: upcoming first, past last', () => {
     const list = [
-      { name: 'qua', date: '2000-01-01' },
-      { name: 'xa', date: '2999-01-02' },
-      { name: 'gần', date: '2999-01-01' },
+      { name: 'past', date: '2000-01-01' },
+      { name: 'later', date: '2999-01-02' },
+      { name: 'soon', date: '2999-01-01' },
     ];
-    expect(sortEvents(list).map(e => e.name)).toEqual(['gần', 'xa', 'qua']);
+    expect(sortEvents(list).map(e => e.name)).toEqual(['soon', 'later', 'past']);
     expect([{ time: '10:00' }, {}, { time: '08:00' }].sort(byTime).map(e => e.time)).toEqual([undefined, '08:00', '10:00']);
   });
 });
 
 describe('youtube', () => {
-  it('đọc được các dạng link', () => {
+  it('parses the supported link formats', () => {
     expect(parseYT('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toEqual({ videoId: 'dQw4w9WgXcQ' });
     expect(parseYT('https://youtu.be/dQw4w9WgXcQ?t=10')).toEqual({ videoId: 'dQw4w9WgXcQ' });
     expect(parseYT('https://www.youtube.com/shorts/dQw4w9WgXcQ')).toEqual({ videoId: 'dQw4w9WgXcQ' });
     expect(parseYT('https://www.youtube.com/playlist?list=PL123')).toEqual({ list: 'PL123' });
-    expect(parseYT('không phải link')).toBeNull();
+    expect(parseYT('not a link')).toBeNull();
     expect(parseYT('')).toBeNull();
   });
   it('fmtDur', () => {
@@ -56,12 +56,12 @@ describe('youtube', () => {
   });
 });
 
-describe('khác', () => {
+describe('misc', () => {
   it('clampInt', () => {
     expect(clampInt('7', 1, 5, 3)).toBe(5);
     expect(clampInt('abc', 1, 5, 3)).toBe(3);
   });
-  it('sameId so được mã số cũ với mã chữ', () => {
+  it('sameId compares old numeric IDs with string IDs', () => {
     expect(sameId(12, '12')).toBe(true);
     expect(sameId(null, 'null')).toBe(false);
   });

@@ -1,4 +1,4 @@
-/* Thông báo nhỏ (toast) ở cuối màn hình */
+/* Small notification (toast) at the bottom of the screen */
 .toast {
   position: fixed;
   left: 50%;

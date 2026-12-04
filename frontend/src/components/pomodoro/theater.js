@@ -1,4 +1,4 @@
-/* Xem lớn: video 2/3 màn hình, đồng hồ 1/3 */
+/* Theater mode: video takes 2/3 of the screen, timer 1/3 */
 import { $ } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
@@ -17,12 +17,12 @@ export function applyTheater() {
   b.innerHTML = (theater ? ICON_MIN : ICON_MAX) + ` <span>${t(theater ? 'theaterOff' : 'theaterOn')}</span>`;
   fitPlayer();
 }
-// Đo chỗ trống từ mép trên video tới đáy màn hình để video không bị tràn khi Xem lớn
+// Measure the space from the top of the video to the bottom of the screen so the video does not overflow in Theater mode
 export function fitPlayer() {
   const panel = $('#panel-pomo');
   if (!document.body.classList.contains('theater') || innerWidth <= 900) return panel.style.removeProperty('--fit-h');
   const top = $('.player').getBoundingClientRect().top + scrollY;
-  panel.style.setProperty('--fit-h', Math.max(200, innerHeight - top - 60) + 'px'); // 60 = dòng trạng thái + lề dưới thẻ
+  panel.style.setProperty('--fit-h', Math.max(200, innerHeight - top - 60) + 'px'); // 60 = status line + card bottom padding
 }
 export function setTheater(on) {
   theater = on;

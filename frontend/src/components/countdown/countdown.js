@@ -1,4 +1,4 @@
-/* Đếm ngược: khung lớn (sự kiện đang chọn) + danh sách sự kiện */
+/* Countdown: large card (selected event) + event list */
 import html from './countdown.html?raw';
 import { $, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -13,7 +13,7 @@ import { whenParts, partHTML, status } from '../events/format.js';
 import { deleteEvent } from '../events/actions.js';
 import { openAdd } from './add-event-modal.js';
 
-// Sự kiện hiện ở khung lớn: sự kiện đang chọn, không có thì sự kiện gần nhất
+// Event shown in the large card: the selected event, or the nearest one if none is selected
 const heroEvent = () => {
   const list = sortEvents(allEvents());
   return list.find(e => sameId(e.id, activeEventId())) || list[0];

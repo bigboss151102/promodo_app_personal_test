@@ -1,4 +1,4 @@
-/* Hình nền: ảnh có sẵn (Unsplash) hoặc ảnh tải lên, độ tối nền và độ trong của khung */
+/* Wallpaper: preset images (Unsplash) or an uploaded image, background dimming and panel transparency */
 import { $, esc } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
@@ -7,8 +7,8 @@ import { t } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
 
 const BG_PRESETS = [
-  // ảnh Unsplash (miễn phí)
-  // Đêm & cực quang
+  // Unsplash images (free)
+  // Night & aurora
   { key: 'bgAurora', id: '1483347756197-71ef80e95f73' },
   { key: 'bgArctic', id: '1531366936337-7c912a4589a7' },
   { key: 'bgPeaks', id: '1519681393784-d120267933ba' },
@@ -17,7 +17,7 @@ const BG_PRESETS = [
   { key: 'bgPurple', id: '1419242902214-272b3f66ee7a' },
   { key: 'bgLoneTree', id: '1494500764479-0c8f2919a3d8' },
   { key: 'bgIceland', id: '1511300636408-a63a89df3482' },
-  // Không gian
+  // Space
   { key: 'bgNebula', id: '1462331940025-496dfbfc7564' },
   { key: 'bgOrion', id: '1504333638930-c8787321eee0' },
   { key: 'bgAndromeda', id: '1543722530-d2c3201371e7' },
@@ -25,7 +25,7 @@ const BG_PRESETS = [
   { key: 'bgMilky', id: '1464802686167-b939a6910659' },
   { key: 'bgEarthNight', id: '1451187580459-43490279c0fa' },
   { key: 'bgOrbit', id: '1446776811953-b23d57bd21aa' },
-  // Phong cảnh
+  // Landscape
   { key: 'bgFogForest', id: '1418065460487-3e41a6c84dc5' },
   { key: 'bgCloudPeak', id: '1505765050516-f72dcac9c60e' },
   { key: 'bgLake', id: '1501785888041-af3ef285b470' },
@@ -34,7 +34,7 @@ const bgUrl = (p, w) => `https://images.unsplash.com/photo-${p.id}?auto=format&f
 const ICON_NONE = '<i class="bi bi-slash-circle ic" aria-hidden="true"></i>';
 export function applyBg() {
   const p = BG_PRESETS.find(x => x.key === settings.wallpaper);
-  const w = Math.min(2560, Math.ceil((screen.width * (devicePixelRatio || 1)) / 640) * 640); // ảnh vừa đủ nét cho màn hình
+  const w = Math.min(2560, Math.ceil((screen.width * (devicePixelRatio || 1)) / 640) * 640); // image just sharp enough for the screen
   const src = settings.wallpaper === 'upload' ? store.get('bgImage', null) : p ? bgUrl(p, w) : null;
   document.body.classList.toggle('has-bg', !!src);
   $('#bgLayer').style.backgroundImage = src ? `url("${src}")` : 'none';
@@ -56,7 +56,7 @@ function renderBgGrid() {
     (mine ? opt('upload', t('bgMine'), `background-image:url('${mine}')`) : '');
   $('#bgAdjust').hidden = settings.wallpaper === 'none';
 }
-// Ảnh tải lên được thu nhỏ (cạnh dài tối đa 2400px, JPEG) để vừa bộ nhớ trình duyệt
+// Uploaded images are downscaled (long side up to 2400px, JPEG) to fit in browser storage
 async function setBgFile(file) {
   if (!file?.type.startsWith('image/')) return toast(t('bgBadFile'), 'warn');
   const src = URL.createObjectURL(file);

@@ -1,4 +1,4 @@
-/* Lịch: kéo thả sự kiện (chuột: kéo luôn · cảm ứng: nhấn giữ rồi kéo), kéo cạnh dưới để đổi giờ kết thúc */
+/* Calendar: drag and drop events (mouse: drag right away · touch: long-press, then drag); drag the bottom edge to change the end time */
 import { $, $$, esc } from '../../core/dom.js';
 import { findEvent, updateEvent } from '../../data/events.repo.js';
 import { ymd, toDate, addDays, fromMin } from '../../lib/date.js';
@@ -14,7 +14,7 @@ let drag = null,
 const snap = m => Math.round(m / SNAP) * SNAP;
 export const isDragging = () => !!drag;
 export const cancelDrag = () => endDrag();
-// Ngay sau khi thả: bỏ qua cú click (để không mở popup / chọn ngày ngoài ý muốn)
+// Right after a drop: ignore the click (so it does not open a popup / select a day by accident)
 export const justDropped = () => dragJustEnded;
 
 function startDrag() {
@@ -52,7 +52,7 @@ function moveDrag() {
   const { ev, x, y } = drag;
   $$('#calGrid .drop').forEach(c => c.classList.remove('drop'));
   if (drag.resize) {
-    // Kéo cạnh dưới: đổi giờ kết thúc
+    // Dragging the bottom edge: change the end time
     const col = drag.el.parentElement,
       st = evStart(ev);
     const en = Math.min(1440, Math.max(st + SNAP, snap(((y - col.getBoundingClientRect().top) * 60) / HOUR)));
@@ -63,13 +63,13 @@ function moveDrag() {
     const col = hit?.closest('#calGrid .tg-col'),
       cell = hit?.closest('#calGrid .day, #calGrid .tg-ad');
     if (col) {
-      // Thả vào lưới giờ: đổi ngày + giờ, giữ nguyên thời lượng
+      // Dropped on the time grid: change date + time, keep the duration
       const dur = ev.time && !isMulti(ev) ? evEnd(ev) - evStart(ev) : 60;
       const st = Math.min(1440 - dur, Math.max(0, snap(((y - col.getBoundingClientRect().top) * 60) / HOUR - drag.grab)));
       drag.target = { date: col.dataset.date, time: fromMin(st), end: ev.time && ev.end ? fromMin(st + dur) : null };
       showPreview(col, st, st + dur);
     } else {
-      // Thả vào ô ngày (Tháng) giữ nguyên giờ · thả vào hàng "Cả ngày" thì bỏ giờ
+      // Dropped on a day cell (Month view): keep the time · dropped on the "All day" row: drop the time
       showPreview(null);
       const allDay = cell?.classList.contains('tg-ad');
       drag.target = cell ? { date: cell.dataset.date, time: allDay ? null : ev.time, end: allDay ? null : ev.end } : null;
@@ -78,7 +78,7 @@ function moveDrag() {
     drag.ghost.hidden = !!col;
     drag.ghost.style.transform = `translate(${x + 12}px, ${y + 14}px)`;
   }
-  // Tự cuộn lưới giờ khi kéo sát mép trên / dưới
+  // Auto-scroll the time grid when dragging near the top / bottom edge
   const sc = $('#calGrid .tg-scroll');
   autoScroll = 0;
   if (sc) {
@@ -109,20 +109,20 @@ function endDrag(commit) {
   autoScroll = 0;
   if (!active) return;
   dragJustEnded = true;
-  setTimeout(() => (dragJustEnded = false), 300); // bỏ qua cú click ngay sau khi thả
+  setTimeout(() => (dragJustEnded = false), 300); // ignore the click right after a drop
   if (commit && target) moveEvent(ev, target, dragFrom);
 }
-// Dời sự kiện tới ngày/giờ mới (from = ngày của ô đang nắm, dùng cho sự kiện nhiều ngày)
+// Move an event to a new date/time (from = date of the grabbed cell, used for multi-day events)
 function moveEvent(ev, { date, time, end }, from) {
   let endDate = null;
   if (isMulti(ev) && !ev.time) {
-    // Sự kiện cả ngày kéo dài nhiều ngày: dời cả khối theo số ngày đã kéo
+    // Multi-day all-day event: shift the whole block by the number of days dragged
     const shift = Math.round((toDate(date) - toDate(from)) / 864e5);
     date = ymd(addDays(toDate(ev.date), shift));
     endDate = ymd(addDays(toDate(ev.endDate), shift));
     time = end = null;
   } else if (isMulti(ev)) {
-    // Sự kiện nhiều ngày: dời cả khối theo số ngày đã kéo, giữ nguyên tổng thời lượng
+    // Multi-day event: shift the whole block by the number of days dragged, keeping the total duration
     const dur = evEndDT(ev) - eventTime(ev),
       shift = Math.round((toDate(date) - toDate(from)) / 864e5);
     const ns = addDays(toDate(ev.date), shift),
@@ -158,11 +158,11 @@ export function initDragDrop() {
       target: null,
       resize: !!e.target.closest('.tg-rz'),
       touch: e.pointerType === 'touch',
-      grab: el.classList.contains('tg-ev') ? ((e.clientY - el.getBoundingClientRect().top) * 60) / HOUR : 0, // chỗ nắm trong khối (phút)
+      grab: el.classList.contains('tg-ev') ? ((e.clientY - el.getBoundingClientRect().top) * 60) / HOUR : 0, // grab point within the block (minutes)
       from: el.closest('[data-date]').dataset.date,
-    }; // ngày của ô đang nắm (sự kiện nhiều ngày nằm ở nhiều ô)
+    }; // date of the grabbed cell (a multi-day event spans several cells)
     if (drag.touch) drag.timer = setTimeout(startDrag, 380);
-    else e.preventDefault(); // không bôi đen chữ khi kéo
+    else e.preventDefault(); // prevent text selection while dragging
   });
   document.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.pid) return;
@@ -170,7 +170,7 @@ export function initDragDrop() {
     drag.y = e.clientY;
     if (drag.active) return moveDrag();
     if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < (drag.touch ? 8 : 4)) return;
-    if (drag.touch) return endDrag(); // vuốt trước khi giữ đủ lâu = cuộn trang
+    if (drag.touch) return endDrag(); // swiping before the long-press completes = page scroll
     startDrag();
   });
   document.addEventListener('pointerup', e => {

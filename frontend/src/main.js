@@ -1,4 +1,4 @@
-/* Khởi động app: tải dữ liệu → gắn HTML của các component → gắn sự kiện → vẽ lần đầu */
+/* App startup: load data → mount component HTML → bind event handlers → first render */
 import './styles/index.css';
 import { on, emit } from './core/bus.js';
 import { store } from './core/storage.js';
@@ -26,14 +26,14 @@ import { initBackup } from './components/settings/backup.js';
 import { initShortcuts } from './components/shortcuts/shortcuts.js';
 
 async function start() {
-  // 1. Dữ liệu (cài đặt trước, vì tên sự kiện mặc định cần biết ngôn ngữ)
+  // 1. Data (settings first, since default event names depend on the language)
   await loadSettings();
   await Promise.all([loadEvents(), loadTasks()]);
 
-  // 2. HTML: mỗi component gắn template của mình vào <div data-slot="…"> trong index.html
+  // 2. HTML: each component mounts its template into a <div data-slot="…"> in index.html
   mountHeader();
   mountTabs();
-  mountPomodoro(); // có slot cho Công việc và Video bên trong
+  mountPomodoro(); // contains the slots for Tasks and Video
   mountTasks();
   mountMusic();
   mountCountdown();
@@ -41,7 +41,7 @@ async function start() {
   mountAddEvent();
   mountSettings();
 
-  // 3. Gắn sự kiện
+  // 3. Bind event handlers
   initForms();
   initPomoState();
   initHeader();
@@ -58,13 +58,13 @@ async function start() {
   initWallpaper();
   initBackup();
   initShortcuts();
-  // Cài đặt ảnh hưởng tới cách hiện sự kiện / nhắc lịch
+  // Settings that affect how events are shown / reminders
   on('settings:changed', key => {
     if (key === 'weekStart' || key === 'showLunar' || key === 'showHolidays') emit('events:changed');
     if (key === 'eventRemind') checkReminders();
   });
 
-  // 4. Vẽ lần đầu
+  // 4. First render
   applyTheme();
   applyBg();
   setMode(0);
@@ -85,7 +85,7 @@ async function start() {
       renderToday();
       renderCal();
     }
-    renderList(); // cập nhật "Còn X giờ Y phút" cho sự kiện hôm nay
+    renderList(); // refresh the "X hours Y minutes left" text for today's events
     updateNowLine();
   }, 60000);
 }

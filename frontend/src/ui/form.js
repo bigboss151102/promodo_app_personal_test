@@ -1,4 +1,4 @@
-/* Báo lỗi ngay dưới ô nhập (form dùng novalidate để tắt bong bóng mặc định của trình duyệt) */
+/* Show errors right below the input (forms use novalidate to disable the browser's default bubbles) */
 import { esc } from '../core/dom.js';
 import { t } from '../i18n/i18n.js';
 
@@ -12,13 +12,13 @@ export function clearErrors(form) {
   });
   form.classList.remove('has-err');
 }
-// Ô dùng bảng chọn ngày giờ: ô người dùng nhìn thấy là altInput (máy tính) hoặc mobileInput (điện thoại)
+// For date/time picker inputs, the one the user sees is altInput (desktop) or mobileInput (phone)
 const shownInput = input => input._flatpickr?.altInput || input._flatpickr?.mobileInput || input;
 export function fieldError(input, key) {
   const form = input.form,
     vis = shownInput(input);
   clearErrors(form);
-  void vis.offsetWidth; // chạy lại hiệu ứng rung nếu bấm lại
+  void vis.offsetWidth; // restart the shake animation on repeated submits
   vis.classList.add('invalid');
   vis.setAttribute('aria-invalid', 'true');
   vis.setAttribute('aria-describedby', input.id + 'Err');
@@ -28,7 +28,7 @@ export function fieldError(input, key) {
   form.classList.add('has-err');
   vis.focus();
 }
-// Trả về true nếu mọi ô hợp lệ; checks = [[ô, khoá thông báo lỗi], …]
+// Returns true if every input is valid; checks = [[input, error message key], …]
 export const validate = checks => {
   for (const [input, key] of checks)
     if (!input.value.trim()) {
@@ -38,7 +38,7 @@ export const validate = checks => {
   return true;
 };
 
-// Gõ lại vào ô đang báo lỗi thì ẩn lỗi
+// Typing into an input that shows an error hides the error
 export function initForms() {
   document.addEventListener('input', e => {
     if (e.target.classList?.contains('invalid') && e.target.form) clearErrors(e.target.form);

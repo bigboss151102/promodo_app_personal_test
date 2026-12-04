@@ -1,4 +1,4 @@
-// Đọc link YouTube: video (watch, youtu.be, embed, shorts, live) hoặc playlist
+// Parse a YouTube link: video (watch, youtu.be, embed, shorts, live) or playlist
 export const parseYT = raw => {
   const url = (raw || '').trim();
   if (!url) return null;
@@ -15,11 +15,11 @@ export const parseYT = raw => {
     if (id && /^[\w-]{11}$/.test(id)) return { videoId: id };
     if (list) return { list };
   } catch {
-    /* không phải URL */
+    /* not a URL */
   }
   return null;
 };
-// Số giây → "m:ss" hoặc "h:mm:ss"
+// Seconds → "m:ss" or "h:mm:ss"
 export const fmtDur = s => {
   const p = n => String(n).padStart(2, '0'),
     h = Math.floor(s / 3600),

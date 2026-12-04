@@ -1,7 +1,7 @@
-/* Sự kiện (dùng chung cho Đếm ngược & Lịch) và sự kiện đang chọn ở Đếm ngược.
-   Đọc: allEvents(), findEvent(), activeEventId() — luôn có ngay vì dữ liệu được giữ trong bộ nhớ.
-   Ghi: addEvent / updateEvent / removeEvent / setActiveEvent — giao diện cập nhật ngay (phát 'events:changed'),
-   phần lưu chạy nền qua src/data/source.js. */
+/* Events (shared by Countdown & Calendar) and the event selected in Countdown.
+   Read: allEvents(), findEvent(), activeEventId() — always available immediately since data is kept in memory.
+   Write: addEvent / updateEvent / removeEvent / setActiveEvent — the UI updates immediately (emits 'events:changed'),
+   while saving runs in the background via src/data/source.js. */
 import { source, persist } from './source.js';
 import { emit } from '../core/bus.js';
 import { newId, sameId, nowISO } from '../lib/id.js';
@@ -19,7 +19,7 @@ const changed = () => {
   emit('events:changed');
 };
 
-// Một bản trước đã đổi emoji sự kiện thành tên icon (vd. "tree"): đổi lại thành emoji
+// An earlier version replaced event emojis with icon names (e.g. "tree"): convert them back to emojis
 const ICON_TO_EMOJI = {
   balloon: '🎉',
   cake2: '🎂',
@@ -48,7 +48,7 @@ const ICON_TO_EMOJI = {
 };
 const isIconName = v => /^[a-z0-9-]+$/.test(v || '');
 
-// Lần đầu mở app: có sẵn Giáng sinh, Năm mới, Tết sắp tới
+// First launch: preload Christmas, New Year and the upcoming Tet
 function defaultEvents() {
   const thisYear = new Date().getFullYear();
   const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
@@ -61,7 +61,7 @@ function defaultEvents() {
 
 export async function loadEvents() {
   events = (await source.read('countdownEvents', null)) || defaultEvents();
-  // Chuyển các việc từ tab "Ưu tiên" cũ thành sự kiện
+  // Convert items from the old "Priorities" tab into events
   const oldTasks = await source.read('tasks', null);
   if (oldTasks) {
     oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: '📌', name: x.title, date: x.due || ymd(new Date()) }));
@@ -90,7 +90,7 @@ export function addEvent(fields) {
   changed();
   return e;
 }
-// patch: các trường cần đổi; giá trị null/undefined = xoá trường đó
+// patch: fields to change; a null/undefined value deletes that field
 export function updateEvent(id, patch) {
   const e = findEvent(id);
   if (!e) return;

@@ -1,4 +1,4 @@
-/* Màu sắc & biến giao diện (sáng / tối). Theme tuỳ chỉnh ghi đè các biến này bằng JS. */
+/* Colors & UI variables (light / dark). Custom themes override these variables via JS. */
 :root {
   --bg: #fbf7f2;
   --card: #ffffff;
@@ -18,7 +18,7 @@
   --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--card));
   --radius: 22px;
   --card-o: var(--card);
-  --soft-o: var(--soft); /* màu gốc (đục) để làm hiệu ứng kính khi có hình nền */
+  --soft-o: var(--soft); /* original (opaque) color, used for the glass effect when a background image is set */
   color-scheme: light;
 }
 html[data-base='dark'] {

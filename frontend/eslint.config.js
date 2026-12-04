@@ -9,7 +9,7 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: { ...globals.browser, YT: 'readonly' }, // YT: thư viện YouTube IFrame API (tải lúc chạy)
+      globals: { ...globals.browser, YT: 'readonly' }, // YT: YouTube IFrame API library (loaded at runtime)
     },
     rules: {
       'no-empty': ['error', { allowEmptyCatch: true }],

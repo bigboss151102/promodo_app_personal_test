@@ -1,4 +1,4 @@
-/* Giao diện: Sáng / Tối / Tuỳ chỉnh (chủ đề có sẵn hoặc tự chọn màu) */
+/* Appearance: Light / Dark / Custom (preset themes or picked colors) */
 import { $ } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { settings, saveSettings } from '../../data/settings.repo.js';
@@ -33,7 +33,7 @@ const luminance = h => {
 };
 const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent'];
 
-// Theme tuỳ chỉnh: tính các màu còn lại từ màu nền + màu nhấn
+// Custom theme: derive the remaining colors from the background + accent colors
 export function applyTheme() {
   const root = document.documentElement,
     st = root.style;

@@ -1,15 +1,15 @@
-/* Âm thanh: chuông hết giờ, tiếng tích tắc (Web Audio, không cần file) */
+/* Sound: time-up bell and ticking (Web Audio, no audio files needed) */
 import { settings } from '../data/settings.repo.js';
 
 let actx = null,
   noiseBuf = null;
-// Gọi khi người dùng bấm (vd. Bắt đầu) để trình duyệt cho phép phát âm thanh lúc hết giờ
+// Call on a user click (e.g. Start) so the browser allows playing sound when time is up
 export const audioCtx = () => {
   try {
     actx ||= new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
   } catch {
-    /* trình duyệt không hỗ trợ */
+    /* browser not supported */
   }
   return actx;
 };
@@ -26,7 +26,7 @@ function tone(ctx, out, t0, freq, amp, decay, type = 'sine') {
   o.start(t0);
   o.stop(t0 + decay + 0.05);
 }
-// Mỗi kiểu chuông: [độ dài 1 lần reo (giây), hàm phát]
+// Each bell type: [length of one ring (seconds), play function]
 const BELLS = {
   bell: [
     1.2,
@@ -72,7 +72,7 @@ export function tick() {
     f = ctx.createBiquadFilter(),
     g = ctx.createGain();
   src.buffer = noiseBuf;
-  tickAlt = !tickAlt; // xen kẽ 2 tần số cho giống tiếng tích tắc
+  tickAlt = !tickAlt; // alternate between 2 frequencies to sound like tick-tock
   f.type = 'bandpass';
   f.frequency.value = tickAlt ? 3200 : 2500;
   f.Q.value = 4;

@@ -1,34 +1,34 @@
 # Pomodoro
 
-App tập trung kiểu Pomodoro: hẹn giờ kèm video YouTube, danh sách công việc, đếm ngược sự kiện và lịch (âm lịch, ngày lễ Việt Nam).
+A Pomodoro-style focus app: a timer with YouTube video, a task list, event countdowns and a calendar (lunar calendar, Vietnamese holidays).
 
 ```
 promodo_app/
-├─ frontend/    app web (Vite + JavaScript thuần) — xem frontend/README.md
-├─ backend/     backend Python (chưa làm) — xem backend/README.md
-└─ vercel.json  Vercel build thư mục frontend/
+├─ frontend/    web app (Vite + plain JavaScript) — see frontend/README.md
+├─ backend/     Python backend (not built yet) — see backend/README.md
+└─ vercel.json  Vercel builds the frontend/ folder
 ```
 
-## Chạy ở máy
+## Run locally
 
-Cần Node.js 20 trở lên.
+Requires Node.js 20 or later.
 
 ```bash
 cd frontend
 npm install
-npm run dev        # mở http://localhost:5173
+npm run dev        # opens http://localhost:5173
 ```
 
-Các lệnh khác (chạy trong `frontend/`):
+Other commands (run inside `frontend/`):
 
-| Lệnh | Việc |
+| Command | What it does |
 |---|---|
-| `npm run build` | build ra `frontend/dist/` |
-| `npm run preview` | chạy thử bản build |
-| `npm test` | chạy test (Vitest) |
-| `npm run lint` | kiểm tra code (ESLint) |
-| `npm run format` | định dạng code (Prettier) |
+| `npm run build` | build to `frontend/dist/` |
+| `npm run preview` | preview the build |
+| `npm test` | run tests (Vitest) |
+| `npm run lint` | lint the code (ESLint) |
+| `npm run format` | format the code (Prettier) |
 
 ## Deploy
 
-Vercel tự build khi push lên nhánh `master`. `vercel.json` ở thư mục gốc chỉ cho Vercel cài và build trong `frontend/`, rồi đăng thư mục `frontend/dist`.
+Vercel builds automatically on push to the `master` branch. The root `vercel.json` tells Vercel to install and build inside `frontend/`, then publish `frontend/dist`.

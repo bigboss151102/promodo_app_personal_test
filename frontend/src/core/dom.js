@@ -1,14 +1,14 @@
-// Tiện ích DOM dùng chung
+// Shared DOM helpers
 export const $ = s => document.querySelector(s);
 export const $$ = s => [...document.querySelectorAll(s)];
 
-// Thoát ký tự HTML trước khi chèn chữ người dùng nhập vào innerHTML
+// Escape HTML characters before inserting user-entered text into innerHTML
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-// Gắn template HTML của một component vào chỗ <div data-slot="tên"> (thay thế luôn thẻ giữ chỗ)
+// Mount a component's HTML template at <div data-slot="name"> (replacing the placeholder element itself)
 export function mount(slot, html) {
   const el = document.querySelector(`[data-slot="${slot}"]`);
-  if (!el) throw new Error(`Không tìm thấy slot "${slot}"`);
+  if (!el) throw new Error(`Slot "${slot}" not found`);
   const tpl = document.createElement('template');
   tpl.innerHTML = html.trim();
   el.replaceWith(tpl.content);

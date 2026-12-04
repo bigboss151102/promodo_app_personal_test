@@ -1,4 +1,4 @@
-// Lưu dữ liệu trong localStorage của trình duyệt (cách đang dùng hiện tại)
+// Stores data in the browser's localStorage (the current approach)
 import { store } from '../../core/storage.js';
 
 export const localAdapter = {

@@ -1,4 +1,4 @@
-/* Lịch: đầu trang, Tháng, Năm, Tuần/Ngày (lưới giờ), kéo thả, chi tiết ngày */
+/* Calendar: header, Month, Year, Week/Day (time grid), drag and drop, day details */
 .cal-head {
   display: flex;
   align-items: center;
@@ -34,7 +34,7 @@
   line-height: 1.5;
 }
 
-/* Xem theo Tuần / Ngày: lưới giờ */
+/* Week / Day view: time grid */
 .tg {
   --hour: 48px;
   --gut: 52px;
@@ -256,7 +256,7 @@
   background: var(--p1);
 }
 
-/* Kéo thả sự kiện */
+/* Event drag and drop */
 .ev[data-eid] {
   cursor: grab;
   user-select: none;
@@ -433,7 +433,7 @@ body.cal-resizing * {
   outline: 2.5px solid var(--accent);
   outline-offset: 1px;
 }
-/* Chế độ Năm: 12 tháng thu nhỏ */
+/* Year view: 12 mini months */
 .cal-year {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

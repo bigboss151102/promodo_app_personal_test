@@ -1,4 +1,4 @@
-/* Thao tác với sự kiện kèm thông báo cho người dùng (dùng chung cho Đếm ngược & Lịch) */
+/* Event actions with user notifications (shared by Countdown & Calendar) */
 import { addEvent, removeEvent, findEvent, setActiveEvent } from '../../data/events.repo.js';
 import { t } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
@@ -19,7 +19,7 @@ export function deleteEvent(id) {
   removeEvent(id);
   toast(t('deleted'));
 }
-// Mở sự kiện trong tab Đếm ngược
+// Open an event in the Countdown tab
 export function showInCountdown(id) {
   setActiveEvent(id);
   showTab('count');
