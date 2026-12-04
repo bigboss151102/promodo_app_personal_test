@@ -513,6 +513,11 @@
   .evs{display:flex;flex-direction:column;gap:3px;min-width:0}
   .ev{display:block;font-size:11px;font-weight:600;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     background:color-mix(in srgb, var(--pc) 15%, var(--card));color:var(--pc);border-left:3px solid var(--pc)}
+  .ev.hol{background:var(--soft);color:var(--text);border-left-color:color-mix(in srgb, var(--muted) 45%, transparent);cursor:inherit}
+  .ev.hol.off{background:color-mix(in srgb, var(--p1) 12%, var(--card));color:var(--p1);border-left-color:var(--p1)}
+  .day.off .sd,.yd.off,.tg-dh.off,.tg-dh.off b{color:var(--p1)}
+  .day.is-today .ev.hol{background:rgba(255,255,255,.22);color:#fff;border-left-color:#fff}
+  .day.is-today.off .sd,.tg-dh.is-today.off b{color:#fff}
   .more{font-size:10.5px;color:var(--muted);font-weight:600;padding-left:2px}
   .day.is-today{background:linear-gradient(150deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent));border-color:transparent;color:#fff;
     box-shadow:0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent)}
@@ -551,6 +556,10 @@
   .dd-item .tm.all{color:var(--muted);font-weight:600}
   .dd-item .n{flex:1 1 120px;font-weight:600;min-width:0;cursor:pointer;overflow-wrap:anywhere}
   .dd-item .n:hover{color:var(--accent)}
+  .dd-item.hol{border-left-color:color-mix(in srgb, var(--muted) 45%, transparent)}
+  .dd-item.hol .n{cursor:default;color:var(--text)}
+  .dd-item.hol.off{border-left-color:var(--p1)}
+  .dd-item.hol.off .tm{color:var(--p1)}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;display:flex;align-items:center;gap:10px;
@@ -963,6 +972,7 @@
             <select class="mini" data-set="weekStart" data-num><option value="1" data-i18n="monday"></option><option value="0" data-i18n="sunday"></option></select>
           </label>
           <label class="sw-row"><span data-i18n="showLunar"></span><input type="checkbox" class="switch" data-set="showLunar"></label>
+          <label class="sw-row"><span data-i18n="showHolidays"></span><input type="checkbox" class="switch" data-set="showHolidays"></label>
         </div>
 
         <!-- Chung -->
@@ -1268,6 +1278,8 @@
     weekStart: ['Tuần bắt đầu từ', 'Week starts on'],
     monday: ['Thứ 2', 'Monday'], sunday: ['Chủ nhật', 'Sunday'],
     showLunar: ['Hiện ngày âm lịch', 'Show lunar dates'],
+    showHolidays: ['Hiện ngày lễ Việt Nam', 'Show Vietnamese holidays'],
+    holiday: ['Ngày lễ', 'Holiday'], dayOff: ['Nghỉ lễ', 'Day off'],
 
     langSub: ['Ngôn ngữ', 'Language'],
     dataSub: ['Dữ liệu', 'Data'],
@@ -1312,6 +1324,7 @@
     defaultTab: 'last',
     weekStart: 1,                       // 1 = Thứ 2, 0 = Chủ nhật
     showLunar: true,
+    showHolidays: true,
     wallpaper: 'none',                  // hình nền: 'none' | khoá ảnh có sẵn | 'upload'
     bgDim: 30, panelClear: 55,          // % làm tối nền · % trong suốt của khung
   };
@@ -1415,6 +1428,57 @@
   const CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
   const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
   const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
+
+  /* ---------- Ngày lễ Việt Nam: luôn hiện sẵn trên Lịch, không cần tạo sự kiện ----------
+     'ngày/tháng': [emoji, tên tiếng Việt, tên tiếng Anh, 1 = ngày nghỉ lễ, tên khác (để không trùng với sự kiện cùng tên)] */
+  const SOLAR_HOLIDAYS = {
+    '1/1': ['🎉', 'Tết Dương lịch', "New Year's Day", 1, ['Năm mới', 'New Year']],
+    '14/2': ['💝', 'Lễ Tình nhân', "Valentine's Day"],
+    '8/3': ['💐', 'Quốc tế Phụ nữ', "International Women's Day"],
+    '30/4': ['🕊️', 'Giải phóng miền Nam', 'Reunification Day', 1],
+    '1/5': ['👷', 'Quốc tế Lao động', 'Labour Day', 1],
+    '1/6': ['🎈', 'Quốc tế Thiếu nhi', "Children's Day"],
+    '27/7': ['🕯️', 'Thương binh Liệt sĩ', "Martyrs' Day"],
+    '2/9': ['⭐', 'Quốc khánh', 'National Day', 1],
+    '20/10': ['🌷', 'Phụ nữ Việt Nam', "Vietnamese Women's Day"],
+    '20/11': ['📚', 'Nhà giáo Việt Nam', "Teachers' Day"],
+    '22/12': ['🎖️', 'Quân đội Nhân dân', "People's Army Day"],
+    '24/12': ['✨', 'Đêm Giáng sinh', 'Christmas Eve'],
+    '25/12': ['🎄', 'Giáng sinh', 'Christmas'],
+  };
+  const LUNAR_HOLIDAYS = {
+    '1/1': ['🧧', 'Tết Nguyên Đán', 'Lunar New Year', 1],
+    '2/1': ['🧧', 'Mùng 2 Tết', 'Tet holiday', 1],
+    '3/1': ['🧧', 'Mùng 3 Tết', 'Tet holiday', 1],
+    '15/1': ['🏮', 'Rằm tháng Giêng', 'Lantern Festival'],
+    '3/3': ['🍡', 'Tết Hàn thực', 'Cold Food Festival'],
+    '10/3': ['🏯', 'Giỗ Tổ Hùng Vương', 'Hung Kings Festival', 1],
+    '15/4': ['🌸', 'Lễ Phật đản', "Buddha's Birthday"],
+    '5/5': ['🍃', 'Tết Đoan Ngọ', 'Doan Ngo Festival'],
+    '15/7': ['🙏', 'Lễ Vu Lan', 'Vu Lan Festival'],
+    '15/8': ['🥮', 'Tết Trung thu', 'Mid-Autumn Festival'],
+    '23/12': ['🐟', 'Ông Công Ông Táo', 'Kitchen Gods Day'],
+  };
+  const NEW_YEARS_EVE = ['🎆', 'Giao thừa', "Lunar New Year's Eve", 1]; // ngày cuối tháng Chạp
+  const holCache = {};
+  function holidaysOn(s){
+    if (!settings.showHolidays) return [];
+    if (holCache[s]) return holCache[s];
+    const d = toDate(s), l = toLunar(d), out = [];
+    const sol = SOLAR_HOLIDAYS[`${d.getDate()}/${d.getMonth() + 1}`];
+    if (!l.leap && LUNAR_HOLIDAYS[`${l.day}/${l.month}`]) out.push(LUNAR_HOLIDAYS[`${l.day}/${l.month}`]);
+    const nx = toLunar(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1));
+    if (nx.day === 1 && nx.month === 1 && !nx.leap) out.push(NEW_YEARS_EVE);
+    if (sol) out.push(sol);
+    return (holCache[s] = out);
+  }
+  const holName = h => h[settings.lang === 'en' ? 2 : 1];
+  const isOff = s => holidaysOn(s).some(h => h[3]); // ngày nghỉ lễ: số ngày tô đỏ như Chủ nhật
+  // Bỏ ngày lễ trùng tên với một sự kiện đã có trong ngày (vd. sự kiện "Giáng sinh" mặc định ở Đếm ngược)
+  const calHolidays = (s, evs) => holidaysOn(s).filter(h => {
+    const names = [h[1], h[2], ...(h[4] || [])].map(x => x.toLowerCase());
+    return !evs.some(e => names.includes(e.name.trim().toLowerCase()));
+  });
 
   /* ---------- Giao diện: Sáng / Tối / Tuỳ chỉnh ---------- */
   const hexRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -1575,7 +1639,7 @@
     if (key === 'theme') applyTheme();
     if (key === 'musicAuto' && settings.musicAuto && timer) musicPlay();
     if (key === 'bellSound') ring(1);
-    if (key === 'weekStart' || key === 'showLunar') renderAll();
+    if (key === 'weekStart' || key === 'showLunar' || key === 'showHolidays') renderAll();
     if (key === 'eventRemind') checkReminders();
     if (key === 'shortcuts') $('.kbd-list').classList.toggle('off', !settings.shortcuts);
     renderSessions();
@@ -2325,12 +2389,14 @@
     let html = [0, 1, 2, 3, 4, 5, 6].map(i => { const wd = (ws + i) % 7; return `<div class="wd ${wd === 0 ? 'sun' : ''}">${WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][wd]}</div>`; }).join('');
     for (let i = 0; i < weeks * 7; i++) {
       const d = new Date(y, m, 1 - offset + i), s = ymd(d), l = toLunar(d);
-      const evs = byDate[s] || [];
+      const evs = byDate[s] || [], hols = calHolidays(s, evs);
+      const chips = [...hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}">${h[0]} ${esc(holName(h))}</span>`),
+        ...evs.map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`)];
       const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
-      const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
-      html += `<button class="${cls}" data-date="${s}" title="${esc(evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`).join('\n'))}">
+      const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', isOff(s) && 'off', s === todayS && 'is-today', s === selDay && 'sel'].filter(Boolean).join(' ');
+      html += `<button class="${cls}" data-date="${s}" title="${esc([...hols.map(h => `${h[0]} ${holName(h)}`), ...evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`)].join('\n'))}">
         <span class="d-top"><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span><span class="sd">${d.getDate()}</span></span>
-        <span class="evs">${evs.slice(0, 2).map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`).join('')}${evs.length > 2 ? `<span class="more">${t('more', { n: evs.length - 2 })}</span>` : ''}</span>
+        <span class="evs">${chips.slice(0, 2).join('')}${chips.length > 2 ? `<span class="more">${t('more', { n: chips.length - 2 })}</span>` : ''}</span>
       </button>`;
     }
     const g = $('#calGrid');
@@ -2349,8 +2415,10 @@
       let days = '';
       for (let i = 0; i < 42; i++) {
         const d = new Date(y, m, 1 - offset + i), s = ymd(d), out = d.getMonth() !== m;
-        const cls = ['yd', out && 'out', d.getDay() === 0 && 'sun', !out && byDate[s] && 'has', !out && s === todayS && 'is-today', !out && s === selDay && 'sel'].filter(Boolean).join(' ');
-        days += `<button class="${cls}" data-yd="${s}">${d.getDate()}</button>`;
+        const hols = out ? [] : calHolidays(s, byDate[s] || []);
+        const cls = ['yd', out && 'out', d.getDay() === 0 && 'sun', !out && isOff(s) && 'off', !out && byDate[s] && 'has', !out && s === todayS && 'is-today', !out && s === selDay && 'sel'].filter(Boolean).join(' ');
+        const tip = [...hols.map(h => `${h[0]} ${holName(h)}`), ...(out ? [] : byDate[s] || []).map(e => `${e.emoji} ${e.name}`)].join('\n');
+        days += `<button class="${cls}" data-yd="${s}"${tip ? ` title="${esc(tip)}"` : ''}>${d.getDate()}</button>`;
       }
       html += `<div class="ym"><button class="ym-name" data-month="${m}">${name}</button><div class="ym-grid">${wds}${days}</div></div>`;
     }
@@ -2386,10 +2454,10 @@
     const keep = g.querySelector('.tg-scroll')?.scrollTop; // giữ vị trí cuộn khi chuyển tuần / vẽ lại
     let head = '', allDay = '', cols = '', firstMin = null;
     days.forEach(d => {
-      const s = ymd(d), evs = byDate[s] || [], l = toLunar(d);
-      const cls = [d.getDay() === 0 && 'sun', s === todayS && 'is-today', calMode === 'week' && s === selDay && 'sel'].filter(Boolean).join(' ');
+      const s = ymd(d), evs = byDate[s] || [], l = toLunar(d), hols = calHolidays(s, evs);
+      const cls = [d.getDay() === 0 && 'sun', isOff(s) && 'off', s === todayS && 'is-today', calMode === 'week' && s === selDay && 'sel'].filter(Boolean).join(' ');
       head += `<button class="tg-dh ${cls}" data-date="${s}"><span>${wdName(d)}</span><b>${d.getDate()}</b>${settings.showLunar ? `<small>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</small>` : ''}</button>`;
-      allDay += `<div class="tg-ad" data-date="${s}">${evs.filter(e => !e.time || isMulti(e)).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`).join('')}</div>`;
+      allDay += `<div class="tg-ad" data-date="${s}">${hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}" title="${esc(holName(h))}">${h[0]} ${esc(holName(h))}</span>`).join('')}${evs.filter(e => !e.time || isMulti(e)).map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`).join('')}</div>`;
       const timed = layoutDay(evs.filter(e => e.time && !isMulti(e)));
       timed.forEach(it => { if (firstMin == null || it.s < firstMin) firstMin = it.s; });
       cols += `<div class="tg-col ${s === todayS ? 'is-today' : ''}" data-date="${s}">${timed.map(evBlock).join('')}${s === todayS ? `<div class="tg-now" style="top:${nowMin() * HOUR / 60}px"></div>` : ''}</div>`;
@@ -2410,7 +2478,7 @@
 
   function renderDayDetail(evs){
     const d = toDate(selDay), dl = daysLeft(selDay);
-    const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl }), l = toLunar(d);
+    const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl }), l = toLunar(d), hols = calHolidays(selDay, evs);
     const tag = (ic, h, cls = '') => `<span class="tag ${cls}"><i class="bi bi-${ic} ic" aria-hidden="true"></i><span>${h}</span></span>`;
     $('#dayDetail').innerHTML = `
       <div class="dd-head">
@@ -2423,7 +2491,12 @@
         </div>
         <button class="btn btn-primary btn-sm" data-add-ev><i class="bi bi-plus-lg ic" aria-hidden="true"></i> ${t('addEvent')}</button>
       </div>
-      <div class="dd-list">${evs.length ? '' : `<div class="dd-empty">${t('dayEmpty')}</div>`}${evs.map(e => `
+      <div class="dd-list">${evs.length || hols.length ? '' : `<div class="dd-empty">${t('dayEmpty')}</div>`}${hols.map(h => `
+        <div class="dd-item hol ${h[3] ? 'off' : ''}">
+          <span>${h[0]}</span>
+          <span class="tm all">${t(h[3] ? 'dayOff' : 'holiday')}</span>
+          <span class="n">${esc(holName(h))}</span>
+        </div>`).join('')}${evs.map(e => `
         <div class="dd-item p0" data-id="${e.id}">
           <span>${e.emoji}</span>
           <span class="tm ${e.time ? '' : 'all'}">${timeLabel(e)}</span>
