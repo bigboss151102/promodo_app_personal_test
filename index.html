@@ -1430,7 +1430,7 @@
   const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
 
   /* ---------- Ngày lễ Việt Nam: luôn hiện sẵn trên Lịch, không cần tạo sự kiện ----------
-     'ngày/tháng': [emoji, tên tiếng Việt, tên tiếng Anh, 1 = ngày nghỉ lễ, tên khác (để không trùng với sự kiện cùng tên)] */
+     'ngày/tháng': [emoji, tên tiếng Việt, tên tiếng Anh, 1 = ngày nghỉ lễ, tên khác (để không trùng với sự kiện cùng tên), áp dụng từ năm] */
   const SOLAR_HOLIDAYS = {
     '1/1': ['🎉', 'Tết Dương lịch', "New Year's Day", 1, ['Năm mới', 'New Year']],
     '14/2': ['💝', 'Lễ Tình nhân', "Valentine's Day"],
@@ -1442,6 +1442,7 @@
     '2/9': ['⭐', 'Quốc khánh', 'National Day', 1],
     '20/10': ['🌷', 'Phụ nữ Việt Nam', "Vietnamese Women's Day"],
     '20/11': ['📚', 'Nhà giáo Việt Nam', "Teachers' Day"],
+    '24/11': ['🎭', 'Ngày Văn hóa Việt Nam', 'Vietnam Culture Day', 1, null, 2026], // Nghị quyết 28/2026/QH16
     '22/12': ['🎖️', 'Quân đội Nhân dân', "People's Army Day"],
     '24/12': ['✨', 'Đêm Giáng sinh', 'Christmas Eve'],
     '25/12': ['🎄', 'Giáng sinh', 'Christmas'],
@@ -1469,7 +1470,7 @@
     if (!l.leap && LUNAR_HOLIDAYS[`${l.day}/${l.month}`]) out.push(LUNAR_HOLIDAYS[`${l.day}/${l.month}`]);
     const nx = toLunar(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1));
     if (nx.day === 1 && nx.month === 1 && !nx.leap) out.push(NEW_YEARS_EVE);
-    if (sol) out.push(sol);
+    if (sol && !(sol[5] > d.getFullYear())) out.push(sol);
     return (holCache[s] = out);
   }
   const holName = h => h[settings.lang === 'en' ? 2 : 1];
