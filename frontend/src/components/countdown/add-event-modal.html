@@ -1,0 +1,34 @@
+<!-- Popup Thêm sự kiện (dùng chung cho Đếm ngược và Lịch) -->
+<div class="modal" id="addModal" hidden>
+  <div class="modal-box sm" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="addTitle" data-i18n="newEvent"></div>
+      <button class="del" data-close data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <form class="add" id="addForm" novalidate>
+      <div>
+        <label for="emoji" data-i18n="emojiLbl"></label>
+        <select id="emoji" class="emoji"></select>
+      </div>
+      <div class="field">
+        <label for="name" data-i18n="evName"></label>
+        <input id="name" data-i18n-ph="evPh" maxlength="80" required>
+      </div>
+      <label class="sw-row all-day"><span data-i18n="allDay"></span><input type="checkbox" class="switch" id="allDay"></label>
+      <div class="dt">
+        <div class="field">
+          <label for="start" data-i18n="tStart"></label>
+          <input id="start" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight:400" data-i18n="optional"></span></label>
+          <input id="finish" type="datetime-local" data-i18n-title="endHint">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close data-i18n="cancel"></button>
+        <button class="btn btn-primary" type="submit" data-i18n="add"></button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+/* Popup Thêm sự kiện */
+form.add {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 10px;
+  align-items: end;
+}
+form.add .dt {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 10px;
+}
+form.add .modal-foot {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  gap: 8px;
+}
+form.add .all-day {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  form.add .dt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
