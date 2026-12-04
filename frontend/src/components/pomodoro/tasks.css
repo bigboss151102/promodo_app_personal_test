@@ -1,0 +1,75 @@
+/* Công việc trong Pomodoro */
+.tasks {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.head-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+form.task-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 16px 10px;
+  align-items: end;
+}
+form.task-add .modal-foot {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+.task-list {
+  display: grid;
+  gap: 8px;
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.task:hover {
+  border-color: color-mix(in srgb, var(--mode) 40%, var(--line));
+}
+.task.on {
+  border-color: var(--mode);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mode) 15%, transparent);
+}
+.task.done {
+  cursor: default;
+}
+.task.done .tn {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.task .tn {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.task .tc {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.task .cbx {
+  --cbx: var(--mode);
+}
+.pb-clear {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: underline;
+}
