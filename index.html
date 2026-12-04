@@ -84,7 +84,7 @@
     box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--mode) 45%, rgba(255,255,255,.15)), 0 8px 24px color-mix(in srgb, var(--mode) 16%, transparent)}
   body.has-bg .tg-top{background:color-mix(in srgb, var(--card-o) 92%, transparent)}
   body.has-bg .brand-name{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
-  body.has-bg .brand-sub,body.has-bg footer{color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  body.has-bg footer{color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
   [hidden]{display:none !important}
   button{font-family:inherit}
 
@@ -94,7 +94,6 @@
   .brand-emoji{font-size:26px;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
     background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
   .brand-name{font-weight:800;font-size:21px;letter-spacing:-.3px}
-  .brand-sub{color:var(--muted);font-size:13px;margin-top:1px}
   .head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative}
   /* Đồng hồ kim ở góc trên */
   .today{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 6px;border-radius:15px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -579,7 +578,6 @@
       <span class="brand-emoji">🍅</span>
       <div>
         <div class="brand-name">Pomodoro</div>
-        <div class="brand-sub" data-i18n="brandSub"></div>
       </div>
     </div>
     <div class="head-right">
@@ -1017,7 +1015,6 @@
   /* ---------- Ngôn ngữ: mỗi khoá là [Tiếng Việt, English] ----------
      {x} là biến; "một|nhiều" chọn theo biến n (n = 1 → vế đầu). */
   const L = {
-    brandSub: ['Tập trung · Nghỉ ngơi · Đếm ngày', 'Focus · Rest · Count the days'],
     settings: ['Cài đặt', 'Settings'],
     close: ['Đóng', 'Close'],
     tabPomo: ['Pomodoro', 'Pomodoro'],
