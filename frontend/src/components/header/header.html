@@ -1,0 +1,23 @@
+<!-- Header: logo, đồng hồ kim + ngày hôm nay, nút Cài đặt -->
+<header>
+  <div class="brand">
+    <span class="brand-emoji">🍅</span>
+    <div>
+      <div class="brand-name">Pomodoro</div>
+    </div>
+  </div>
+  <div class="head-right">
+    <div class="today" id="todayBox">
+      <svg class="aclock" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="face" cx="20" cy="20" r="18.5"/>
+        <g class="ticks"><line x1="20" y1="3.5" x2="20" y2="7" transform="rotate(0 20 20)" class="major"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(30 20 20)"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(60 20 20)"/><line x1="20" y1="3.5" x2="20" y2="7" transform="rotate(90 20 20)" class="major"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(120 20 20)"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(150 20 20)"/><line x1="20" y1="3.5" x2="20" y2="7" transform="rotate(180 20 20)" class="major"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(210 20 20)"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(240 20 20)"/><line x1="20" y1="3.5" x2="20" y2="7" transform="rotate(270 20 20)" class="major"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(300 20 20)"/><line x1="20" y1="4" x2="20" y2="5.5" transform="rotate(330 20 20)"/></g>
+        <line class="hand h" id="hHand" x1="20" y1="20" x2="20" y2="11"/>
+        <line class="hand m" id="mHand" x1="20" y1="20" x2="20" y2="7"/>
+        <line class="hand s" id="sHand" x1="20" y1="23.5" x2="20" y2="5.5"/>
+        <circle class="pin" cx="20" cy="20" r="1.7"/>
+      </svg>
+      <div class="today-txt"><b id="nowTime"></b><span id="today"></span></div>
+    </div>
+    <button class="icon-btn" id="setBtn" data-i18n-title="settings"><i class="bi bi-gear ic" aria-hidden="true"></i></button>
+  </div>
+</header>

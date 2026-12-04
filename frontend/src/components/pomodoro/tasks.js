@@ -1,0 +1,68 @@
+/* Công việc trong Pomodoro: danh sách, popup Thêm việc, cộng phiên cho việc đang làm */
+import html from './tasks.html?raw';
+import modalHtml from './task-modal.html?raw';
+import { $, esc, mount } from '../../core/dom.js';
+import { on } from '../../core/bus.js';
+import { settings } from '../../data/settings.repo.js';
+import { allTasks, isCurrentTask, addTask, removeTask, pickTask, setTaskDone, clearDoneTasks, creditCurrentTask } from '../../data/tasks.repo.js';
+import { clampInt } from '../../lib/number.js';
+import { t } from '../../i18n/i18n.js';
+import { clearErrors, validate } from '../../ui/form.js';
+import { closableModal } from '../../ui/modal.js';
+
+export function renderTasks() {
+  const tasks = allTasks();
+  $('#taskList').innerHTML = tasks.length
+    ? tasks
+        .map(
+          x => `
+      <div class="task ${isCurrentTask(x) ? 'on' : ''} ${x.done ? 'done' : ''}" data-tid="${x.id}" ${x.done ? '' : `title="${t('taskPick')}"`}>
+        <input type="checkbox" class="cbx round" ${x.done ? 'checked' : ''} title="${t('markDone')}">
+        <span class="tn">${esc(x.name)}</span>
+        <span class="tc"><i class="bi bi-stopwatch ic" aria-hidden="true"></i> ${x.act}/${x.est}</span>
+        <button class="del" data-tdel="${x.id}" title="${t('del')}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>`,
+        )
+        .join('')
+    : `<div class="empty" style="padding:6px 0">${t('taskEmpty')}</div>`;
+  $('#taskClear').hidden = !tasks.some(x => x.done);
+}
+// Gọi khi xong một phiên Tập trung; trả về thông báo nếu việc đang làm vừa xong
+export function creditTask() {
+  const finished = creditCurrentTask(settings.autoComplete);
+  return finished ? t('taskDone', { name: finished.name }) : '';
+}
+
+export function mountTasks() {
+  mount('tasks', html);
+  mount('task-modal', modalHtml);
+}
+export function initTasks() {
+  closableModal($('#taskModal'));
+  $('#taskOpen').onclick = () => {
+    const f = $('#taskForm');
+    f.reset();
+    clearErrors(f);
+    $('#taskModal').hidden = false;
+    $('#taskName').focus();
+  };
+  $('#taskForm').onsubmit = e => {
+    e.preventDefault();
+    if (!validate([[$('#taskName'), 'errTaskName']])) return;
+    addTask($('#taskName').value.trim(), clampInt($('#taskEst').value, 1, 20, 1));
+    $('#taskModal').hidden = true;
+  };
+  $('#taskList').onclick = e => {
+    const row = e.target.closest('[data-tid]');
+    if (!row || e.target.matches('input')) return; // checkbox xử lý ở onchange
+    if (e.target.closest('[data-tdel]')) removeTask(row.dataset.tid);
+    else pickTask(row.dataset.tid);
+  };
+  $('#taskList').onchange = e => {
+    const row = e.target.closest('[data-tid]');
+    if (row) setTaskDone(row.dataset.tid, e.target.checked);
+  };
+  $('#taskClear').onclick = clearDoneTasks;
+  on('tasks:changed', renderTasks);
+  on('lang:changed', renderTasks);
+}

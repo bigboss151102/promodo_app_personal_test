@@ -1,0 +1,130 @@
+/* Pomodoro: chọn chế độ, vòng tròn đồng hồ, vạch phiên, nút Bắt đầu */
+.pomo {
+  text-align: center;
+  --mode: var(--accent);
+}
+.pomo[data-mode='1'] {
+  --mode: var(--c-short);
+}
+.pomo[data-mode='2'] {
+  --mode: var(--c-long);
+}
+.modes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--soft);
+  border-radius: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mode {
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+}
+.mode[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--mode);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+.ring-wrap {
+  position: relative;
+  width: min(290px, 74vw);
+  aspect-ratio: 1;
+  margin: 26px auto 22px;
+  container-type: inline-size;
+}
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+.ring-track {
+  stroke: var(--soft);
+}
+.ring-bar {
+  stroke: var(--mode);
+  stroke-linecap: round;
+  stroke-dasharray: 804.25;
+  transition:
+    stroke-dashoffset 0.35s linear,
+    stroke 0.3s;
+}
+.running .ring-bar {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--mode) 55%, transparent));
+}
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.clock {
+  font-size: clamp(50px, 15vw, 72px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mode);
+  transition: color 0.3s;
+  line-height: 1;
+}
+.pomo-label {
+  color: var(--muted);
+  font-size: 14px;
+  display: inline-block;
+  max-width: 200px;
+}
+/* Vạch phiên trong vòng tròn: mỗi vạch là một phiên Tập trung tới lần Nghỉ dài, xong thì tô màu */
+.pips {
+  display: flex;
+  gap: 3.4cqi;
+  height: 6.6cqi;
+  min-height: 13px;
+  margin: 3.4cqi 0 2.2cqi;
+}
+.pip {
+  width: 1.9cqi;
+  min-width: 4px;
+  height: 100%;
+  border-radius: 9px;
+  transition: box-shadow 0.3s;
+  background: linear-gradient(to top, var(--mode) calc(var(--p, 0) * 100%), color-mix(in srgb, var(--muted) 30%, transparent) 0);
+}
+.pip.full {
+  --p: 1;
+}
+.running .pip.live {
+  box-shadow: 0 0 7px color-mix(in srgb, var(--mode) 55%, transparent);
+}
+.row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pomo .btn-primary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mode) 80%, white), var(--mode));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--mode) 32%, transparent);
+}
+#startBtn {
+  min-width: 160px;
+}
+.cur-task {
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 13.5px;
+}
