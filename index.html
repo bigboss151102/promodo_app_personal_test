@@ -1092,9 +1092,6 @@
     mode0: ['Tập trung', 'Focus'],
     mode1: ['Nghỉ ngắn', 'Short Break'],
     mode2: ['Nghỉ dài', 'Long Break'],
-    label0: ['Tập trung làm việc', 'Time to focus'],
-    label1: ['Nghỉ ngắn, thư giãn nhé', 'Short break, relax a bit'],
-    label2: ['Nghỉ dài, đi lại một chút', 'Long break, stretch your legs'],
     start: ['Bắt đầu', 'Start'],
     pause: ['Tạm dừng', 'Pause'],
     reset: ['Đặt lại', 'Reset'],
@@ -1705,7 +1702,7 @@
       if (+o.value) o.textContent = t('minBefore', { n: +o.value });
     });
     renderToday(); renderStartBtn(); renderClock();
-    $('#pomoLabel').textContent = t('label' + modeIdx);
+    $('#pomoLabel').textContent = t('mode' + modeIdx);
     renderPlayerMsg(); renderMusicLinks(); renderYTForm(); applyTheater(); renderTasks(); renderThemeSettings(); renderBgGrid();
     renderAll();
   }
@@ -1989,7 +1986,7 @@
     $('#panel-pomo').dataset.mode = i;
     $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
     stop(); total = left = settings.minutes[i] * 60; warned = false;
-    $('#pomoLabel').textContent = t('label' + i);
+    $('#pomoLabel').textContent = t('mode' + i);
     renderClock(); renderSessions(); renderMusicLinks(); ytEditing = false; renderYTForm();
     if (run) start(); // start() tự nạp và phát video của chế độ mới
     if (!run || !settings.musicAuto) musicLoad(false);
