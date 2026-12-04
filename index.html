@@ -246,12 +246,7 @@
   .pm-item .ic{color:var(--muted);font-size:15px}
   .pm-item:hover{background:var(--soft)}
   .pm-item:hover .ic{color:var(--mode)}
-  .pm-vol{padding:6px 10px 4px;margin:4px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .pm-vol label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--text);padding-top:4px}
-  .pm-vol label .ic{color:var(--muted);margin-right:4px}
-  .pm-vol label > span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
-  .pm-vol input{width:100%;accent-color:var(--mode)}
-  #ytEditBtn[hidden] + .pm-vol{border-top:0;margin-top:0}
+  .pm-item + .pm-item{margin-top:2px}
   form.yt-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
   form.yt-link.has-err{margin-bottom:36px}
   form.yt-link.can-cancel{grid-template-columns:auto minmax(0,1fr) auto auto}
@@ -720,11 +715,7 @@
             <button class="link-btn" id="musicMenuBtn" aria-haspopup="true" aria-expanded="false" data-i18n-title="musicMenu"><i class="bi bi-sliders ic" aria-hidden="true"></i></button>
             <div class="pop-menu" id="musicMenu" hidden>
               <div class="pm-head" id="pmHead"></div>
-              <button class="pm-item" id="ytEditBtn" hidden><i class="bi bi-link-45deg ic" aria-hidden="true"></i><span data-i18n="ytChange"></span></button>
-              <div class="pm-vol">
-                <label for="quickVol"><span><i class="bi bi-volume-up ic" id="quickVolIc" aria-hidden="true"></i> <span data-i18n="volMusic"></span></span><span id="quickVolVal"></span></label>
-                <input type="range" id="quickVol" min="0" max="100">
-              </div>
+              <button class="pm-item" id="ytEditBtn" hidden><i class="bi bi-collection-play ic" aria-hidden="true"></i><span data-i18n="ytChange"></span></button>
               <button class="pm-item" id="soundBtn"><i class="bi bi-gear ic" aria-hidden="true"></i><span data-i18n="soundMore"></span></button>
             </div>
           </div>
@@ -1155,7 +1146,7 @@
     theaterOn: ['Xem lớn', 'Theater'],
     theaterOff: ['Thu nhỏ', 'Exit theater'],
     ytSave: ['Lưu', 'Save'],
-    ytChange: ['Đổi link', 'Change link'],
+    ytChange: ['Đổi video khác', 'Change video'],
     ytPh: ['Dán link YouTube cho "{mode}" (bài giảng, nhạc…)', 'Paste a YouTube link for "{mode}" (lecture, music…)'],
     errYT: ['Link YouTube không hợp lệ', 'This is not a YouTube link'],
     errYTEmpty: ['Hãy dán một link YouTube', 'Please paste a YouTube link'],
@@ -1663,24 +1654,14 @@
   $('.set-tabs').onclick = e => { const b = e.target.closest('[data-stab]'); if (b) showSetTab(b.dataset.stab); };
   $('#setBtn').onclick = () => openSettings();
   $('#soundBtn').onclick = () => { musicMenu(false); openSettings('sound'); };
-  // Nút ⚙ trên khung video: Đổi link · Âm lượng nhạc · Cài đặt âm thanh
+  // Nút ⚙ trên khung video: Đổi video khác · Cài đặt âm thanh
   function musicMenu(open){
     $('#musicMenu').hidden = !open;
     $('#musicMenuBtn').setAttribute('aria-expanded', open);
-    if (open) renderQuickVol();
-  }
-  function renderQuickVol(){
-    const v = settings.musicVol;
-    $('#quickVol').value = v; $('#quickVolVal').textContent = v + '%';
-    $('#quickVolIc').className = `bi bi-volume-${v === 0 ? 'mute' : v < 50 ? 'down' : 'up'} ic`;
   }
   $('#musicMenuBtn').onclick = () => musicMenu($('#musicMenu').hidden);
   document.addEventListener('pointerdown', e => { if (!$('#musicMenu').hidden && !e.target.closest('.menu-wrap')) musicMenu(false); });
-  $('#quickVol').oninput = e => {
-    settings.musicVol = +e.target.value; renderQuickVol();
-    if (ytReady) { yt.setVolume(settings.musicVol); if (settings.musicVol > 0) yt.unMute(); }
-  };
-  $('#quickVol').onchange = () => saveSettings();
+
   $('#setOk').onclick = $('#setClose').onclick = closeSettings;
   $('#setModal').onclick = e => { if (e.target === e.currentTarget) closeSettings(); };
 
@@ -1924,7 +1905,7 @@
       </div>`).join('');
   }
   // Ô dán link ngay trên trình phát, gắn với chế độ đang chọn
-  // Đã có link thì ẩn ô nhập, chỉ hiện nút "Đổi link"; chưa có link thì luôn hiện ô nhập
+  // Đã có link thì ẩn ô nhập, đổi qua menu ⚙ → "Đổi video khác"; chưa có link thì luôn hiện ô nhập
   let ytEditing = false;
   function renderYTForm(){
     const mode = t('mode' + modeIdx), has = !!settings.music[modeIdx];
