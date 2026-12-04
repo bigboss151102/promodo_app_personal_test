@@ -207,26 +207,15 @@
   .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
   .clock{font-size:clamp(50px,15vw,72px);font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;color:var(--mode);transition:color .3s;line-height:1}
   .pomo-label{color:var(--muted);font-size:14px;display:inline-block;max-width:200px}
+  /* Vạch phiên trong vòng tròn: mỗi vạch là một phiên Tập trung tới lần Nghỉ dài, xong thì tô màu */
+  .pips{display:flex;gap:3.4cqi;height:6.6cqi;min-height:13px;margin:3.4cqi 0 2.2cqi}
+  .pip{width:1.9cqi;min-width:4px;height:100%;border-radius:9px;transition:box-shadow .3s;
+    background:linear-gradient(to top, var(--mode) calc(var(--p, 0) * 100%), color-mix(in srgb, var(--muted) 30%, transparent) 0)}
+  .pip.full{--p:1}
+  .running .pip.live{box-shadow:0 0 7px color-mix(in srgb, var(--mode) 55%, transparent)}
   .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .pomo .btn-primary{background:linear-gradient(135deg, color-mix(in srgb, var(--mode) 80%, white), var(--mode));box-shadow:0 8px 20px color-mix(in srgb, var(--mode) 32%, transparent)}
   #startBtn{min-width:160px}
-  /* Tiến độ phiên Tập trung đến lần Nghỉ dài */
-  .prog{margin:22px auto 0;max-width:460px;text-align:left;padding:14px 16px 13px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
-  .prog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .prog-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
-  .prog-pct{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
-    color:var(--mode);background:color-mix(in srgb, var(--mode) 15%, transparent);transition:color .3s, background .3s}
-  .prog-main{margin:4px 0 11px;font-size:16.5px;font-weight:600;color:var(--text)}
-  .prog-main b{color:var(--mode);font-weight:800;font-size:19px;transition:color .3s}
-  .prog-bar{display:flex;gap:5px}
-  .pseg{flex:1;height:8px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--mode) 13%, var(--line))}
-  .pseg::after{content:'';display:block;height:100%;width:calc(var(--p, 0) * 100%);border-radius:inherit;background:var(--mode);transition:width .35s linear, background .3s}
-  .pseg.full{--p:1}
-  .running .pseg.live::after{box-shadow:0 0 8px color-mix(in srgb, var(--mode) 60%, transparent)}
-  .prog-foot{margin-top:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
-  .prog-foot b{color:var(--text);font-weight:600}
-  .prog-foot .ic{margin-right:4px}
-  .prog-total{font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .music{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:left}
   .music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -295,7 +284,7 @@
   .vol label{display:flex;justify-content:space-between;margin-bottom:2px;font-size:13.5px;font-weight:500;color:var(--text)}
   .vol label span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
   .vol-row{display:flex;gap:10px;align-items:center}
-  .cur-task{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);color:var(--text);font-size:13.5px}
+  .cur-task{margin-top:16px;color:var(--text);font-size:13.5px}
 
   /* ============ Bảng chọn ngày giờ (flatpickr) theo màu của app ============ */
   input.flatpickr-input[readonly]{cursor:pointer;background:var(--input)}
@@ -684,6 +673,7 @@
       </svg>
       <div class="ring-center">
         <div class="clock" id="clock">25:00</div>
+        <div class="pips" id="pips" role="img"></div>
         <span class="pomo-label" id="pomoLabel"></span>
       </div>
     </div>
@@ -691,7 +681,7 @@
       <button class="btn btn-primary" id="startBtn"></button>
       <button class="btn btn-ghost" id="resetBtn"><i class="bi bi-arrow-counterclockwise ic" aria-hidden="true"></i> <span data-i18n="reset"></span></button>
     </div>
-    <div class="prog" id="sessions"></div>
+    <div id="sessions"></div>
 
     <div class="tasks">
       <div class="music-head">
@@ -1108,13 +1098,8 @@
     start: ['Bắt đầu', 'Start'],
     pause: ['Tạm dừng', 'Pause'],
     reset: ['Đặt lại', 'Reset'],
-    progTitle: ['Tiến độ {focus}', '{focus} progress'],
-    progDone: ['{c} / {n} phiên đã xong', '{c} of {n} sessions completed'],
-    progNext: ['Mốc tiếp theo:', 'Next milestone:'],
-    progLeft: ['còn {r} phiên', '{r} sessions remaining'],
-    progLast: ['phiên cuối', 'last session'],
-    progBreak: ['Đang {long} · xong một chu kỳ', 'On {long} · cycle complete'],
-    progTotal: ['Tổng {done} phiên', '{done} sessions total'],
+    pipsTip: ['{c}/{n} phiên {focus} · {long} sau {r} phiên nữa · Tổng {done} phiên', '{c}/{n} {focus} sessions · {long} in {r} more · {done} total'],
+    pipsDone: ['Xong một chu kỳ · đang {long} · Tổng {done} phiên', 'Cycle complete · on {long} · {done} total'],
     workingOn: ['Đang làm:', 'Working on:'],
     timeUp: ['Hết giờ "{a}" → {b}', '"{a}" is over → {b}'],
     warnToast: ['Còn {n} phút "{mode}"', '{n} min of "{mode}" left|{n} mins of "{mode}" left'],
@@ -1986,7 +1971,7 @@
   const renderClock = () => {
     $('#clock').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
     $('#ringBar').style.strokeDashoffset = RING * (1 - left / total);
-    $('#sessions .pseg.live')?.style.setProperty('--p', 1 - left / total);
+    $('#pips .pip.live')?.style.setProperty('--p', 1 - left / total);
     $('#panel-pomo').classList.toggle('running', !!timer);
     document.title = timer ? `${$('#clock').textContent} · Pomodoro` : 'Pomodoro';
   };
@@ -2094,17 +2079,12 @@
     const task = curTask(), v = modeVars(), n = settings.longInterval;
     const onLong = cycleDone && modeIdx === 2;
     const c = onLong ? n : Math.min(cycle, n), r = n - c;
-    const segs = Array.from({ length: n }, (_, i) =>
-      i === c && modeIdx === 0 ? `<span class="pseg live" style="--p:${1 - left / total}"></span>` : `<span class="pseg${i < c ? ' full' : ''}"></span>`).join('');
-    const next = onLong
-      ? `<span><i class="bi bi-stars ic" aria-hidden="true"></i>${esc(t('progBreak', v))}</span>`
-      : `<span><i class="bi bi-cup-hot ic" aria-hidden="true"></i>${t('progNext')} <b>${esc(v.long)}</b> · ${t(r === 1 ? 'progLast' : 'progLeft', { r })}</span>`;
-    $('#sessions').innerHTML = `
-      <div class="prog-head"><span class="prog-title">${esc(t('progTitle', v))}</span><span class="prog-pct">${Math.round(c / n * 100)}%</span></div>
-      <div class="prog-main">${esc(t('progDone', { c: '\u0001', n })).replace('\u0001', `<b>${c}</b>`)}</div>
-      <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${c}">${segs}</div>
-      <div class="prog-foot">${next}<span class="prog-total"><i class="bi bi-check2-all ic" aria-hidden="true"></i>${t('progTotal', { done })}</span></div>`
-      + (task ? `<div class="cur-task"><i class="bi bi-pencil-square ic" aria-hidden="true"></i> ${t('workingOn')} <b>${esc(task.name)}</b> (${task.act}/${task.est})</div>` : '');
+    const pips = $('#pips'), tip = t(onLong ? 'pipsDone' : 'pipsTip', { c, n, r, done, ...v });
+    pips.innerHTML = Array.from({ length: n }, (_, i) =>
+      i === c && modeIdx === 0 ? `<span class="pip live" style="--p:${1 - left / total}"></span>` : `<span class="pip${i < c ? ' full' : ''}"></span>`).join('');
+    pips.title = tip; pips.setAttribute('aria-label', tip);
+    // Việc đang làm hiện dưới nút Bắt đầu
+    $('#sessions').innerHTML = task ? `<div class="cur-task"><i class="bi bi-pencil-square ic" aria-hidden="true"></i> ${t('workingOn')} <b>${esc(task.name)}</b> (${task.act}/${task.est})</div>` : '';
   }
   function renderTasks(){
     $('#taskList').innerHTML = tasks.length ? tasks.map(x => `
