@@ -1,4 +1,4 @@
-/* Lịch: chi tiết ngày đang chọn (dưới lưới) */
+/* Calendar: details of the selected day (below the grid) */
 import { $, esc } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
 import { toDate, daysLeft } from '../../lib/date.js';

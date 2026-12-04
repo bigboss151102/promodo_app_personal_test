@@ -1,4 +1,4 @@
-/* Thanh tab chính: Pomodoro / Đếm ngược / Lịch */
+/* Main tab bar: Pomodoro / Countdown / Calendar */
 import html from './tabs.html?raw';
 import { $$, mount } from '../../core/dom.js';
 import { emit } from '../../core/bus.js';

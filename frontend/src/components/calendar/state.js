@@ -1,4 +1,4 @@
-/* Trạng thái của Lịch, dùng chung cho các chế độ xem và kéo thả */
+/* Calendar state, shared by the views and drag and drop */
 import { store } from '../../core/storage.js';
 import { ymd } from '../../lib/date.js';
 import { settings } from '../../data/settings.repo.js';
@@ -10,15 +10,15 @@ let mode = store.get('calMode', 'month');
 if (!['day', 'week', 'month', 'year'].includes(mode)) mode = 'month';
 
 export const cal = {
-  view, // tháng đang xem (chế độ Tháng / Năm)
-  selDay: ymd(new Date()), // ngày đang chọn; chế độ Tuần/Ngày xem quanh ngày này
+  view, // month being viewed (Month / Year view)
+  selDay: ymd(new Date()), // selected day; Week/Day view is centered on this day
   mode, // 'day' | 'week' | 'month' | 'year'
 };
 export const HOUR = 48,
-  SNAP = 15; // px cho mỗi giờ trong lưới · bước kéo thả (phút)
-export const coarse = matchMedia('(pointer: coarse)'); // màn hình cảm ứng
+  SNAP = 15; // px per hour in the grid · drag-and-drop step (minutes)
+export const coarse = matchMedia('(pointer: coarse)'); // touch screen
 
-// Ngày lễ theo cài đặt "Hiện ngày lễ Việt Nam"
+// Holidays, per the "Show Vietnamese holidays" setting
 export const calHolidays = (s, evs) => (settings.showHolidays ? withoutDuplicates(holidaysOn(s), evs) : []);
-export const isOff = s => settings.showHolidays && isDayOff(s); // ngày nghỉ lễ: số ngày tô đỏ như Chủ nhật
+export const isOff = s => settings.showHolidays && isDayOff(s); // public holiday: day number shown in red like Sunday
 export const holLabel = h => holName(h, settings.lang);

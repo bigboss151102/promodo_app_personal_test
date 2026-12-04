@@ -1,4 +1,4 @@
-// Xử lý ngày giờ (không phụ thuộc giao diện)
+// Date and time helpers (UI-independent)
 export const pad = n => String(n).padStart(2, '0');
 export const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 export const toDate = s => {
@@ -15,7 +15,7 @@ export const nowMin = () => {
   const n = new Date();
   return n.getHours() * 60 + n.getMinutes();
 };
-// Giờ dạng "HH:MM" ⇄ số phút trong ngày
+// "HH:MM" time ⇄ minutes since midnight
 export const toMin = s => {
   const [h, m] = s.split(':').map(Number);
   return h * 60 + m;

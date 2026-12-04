@@ -1,4 +1,4 @@
-/* Lịch → Tháng */
+/* Calendar → Month view */
 import { $, esc } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
 import { ymd } from '../../lib/date.js';

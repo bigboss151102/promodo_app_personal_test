@@ -1,4 +1,4 @@
-/* Âm lịch Việt Nam (thuật toán Hồ Ngọc Đức, múi giờ +7) */
+/* Vietnamese lunar calendar (Ho Ngoc Duc's algorithm, UTC+7) */
 import { ymd } from './date.js';
 
 const INT = Math.floor,
@@ -100,5 +100,5 @@ export function toLunar(d) {
 }
 const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
 const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
-// Tên năm Can Chi, vd. 2026 → "Bính Ngọ"
+// Sexagenary (Can Chi) year name, e.g. 2026 → "Bính Ngọ"
 export const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;

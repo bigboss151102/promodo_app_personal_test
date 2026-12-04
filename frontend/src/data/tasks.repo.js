@@ -1,4 +1,4 @@
-/* Công việc trong Pomodoro và việc đang làm. Ghi xong phát 'tasks:changed'. */
+/* Pomodoro tasks and the current task. Writes emit 'tasks:changed'. */
 import { source, persist } from './source.js';
 import { emit } from '../core/bus.js';
 import { newId, sameId, nowISO } from '../lib/id.js';
@@ -37,7 +37,7 @@ export function removeTask(id) {
   if (sameId(activeId, id)) activeId = nextTaskId();
   changed();
 }
-// Chọn làm việc này (việc đã xong thì không chọn được)
+// Make this the current task (finished tasks can't be picked)
 export function pickTask(id) {
   const task = find(id);
   if (task && !task.done) activeId = task.id;
@@ -56,7 +56,7 @@ export function clearDoneTasks() {
   tasks = tasks.filter(x => !x.done);
   changed();
 }
-// Cộng 1 phiên cho việc đang làm; trả về việc đó nếu vừa đủ số phiên và được đánh dấu xong
+// Add 1 session to the current task; return that task if it just reached its session count and was marked done
 export function creditCurrentTask(autoComplete) {
   const task = currentTask();
   if (!task) return null;

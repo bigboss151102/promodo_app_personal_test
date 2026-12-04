@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   server: {
-    // Gọi /api khi chạy `npm run dev` → chuyển sang backend Python ở máy (FastAPI mặc định chạy cổng 8000)
+    // During `npm run dev`, /api calls → proxied to the local Python backend (FastAPI defaults to port 8000)
     proxy: { '/api': 'http://localhost:8000' },
   },
 });

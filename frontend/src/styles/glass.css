@@ -1,4 +1,4 @@
-/* Hình nền + hiệu ứng kính (body.has-bg) — ghi đè màu của mọi khu vực khi bật hình nền */
+/* Background image + glass effect (body.has-bg) — overrides the colors of every area when a background image is on */
 .bg-layer {
   position: fixed;
   inset: 0;
@@ -20,7 +20,7 @@ body.has-bg .bg-layer {
 body.has-bg::before {
   opacity: 0;
 }
-/* Có hình nền: luôn dùng kính tối + chữ sáng (đọc rõ trên cả ảnh tối lẫn ảnh sáng) */
+/* With a background image: always use dark glass + light text (readable on both dark and light images) */
 body.has-bg {
   --bg: #0f1115;
   --card: #15171c;
@@ -53,7 +53,7 @@ body.has-bg .tg-top {
 body.has-bg .tabs {
   background: var(--card);
 }
-/* Phần màu nhấn (cam) cũng thành kính màu, trong theo cùng thanh "Độ trong của khung" */
+/* Accent (orange) areas also become tinted glass, using the same "Panel transparency" slider */
 body.has-bg {
   --acc-hi: min(100%, calc(var(--glass, 45%) + 20%));
   --acc-lo: min(100%, calc(var(--glass, 45%) + 5%));
@@ -73,7 +73,7 @@ body.has-bg .day.is-today {
   backdrop-filter: blur(12px) saturate(1.5);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
-/* Khung đếm ngược lớn: kính tối như khung Pomodoro (chữ trắng giữ nguyên) */
+/* Large Countdown card: dark glass like the Pomodoro card (white text unchanged) */
 body.has-bg .hero {
   background: var(--card);
   box-shadow: var(--shadow);

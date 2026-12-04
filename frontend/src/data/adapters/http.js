@@ -1,9 +1,9 @@
-/* Lưu dữ liệu qua backend (Python). Chưa bật: đổi VITE_DATA_SOURCE=http trong .env khi backend sẵn sàng.
-   Quy ước API (backend cần làm theo):
-     GET    /api/data/{key}   → 200 + JSON đã lưu · 404 nếu chưa có
-     PUT    /api/data/{key}   ← JSON cần lưu
+/* Stores data via the (Python) backend. Not enabled yet: set VITE_DATA_SOURCE=http in .env once the backend is ready.
+   API contract (the backend must follow it):
+     GET    /api/data/{key}   → 200 + saved JSON · 404 if not set yet
+     PUT    /api/data/{key}   ← JSON to save
      DELETE /api/data/{key}
-   key: 'settings' · 'countdownEvents' · 'countdownActive' · 'pomoTasks' · 'pomoTaskActive' (xem các file *.repo.js) */
+   key: 'settings' · 'countdownEvents' · 'countdownActive' · 'pomoTasks' · 'pomoTaskActive' (see the *.repo.js files) */
 import { api } from '../../core/api.js';
 
 export const httpAdapter = {

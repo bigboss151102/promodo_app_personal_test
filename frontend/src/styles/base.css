@@ -1,4 +1,4 @@
-/* Nền tảng: reset, bố cục trang, thẻ chung, icon, checkbox tự vẽ, chữ phụ */
+/* Base: reset, page layout, shared cards, icons, custom checkboxes, secondary text */
 * {
   box-sizing: border-box;
 }
@@ -47,7 +47,7 @@ button {
   font-family: inherit;
 }
 
-/* ============ Icon SVG & checkbox tự vẽ ============ */
+/* ============ SVG icons & custom checkboxes ============ */
 .ic {
   display: inline-block;
   font-size: 1.05em;
@@ -109,7 +109,7 @@ input.cbx:focus-visible {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--cbx, var(--accent)) 22%, transparent);
 }
 
-/* ============ Thẻ chung ============ */
+/* ============ Shared cards ============ */
 .card {
   background: var(--card);
   border: 1px solid var(--line);

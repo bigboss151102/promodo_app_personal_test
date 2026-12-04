@@ -1,4 +1,4 @@
-/* Video & nhạc YouTube cho từng chế độ: trình phát, ô dán link, menu ⚙ */
+/* YouTube video & music per mode: player, link input, ⚙ menu */
 import html from './music.html?raw';
 import { $, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -17,17 +17,17 @@ let yt = null,
   loadedUrl = null,
   loadedMode = null,
   lastMsg = { key: 'ytLoading' };
-// true khi video chỉ mới được "nạp sẵn" (cue) và chưa phát lần nào. Lúc này không được gọi playVideo(),
-// vì lệnh nạp còn đang xử lý: trình phát sẽ phát tiếp video CŨ (lỗi chuyển sang giờ nghỉ mà không có nhạc).
+// true when the video has only been cued and never played yet. Do not call playVideo() at this point,
+// because the cue is still being processed: the player would keep playing the OLD video (bug: switching to a break with no music).
 let cueOnly = false;
-// Vị trí đang xem của từng chế độ, để quay lại Tập trung thì xem tiếp đúng chỗ (bài giảng dài)
+// Playback position per mode, so returning to Focus resumes at the same spot (long lectures)
 const ytPos = store.get('ytPos', {});
 
 const playerMsg = (key, vars) => {
   lastMsg = { key, vars, m: pomo.modeIdx };
   renderPlayerMsg();
 };
-// Dòng trạng thái dưới video; lỗi thì kèm icon cảnh báo
+// Status line below the video; errors get a warning icon
 function renderPlayerMsg() {
   const msg = esc(t(lastMsg.key, { ...lastMsg.vars, mode: t('mode' + (lastMsg.m ?? pomo.modeIdx)) }));
   const err = /^yt(Err|BadLink|LoadFail)/.test(lastMsg.key);
@@ -36,7 +36,7 @@ function renderPlayerMsg() {
 function savePos() {
   if (!ytReady || loadedMode == null || cueOnly || !parseYT(loadedUrl) || !yt.getCurrentTime) return;
   const st = yt.getPlayerState();
-  if (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED) return; // chưa phát lại: giữ vị trí cũ
+  if (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED) return; // not played yet: keep the previous position
   ytPos[loadedMode] = {
     url: loadedUrl,
     t: st === YT.PlayerState.ENDED ? 0 : Math.floor(yt.getCurrentTime() || 0),
@@ -44,7 +44,7 @@ function savePos() {
   };
   store.set('ytPos', ytPos);
 }
-// Nạp video của chế độ đang chọn; play = phát luôn, không thì chỉ nạp sẵn
+// Load the current mode's video; play = start playing, otherwise just cue it
 export function musicLoad(play) {
   if (!ytReady) return;
   savePos();
@@ -102,8 +102,8 @@ function loadYouTubeApi() {
           musicLoad(isRunning() && settings.musicAuto);
         },
         onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING) cueOnly = false; // kể cả khi người dùng tự bấm phát trên YouTube
-          // Hết bài mà phiên vẫn đang chạy → phát lại từ đầu
+          if (e.data === YT.PlayerState.PLAYING) cueOnly = false; // also when the user presses play on YouTube directly
+          // Video ended while the session is still running → replay from the start
           if (e.data === YT.PlayerState.ENDED && isRunning() && settings.musicAuto) {
             if (parseYT(loadedUrl)?.list) yt.playVideoAt(0);
             else {
@@ -122,7 +122,7 @@ function loadYouTubeApi() {
   document.head.append(script);
 }
 
-// Danh sách link của 3 chế độ trong Cài đặt → Âm thanh
+// Link list for the 3 modes in Settings → Sound
 export function renderMusicLinks() {
   $('#musicLinks').innerHTML = [0, 1, 2]
     .map(
@@ -134,8 +134,8 @@ export function renderMusicLinks() {
     )
     .join('');
 }
-// Ô dán link ngay trên trình phát, gắn với chế độ đang chọn
-// Đã có link thì ẩn ô nhập, đổi qua menu ⚙ → "Đổi video khác"; chưa có link thì luôn hiện ô nhập
+// Link input right above the player, bound to the current mode
+// With a link set, hide the input (change it via ⚙ menu → "Change video"); with no link, always show the input
 let ytEditing = false;
 export function renderYTForm() {
   const mode = t('mode' + pomo.modeIdx),
@@ -158,7 +158,7 @@ function editYT(on) {
     $('#ytUrl').select();
   }
 }
-// Đổi chế độ: cập nhật danh sách link, đóng ô đang sửa
+// Mode changed: refresh the link list, close the input being edited
 export function onModeChange() {
   renderMusicLinks();
   ytEditing = false;
@@ -175,7 +175,7 @@ function setMusic(i, url) {
   toast(url ? t('musicSaved', { mode }) : t('musicCleared', { mode }), !!url);
 }
 
-// Menu ⚙: Đổi video khác · Cài đặt âm thanh
+// ⚙ menu: Change video · Sound settings
 export const isMusicMenuOpen = () => !$('#musicMenu').hidden;
 export function musicMenu(open) {
   $('#musicMenu').hidden = !open;
@@ -223,7 +223,7 @@ export function initMusic() {
     else renderYTForm();
     inp.blur();
   };
-  // Dán link là lưu luôn, không cần bấm Lưu
+  // Pasting a link saves it right away, no need to click Save
   $('#ytUrl').addEventListener('paste', () =>
     setTimeout(() => {
       if (parseYT($('#ytUrl').value)) $('#ytForm').requestSubmit();

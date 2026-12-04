@@ -1,6 +1,6 @@
-// localStorage an toàn (chế độ ẩn danh, bộ nhớ đầy… thì bỏ qua lỗi).
-// Dùng cho trạng thái riêng của trình duyệt này (tab đang mở, vị trí video…).
-// Dữ liệu của người dùng (sự kiện, công việc, cài đặt) đi qua lớp src/data/.
+// Safe localStorage (errors from private mode, full storage, etc. are ignored).
+// Used for state local to this browser (open tab, video position, etc.).
+// User data (events, tasks, settings) goes through the src/data/ layer.
 export const store = {
   get(k, d) {
     try {
@@ -14,14 +14,14 @@ export const store = {
     try {
       localStorage.setItem(k, JSON.stringify(v));
     } catch {
-      /* bộ nhớ đầy hoặc bị chặn */
+      /* storage full or blocked */
     }
   },
   del(k) {
     try {
       localStorage.removeItem(k);
     } catch {
-      /* bị chặn */
+      /* blocked */
     }
   },
 };

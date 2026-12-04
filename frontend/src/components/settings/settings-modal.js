@@ -1,5 +1,5 @@
-/* Hộp Cài đặt: mở/đóng, chuyển tab, điền giá trị, lưu khi người dùng đổi.
-   Đổi một cài đặt → phát 'settings:changed' (key) để phần liên quan tự cập nhật. */
+/* Settings dialog: open/close, switch tabs, fill in values, save when the user changes them.
+   Changing a setting → emits 'settings:changed' (key) so related parts update themselves. */
 import html from './settings-modal.html?raw';
 import timerPanel from './panels/timer.html?raw';
 import soundPanel from './panels/sound.html?raw';
@@ -53,10 +53,10 @@ const closeSettings = () => {
 export function showSetTab(name) {
   $$('.set-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.stab === name));
   $$('[data-spanel]').forEach(p => (p.hidden = p.dataset.spanel !== name));
-  $('.set-body').scrollTop = 0; // đổi tab thì cuộn về đầu
+  $('.set-body').scrollTop = 0; // scroll to the top when switching tabs
 }
 
-// Tác dụng phụ khi một cài đặt thay đổi (phần còn lại do các component tự nghe 'settings:changed')
+// Side effects when a setting changes (other components listen to 'settings:changed' themselves)
 function onSetting(key) {
   if (key === 'lang') {
     applyLang();
@@ -101,11 +101,11 @@ export function initSettings() {
       settings[el.dataset.set] = el.type === 'checkbox' ? el.checked : el.dataset.num != null ? +el.value : el.value;
       onSetting(el.dataset.set);
     } else if (el.dataset.vol) {
-      // đã cập nhật lúc kéo (input), chỉ cần lưu
+      // already applied while dragging (input), just save
     } else return;
     saveSettings();
   });
-  // Nút chọn nhiều (theme, ngôn ngữ, kiểu chuông)
+  // Option buttons (theme, language, alarm sound)
   $('#setModal').addEventListener('click', e => {
     const b = e.target.closest('[data-seg] [data-val]');
     if (!b) return;
@@ -115,7 +115,7 @@ export function initSettings() {
     b.parentElement.querySelectorAll('[data-val]').forEach(x => x.setAttribute('aria-pressed', x === b));
     onSetting(key);
   });
-  // Thanh trượt: cập nhật ngay khi kéo
+  // Sliders: apply immediately while dragging
   $('#setModal').addEventListener('input', e => {
     const el = e.target.closest('[data-vol]');
     if (!el) return;
@@ -125,7 +125,7 @@ export function initSettings() {
   });
   $('#testBell').onclick = () => ring(1);
 
-  // Thông báo trình duyệt: bật thì xin quyền
+  // Browser notifications: request permission when turned on
   $('#notifySw').onchange = async e => {
     const sw = e.target;
     if (!sw.checked) {

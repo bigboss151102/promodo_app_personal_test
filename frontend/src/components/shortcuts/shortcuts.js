@@ -1,4 +1,4 @@
-/* Phím tắt: Space, R, 1/2/3, V, phẩy (,) và Esc */
+/* Keyboard shortcuts: Space, R, 1/2/3, V, comma (,) and Esc */
 import { $, $$ } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
 import { toggleTimer, resetTimer, pickMode } from '../pomodoro/timer.js';
@@ -11,7 +11,7 @@ import { isDragging, cancelDrag } from '../calendar/drag-drop.js';
 function onKey(e) {
   if (e.key === 'Escape' && isDragging()) return cancelDrag();
   if (e.key === 'Escape' && isMusicMenuOpen()) return musicMenu(false);
-  const popup = $$('.modal').find(m => !m.hidden); // Cài đặt / Thêm sự kiện / Thêm việc
+  const popup = $$('.modal').find(m => !m.hidden); // Settings / Add event / Add task
   if (popup) {
     if (e.key === 'Escape') popup.hidden = true;
     return;
@@ -21,7 +21,7 @@ function onKey(e) {
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   const k = e.key.toLowerCase();
   if (k === ' ') {
-    if (e.target.closest?.('button, [role=button], [role=tab], a')) return; // để phím Space bấm nút đang được chọn
+    if (e.target.closest?.('button, [role=button], [role=tab], a')) return; // let Space press the focused button
     e.preventDefault();
     toggleTimer();
   } else if (k === 'r') resetTimer();

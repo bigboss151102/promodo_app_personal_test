@@ -1,4 +1,4 @@
-/* Header: logo, đồng hồ kim, nút Cài đặt */
+/* Header: logo, analog clock, Settings button */
 header {
   display: flex;
   align-items: center;
@@ -36,7 +36,7 @@ header {
   flex-wrap: wrap;
   position: relative;
 }
-/* Đồng hồ kim ở góc trên */
+/* Analog clock in the top corner */
 .today {
   display: flex;
   align-items: center;

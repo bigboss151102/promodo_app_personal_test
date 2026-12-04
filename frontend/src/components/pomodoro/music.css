@@ -1,4 +1,4 @@
-/* Video & nhạc YouTube, menu ⚙ */
+/* YouTube video & music, ⚙ menu */
 .music {
   margin-top: 28px;
   padding-top: 22px;
@@ -50,7 +50,7 @@
   padding: 0;
   font-size: 16px;
 }
-/* Menu nhỏ của nút ⚙ trên khung video */
+/* Small menu of the ⚙ button on the video frame */
 .menu-wrap {
   position: relative;
 }

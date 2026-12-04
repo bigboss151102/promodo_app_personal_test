@@ -1,4 +1,4 @@
-/* Nhắc trước các sự kiện có giờ (khi trang đang mở) */
+/* Advance reminders for timed events (while the page is open) */
 import { store } from '../core/storage.js';
 import { settings } from '../data/settings.repo.js';
 import { allEvents } from '../data/events.repo.js';

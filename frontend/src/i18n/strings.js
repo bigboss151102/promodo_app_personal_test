@@ -1,5 +1,5 @@
-/* Bảng chữ của app: mỗi khoá là [Tiếng Việt, English].
-   {x} là biến; "một|nhiều" chọn theo biến n (n = 1 → vế đầu). Thêm chữ mới: thêm một dòng ở đây rồi dùng t('khoá'). */
+/* The app's text table: each key maps to [Vietnamese, English].
+   {x} is a variable; "one|many" picks a form by variable n (n = 1 → the first). To add text: add a line here, then use t('key'). */
 export const STRINGS = {
   settings: ['Cài đặt', 'Settings'],
   close: ['Đóng', 'Close'],

@@ -1,4 +1,4 @@
-/* Ô nhập, công tắc, thanh trượt, nút chọn nhiều (seg), báo lỗi dưới ô nhập */
+/* Inputs, toggles, sliders, segmented buttons (seg), error messages below inputs */
 label {
   display: block;
   font-size: 12px;
@@ -174,7 +174,7 @@ input.switch:checked::after {
   align-items: center;
 }
 
-/* Lỗi nhập liệu (thay bong bóng mặc định của trình duyệt) */
+/* Input validation errors (replace the browser's default bubble) */
 .field {
   position: relative;
   min-width: 0;

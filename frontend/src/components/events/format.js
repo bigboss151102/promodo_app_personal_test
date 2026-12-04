@@ -1,9 +1,9 @@
-/* Hiển thị ngày giờ của sự kiện (dùng chung cho Đếm ngược & Lịch) */
+/* Event date/time display (shared by Countdown & Calendar) */
 import { toDate, daysLeft, dm } from '../../lib/date.js';
 import { eventTime, isMulti, timeRange, evDays } from '../../lib/event-time.js';
 import { t, locale, fmtDate } from '../../i18n/i18n.js';
 
-// "09:00–10:00" · "Cả ngày" · "09:00 · đến 04/12 17:00" (nhiều ngày)
+// "09:00–10:00" · "All day" · "09:00 · until 04/12 17:00" (multi-day)
 export const timeLabel = e =>
   !e.time
     ? isMulti(e)
@@ -15,7 +15,7 @@ export const timeLabel = e =>
         ? timeRange(e)
         : e.time;
 
-// Ngày giờ của sự kiện thành từng phần [icon, nội dung]: ngày (hoặc khoảng ngày), giờ, số ngày
+// Event date/time split into parts [icon, content]: date (or date range), time, number of days
 const shortDay = (d, year) => d.toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit', ...(year && { year: 'numeric' }) });
 const TO = '<span class="to">–</span>';
 export function whenParts(e) {
@@ -30,7 +30,7 @@ export function whenParts(e) {
 }
 export const partHTML = ([ic, h], cls = '') => `<span${cls && ` class="${cls}"`}><i class="bi bi-${ic} ic" aria-hidden="true"></i>${h}</span>`;
 
-// Nhãn trạng thái: [chữ, class] — "Còn 3 ngày" · "Hôm nay!" · "Còn 2 giờ 5 phút" · "Đã qua 1 ngày"
+// Status label: [text, class] — "3 days left" · "Today!" · "2h 5m left" · "1 day ago"
 export function status(e) {
   const d = daysLeft(e.date);
   if (d > 0) return [t('daysLeft', { n: d }), ''];

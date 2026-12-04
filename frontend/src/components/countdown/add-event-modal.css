@@ -1,4 +1,4 @@
-/* Popup Thêm sự kiện */
+/* Add event popup */
 form.add {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

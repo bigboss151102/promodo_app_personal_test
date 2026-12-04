@@ -1,4 +1,4 @@
-/* Bảng chọn ngày giờ (flatpickr) theo màu của app */
+/* Date/time picker (flatpickr) styled with the app colors */
 input.flatpickr-input[readonly] {
   cursor: pointer;
   background: var(--input);

@@ -1,41 +1,41 @@
-# Backend (Python) — chưa làm
+# Backend (Python) — not built yet
 
-Thư mục để sẵn cho backend. Frontend hiện vẫn lưu dữ liệu trong trình duyệt (localStorage) và chạy độc lập.
+This folder is reserved for the backend. The frontend currently stores data in the browser (localStorage) and runs on its own.
 
-## Gợi ý
+## Suggestions
 
-- **Framework:** FastAPI. Nó tự sinh tài liệu API (Swagger) ở `/docs`, frontend nhìn vào đó để nối.
-- **Cấu trúc:**
+- **Framework:** FastAPI. It generates API docs (Swagger) at `/docs`, which the frontend can use as the reference for integration.
+- **Structure:**
   ```
   backend/
   ├─ app/
-  │  ├─ main.py          tạo FastAPI app, CORS, gắn router
-  │  ├─ routers/         các nhóm API (data, auth…)
-  │  ├─ models/          bảng dữ liệu
-  │  └─ schemas/         kiểu dữ liệu vào/ra (Pydantic)
+  │  ├─ main.py          creates the FastAPI app, CORS, mounts routers
+  │  ├─ routers/         API groups (data, auth…)
+  │  ├─ models/          data tables
+  │  └─ schemas/         input/output types (Pydantic)
   ├─ tests/
-  ├─ pyproject.toml      (hoặc requirements.txt)
+  ├─ pyproject.toml      (or requirements.txt)
   └─ .env.example
   ```
-- **Chạy ở máy** ở cổng 8000: `uvicorn app.main:app --reload --port 8000`. Lúc này `npm run dev` của frontend tự chuyển các request `/api` sang đây.
+- **Run locally** on port 8000: `uvicorn app.main:app --reload --port 8000`. The frontend's `npm run dev` then proxies `/api` requests here.
 
-## API frontend đang chờ sẵn
+## API the frontend expects
 
-Frontend đã có sẵn lớp nối API trong `frontend/src/data/adapters/http.js`. Bật bằng `VITE_DATA_SOURCE=http`. Bản đầu tiên chỉ cần lưu và đọc theo khoá:
+The frontend already has an API layer in `frontend/src/data/adapters/http.js`. Enable it with `VITE_DATA_SOURCE=http`. The first version only needs to store and read by key:
 
-| Method | Đường dẫn | Việc |
+| Method | Path | What it does |
 |---|---|---|
-| `GET` | `/api/data/{key}` | trả JSON đã lưu, `404` nếu chưa có |
-| `PUT` | `/api/data/{key}` | lưu JSON trong body |
-| `DELETE` | `/api/data/{key}` | xoá |
+| `GET` | `/api/data/{key}` | returns the stored JSON, `404` if none |
+| `PUT` | `/api/data/{key}` | stores the JSON in the body |
+| `DELETE` | `/api/data/{key}` | deletes it |
 
 `key`: `settings`, `countdownEvents`, `countdownActive`, `pomoTasks`, `pomoTaskActive`.
 
-**Dữ liệu:**
-- Sự kiện có dạng `{ id, emoji, name, date, time?, end?, endDate?, createdAt, updatedAt }`.
-- Công việc có dạng `{ id, name, est, act, done, createdAt, updatedAt }`.
-- Bản ghi mới dùng UUID làm `id`; bản ghi cũ có thể là số.
+**Data:**
+- Events have the shape `{ id, emoji, name, date, time?, end?, endDate?, createdAt, updatedAt }`.
+- Tasks have the shape `{ id, name, est, act, done, createdAt, updatedAt }`.
+- New records use a UUID as `id`; older records may use a number.
 
-**Đăng nhập:** khi có tài khoản, frontend gửi token qua header `Authorization: Bearer …` (`setToken()` trong `frontend/src/core/api.js`).
+**Auth:** once accounts exist, the frontend sends the token in the `Authorization: Bearer …` header (`setToken()` in `frontend/src/core/api.js`).
 
-**Âm lịch và ngày lễ:** nếu backend cần tính (ví dụ gửi nhắc ngày lễ), dùng test trong `frontend/tests/lunar.test.js` và `holidays.test.js` làm bộ dữ liệu đối chiếu cho bản Python.
+**Lunar calendar and holidays:** if the backend needs to compute these (for example, to send holiday reminders), use the tests in `frontend/tests/lunar.test.js` and `holidays.test.js` as reference data for the Python version.

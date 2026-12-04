@@ -1,8 +1,8 @@
-/* Xem lớn: video 2/3 bên trái, đồng hồ 1/3 bên phải */
+/* Theater mode: video 2/3 on the left, timer 1/3 on the right */
 body.theater .app {
   max-width: 2200px;
 }
-/* Cột video rộng tối đa 2/3, nhưng hẹp lại theo video khi màn hình thấp; phần dư nhường cho cột đồng hồ */
+/* Video column is at most 2/3 wide, but narrows with the video on short screens; the leftover space goes to the timer column */
 body.theater .pomo {
   display: grid;
   grid-template-columns: minmax(0, min(calc(var(--fit-h, 100vh) * 16 / 9), calc((100% - 32px) * 2 / 3))) minmax(320px, 1fr);
@@ -20,7 +20,7 @@ body.theater .pomo-main {
   grid-column: 2;
   grid-row: 1;
 }
-/* Gọn phần đầu trang để dành chỗ cho video */
+/* Compact the page header to make room for the video */
 body.theater {
   padding-top: 14px;
   padding-bottom: 24px;
@@ -46,11 +46,11 @@ body.theater .pomo.card {
 body.theater footer {
   display: none;
 }
-/* Video vừa khít phần màn hình còn lại (--fit-h do JS đo), luôn giữ tỉ lệ 16:9 */
+/* Video fits the remaining screen space (--fit-h is measured in JS), always keeping 16:9 */
 body.theater .player {
   width: min(100%, calc(var(--fit-h, 100vh) * 16 / 9));
 }
-/* Đồng hồ co theo chiều cao màn hình */
+/* Timer scales with the screen height */
 body.theater .ring-wrap {
   width: clamp(170px, calc(100dvh - 390px), 290px);
   margin: 16px auto 14px;

@@ -1,4 +1,4 @@
-/* Công việc trong Pomodoro: danh sách, popup Thêm việc, cộng phiên cho việc đang làm */
+/* Tasks in Pomodoro: list, Add task popup, counting sessions toward the current task */
 import html from './tasks.html?raw';
 import modalHtml from './task-modal.html?raw';
 import { $, esc, mount } from '../../core/dom.js';
@@ -27,7 +27,7 @@ export function renderTasks() {
     : `<div class="empty" style="padding:6px 0">${t('taskEmpty')}</div>`;
   $('#taskClear').hidden = !tasks.some(x => x.done);
 }
-// Gọi khi xong một phiên Tập trung; trả về thông báo nếu việc đang làm vừa xong
+// Called when a Focus session ends; returns a message if the current task was just completed
 export function creditTask() {
   const finished = creditCurrentTask(settings.autoComplete);
   return finished ? t('taskDone', { name: finished.name }) : '';
@@ -54,7 +54,7 @@ export function initTasks() {
   };
   $('#taskList').onclick = e => {
     const row = e.target.closest('[data-tid]');
-    if (!row || e.target.matches('input')) return; // checkbox xử lý ở onchange
+    if (!row || e.target.matches('input')) return; // the checkbox is handled in onchange
     if (e.target.closest('[data-tdel]')) removeTask(row.dataset.tid);
     else pickTask(row.dataset.tid);
   };

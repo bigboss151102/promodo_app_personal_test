@@ -1,4 +1,4 @@
-/* Cài đặt → Chung: sao lưu / khôi phục dữ liệu, đặt lại bộ đếm, khôi phục cài đặt mặc định */
+/* Settings → General: back up / restore data, reset the session counter, restore default settings */
 import { $ } from '../../core/dom.js';
 import { store } from '../../core/storage.js';
 import { settings, resetSettings } from '../../data/settings.repo.js';
@@ -12,7 +12,7 @@ import { pomo } from '../pomodoro/state.js';
 import { setMode, resetCounter } from '../pomodoro/timer.js';
 import { setMusicVolume } from '../pomodoro/music.js';
 
-// Các khoá localStorage có trong file sao lưu (giữ nguyên để file sao lưu cũ vẫn khôi phục được)
+// localStorage keys included in the backup file (keep them unchanged so old backups can still be restored)
 const BACKUP_KEYS = [
   'settings',
   'countdownEvents',
@@ -47,7 +47,7 @@ async function importBackup(file) {
   try {
     backup = JSON.parse(await file.text());
   } catch {
-    /* không phải JSON */
+    /* not JSON */
   }
   if (backup?.app !== 'pomodoro' || typeof backup.data !== 'object' || !backup.data) return toast(t('importBad'), 'warn');
   if (!confirm(t('importConfirm'))) return;

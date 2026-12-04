@@ -1,5 +1,5 @@
-/* Cài đặt của người dùng.
-   `settings` là một object dùng chung cho cả app: đọc trực tiếp settings.xxx, đổi xong thì gọi saveSettings(). */
+/* User settings.
+   `settings` is a single object shared across the app: read settings.xxx directly, and call saveSettings() after changing it. */
 import { source, persist } from './source.js';
 import { store } from '../core/storage.js';
 
@@ -8,11 +8,11 @@ export const DEFAULT_SETTINGS = {
   theme: 'light',
   custom: { bg: '#eef7f2', accent: '#2e9d6a' },
   minutes: [25, 5, 15],
-  longInterval: 4, // nghỉ dài sau bao nhiêu phiên Tập trung
+  longInterval: 4, // long break after this many Focus sessions
   autoFocus: true,
-  autoBreak: true, // tự bắt đầu phiên tiếp theo khi hết giờ
-  modeAutoStart: true, // bấm chọn chế độ là chạy luôn
-  autoComplete: true, // tự đánh dấu xong việc khi đủ số phiên
+  autoBreak: true, // automatically start the next session when time is up
+  modeAutoStart: true, // clicking a mode starts it immediately
+  autoComplete: true, // automatically mark a task done once it reaches its session count
   shortcuts: true,
   music: [
     'https://www.youtube.com/watch?v=lTRiuFIWV54', // 1 A.M Study Session – Lofi Girl
@@ -27,15 +27,15 @@ export const DEFAULT_SETTINGS = {
   tick: false,
   tickVol: 30,
   notify: false,
-  warnBefore: 0, // phút; 0 = tắt
-  eventRemind: 0, // phút; 0 = tắt
+  warnBefore: 0, // minutes; 0 = off
+  eventRemind: 0, // minutes; 0 = off
   defaultTab: 'last',
-  weekStart: 1, // 1 = Thứ 2, 0 = Chủ nhật
+  weekStart: 1, // 1 = Monday, 0 = Sunday
   showLunar: true,
   showHolidays: true,
-  wallpaper: 'none', // hình nền: 'none' | khoá ảnh có sẵn | 'upload'
+  wallpaper: 'none', // wallpaper: 'none' | built-in image key | 'upload'
   bgDim: 30,
-  panelClear: 55, // % làm tối nền · % trong suốt của khung
+  panelClear: 55, // background dimming % · panel transparency %
 };
 
 export const settings = structuredClone(DEFAULT_SETTINGS);
@@ -46,7 +46,7 @@ const replace = obj => {
 
 export async function loadSettings() {
   const stored = await source.read('settings', {});
-  // Chuyển đổi dữ liệu từ phiên bản cũ
+  // Migrate data from older versions
   if (stored.accent && !stored.theme) {
     if (stored.accent !== '#ad594e' || stored.bg !== '#faf7f2') {
       stored.theme = 'custom';
@@ -55,11 +55,11 @@ export async function loadSettings() {
   }
   delete stored.accent;
   delete stored.bg;
-  store.del('texts'); // chữ tự sửa của chế độ Chỉnh sửa cũ (đã bỏ)
+  store.del('texts'); // custom text from the old Edit mode (removed)
   replace({ ...DEFAULT_SETTINGS, ...stored });
 }
 export const saveSettings = () => persist('settings', settings);
-// Khôi phục mặc định (giữ lại một số khoá, vd. ngôn ngữ)
+// Restore defaults (keeping some keys, e.g. language)
 export function resetSettings(keep = {}) {
   replace({ ...DEFAULT_SETTINGS, ...keep });
   return saveSettings();

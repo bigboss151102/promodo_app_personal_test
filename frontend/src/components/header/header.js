@@ -1,4 +1,4 @@
-/* Header: đồng hồ kim + ngày hôm nay, nút mở Cài đặt */
+/* Header: analog clock + today's date, Settings button */
 import html from './header.html?raw';
 import { $, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -12,7 +12,7 @@ export function renderToday() {
   $('#todayBox').title = t('todayIs', { d: fmtDate(d) });
   tickClock();
 }
-// Quay kim theo giờ hiện tại (gọi mỗi giây)
+// Rotate the hands to the current time (called every second)
 export function tickClock() {
   const d = new Date(),
     s = d.getSeconds(),

@@ -1,4 +1,4 @@
-/* Đếm ngược: khung lớn (hero) và danh sách sự kiện */
+/* Countdown: large card (hero) and event list */
 .hero {
   text-align: center;
   padding: 34px 24px;
@@ -48,7 +48,7 @@
   font-size: 14px;
   opacity: 0.9;
 }
-/* Ngày giờ của sự kiện: dạng thẻ nhỏ (hero) và dòng phụ (danh sách) */
+/* Event date/time: small chips (hero) and a secondary line (list) */
 .when {
   display: flex;
   flex-wrap: wrap;
@@ -178,7 +178,7 @@
 @media (max-width: 600px) {
   .hero {
     padding: 18px;
-  } /* thẻ chung .card thu lề còn 18px trên điện thoại, khung lớn cũng vậy */
+  } /* the shared .card shrinks its padding to 18px on phones; do the same for the hero */
   .units {
     gap: 6px;
   }
