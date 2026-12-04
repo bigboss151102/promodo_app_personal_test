@@ -123,6 +123,7 @@
   .icon-btn{border:1px solid var(--line);background:var(--card);color:var(--text);height:40px;min-width:40px;padding:0 12px;border-radius:12px;
     font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;box-shadow:var(--shadow)}
   .icon-btn:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+  #setBtn{padding:0;width:40px;font-size:18px;justify-content:center}
   .icon-btn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 
   /* ============ Icon SVG & checkbox tự vẽ ============ */
@@ -533,6 +534,7 @@
     .badge{font-size:12px;padding:5px 9px}
     .cal-title{font-size:17px;white-space:nowrap}
     .icon-btn{white-space:nowrap;height:36px;min-width:36px;padding:0 10px}
+    #setBtn{width:36px}
     .set-layout{grid-template-columns:1fr;gap:16px;min-height:0}
     .modal-box.set-box{height:calc(100dvh - 40px)}
     .set-box .set-layout{grid-template-rows:auto minmax(0,1fr)}
@@ -592,7 +594,7 @@
         </svg>
         <div class="today-txt"><b id="nowTime"></b><span id="today"></span></div>
       </div>
-      <button class="icon-btn" id="setBtn" data-i18n-title="settings"><i class="bi bi-gear ic" aria-hidden="true"></i> <span data-i18n="settings"></span></button>
+      <button class="icon-btn" id="setBtn" data-i18n-title="settings"><i class="bi bi-gear ic" aria-hidden="true"></i></button>
     </div>
   </header>
 
