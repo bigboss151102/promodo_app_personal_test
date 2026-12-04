@@ -1,0 +1,24 @@
+/* Toàn bộ CSS của app, theo đúng thứ tự áp dụng (file sau ghi đè file trước nếu trùng độ ưu tiên).
+   Mỗi component có file .css nằm cạnh file .js của nó — thêm component mới thì nhớ thêm vào đây.
+   Lưu ý: header.css phải đứng trước flatpickr-theme.css (class .today của đồng hồ trùng với ô "hôm nay" của flatpickr). */
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+@import 'flatpickr/dist/flatpickr.min.css';
+
+@import './tokens.css';
+@import './base.css';
+@import './glass.css';
+@import '../components/header/header.css';
+@import './buttons.css';
+@import './forms.css';
+@import '../components/tabs/tabs.css';
+@import '../components/pomodoro/timer.css';
+@import '../components/pomodoro/music.css';
+@import '../components/pomodoro/theater.css';
+@import './flatpickr-theme.css';
+@import '../components/pomodoro/tasks.css';
+@import './modal.css';
+@import '../components/settings/settings.css';
+@import '../components/countdown/countdown.css';
+@import '../components/countdown/add-event-modal.css';
+@import '../components/calendar/calendar.css';
+@import '../ui/toast.css';
