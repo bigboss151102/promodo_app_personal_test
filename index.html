@@ -77,7 +77,7 @@
   /* Khung đếm ngược lớn: kính tối như khung Pomodoro (chữ trắng giữ nguyên) */
   body.has-bg .hero{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
   body.has-bg .hero::before,body.has-bg .hero::after{background:rgba(255,255,255,.05)}
-  body.has-bg .unit{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+  body.has-bg .unit,body.has-bg .hero .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
   body.has-bg .hero .badge{background:var(--accent-soft);color:#fff}
   body.has-bg .pomo .btn-primary{
     background:linear-gradient(135deg, color-mix(in srgb, var(--mode) var(--acc-hi), transparent), color-mix(in srgb, var(--mode) var(--acc-lo), transparent));
@@ -410,6 +410,12 @@
   .hero-emoji{font-size:46px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
   .hero-title{font-size:22px;font-weight:800;margin:10px 0 4px}
   .hero-date{font-size:14px;opacity:.9}
+  /* Ngày giờ của sự kiện: dạng thẻ nhỏ (hero) và dòng phụ (danh sách) */
+  .when{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 13px;border-radius:999px;font-size:13.5px;font-weight:500;line-height:1.3;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(6px)}
+  .chip .ic{opacity:.85}
+  .to{opacity:.65;margin:0 3px}
   .units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
   .unit{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 6px;backdrop-filter:blur(6px)}
   .unit b{display:block;font-size:clamp(26px,7vw,40px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -432,7 +438,8 @@
   .item .em{font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--soft);border-radius:14px;flex-shrink:0}
   .item .info{flex:1;min-width:0}
   .item .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .item .date{color:var(--muted);font-size:13px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .item .date{color:var(--muted);font-size:13px;margin-top:3px;display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
+  .item .date .ic{margin-right:5px}
 
   /* ============ Lịch ============ */
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -1124,6 +1131,8 @@
     noEvSub: ['Bấm "Thêm sự kiện" bên dưới để bắt đầu đếm ngược', 'Click "Add event" below to start counting down'],
     uDays: ['Ngày', 'Days'], uHours: ['Giờ', 'Hours'], uMins: ['Phút', 'Minutes'], uSecs: ['Giây', 'Seconds'],
     lunar: ['Âm lịch', 'Lunar'],
+    spanDays: ['{n} ngày', '1 day|{n} days'],
+    until: ['đến {d}', 'until {d}'],
     leapShort: ['N', 'L'],
     daysLeft: ['Còn {n} ngày', '{n} day left|{n} days left'],
     daysAgo: ['Đã qua {n} ngày', '{n} day ago|{n} days ago'],
@@ -2094,8 +2103,8 @@
   const isMulti = e => !!(e.endDate && e.endDate > e.date);
   const evEndDT = e => { const d = toDate(e.endDate || e.date); d.setHours(0, e.end ? toMin(e.end) : evStart(e) + 60); return d; };
   const dm = s => { const d = toDate(s); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
-  const timeLabel = e => !e.time ? (isMulti(e) ? `${t('allDay')} → ${dm(e.endDate)}` : t('allDay'))
-    : isMulti(e) ? `${e.time} → ${dm(e.endDate)} ${e.end}` : e.end ? timeRange(e) : e.time;
+  const timeLabel = e => !e.time ? (isMulti(e) ? `${t('allDay')} · ${t('until', { d: dm(e.endDate) })}` : t('allDay'))
+    : isMulti(e) ? `${e.time} · ${t('until', { d: `${dm(e.endDate)} ${e.end}` })}` : e.end ? timeRange(e) : e.time;
   // Các ngày mà sự kiện chiếm (tối đa 1 năm)
   const evDays = e => {
     if (!isMulti(e)) return [e.date];
@@ -2103,7 +2112,17 @@
     for (let d = toDate(e.date); d <= end && out.length < 366; d.setDate(d.getDate() + 1)) out.push(ymd(d));
     return out;
   };
-  const timeTag = e => e.time ? ` · <i class="bi bi-clock ic" aria-hidden="true"></i> ${timeLabel(e)}` : isMulti(e) ? ` → ${fmtDate(toDate(e.endDate))}` : '';
+  // Ngày giờ của sự kiện thành từng phần [icon, nội dung]: ngày (hoặc khoảng ngày), giờ, số ngày
+  const shortDay = (d, year) => d.toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit', ...(year && { year: 'numeric' }) });
+  const TO = '<span class="to">–</span>';
+  function whenParts(e){
+    const s = toDate(e.date);
+    if (!isMulti(e)) return [['calendar-event', fmtDate(s)], ...(e.time ? [['clock', e.end ? timeRange(e).replace('–', TO) : e.time]] : [])];
+    const en = toDate(e.endDate), at = h => e.time ? ` · ${h}` : '';
+    return [['calendar-range', `${shortDay(s, s.getFullYear() !== en.getFullYear())}${at(e.time)}${TO}${shortDay(en, true)}${at(e.end)}`],
+            ['hourglass-split', t('spanDays', { n: evDays(e).length })]];
+  }
+  const partHTML = ([ic, h], cls = '') => `<span${cls && ` class="${cls}"`}><i class="bi bi-${ic} ic" aria-hidden="true"></i>${h}</span>`;
   function status(e){
     const d = daysLeft(e.date);
     if (d > 0) return [t('daysLeft', { n: d }), ''];
@@ -2164,11 +2183,12 @@
       units = [[Math.floor(s / 86400), 'uDays'], [Math.floor(s % 86400 / 3600), 'uHours'], [Math.floor(s % 3600 / 60), 'uMins'], [s % 60, 'uSecs']];
     }
     const l = toLunar(target);
-    const lunar = settings.showLunar ? ` · ${t('lunar')} ${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : '';
+    const parts = whenParts(e);
+    if (settings.showLunar) parts.push(['moon-stars', `${t('lunar')} ${l.day}/${l.month}${l.leap ? t('leapShort') : ''}`]);
     h.innerHTML = `
       <div class="hero-emoji">${e.emoji}</div>
       <div class="hero-title">${esc(e.name)}</div>
-      <div class="hero-date">${fmtDate(target)}${timeTag(e)}${lunar}</div>
+      <div class="when">${parts.map(x => partHTML(x, 'chip')).join('')}</div>
       ${units ? `<div class="units">${units.map(([v, k], i) => `<div class="unit"><b>${i ? pad(v) : v}</b><small>${t(k)}</small></div>`).join('')}</div>`
               : `<div style="margin-top:20px"><span class="badge">${status(e)[0]}</span></div>`}`;
   }
@@ -2181,7 +2201,7 @@
         <div class="em">${e.emoji}</div>
         <div class="info">
           <div class="name">${esc(e.name)}</div>
-          <div class="date"><span>${fmtDate(toDate(e.date)) + timeTag(e)}</span></div>
+          <div class="date">${whenParts(e).map(x => partHTML(x)).join('')}</div>
         </div>
         <span class="badge ${cls}">${st}</span>
         <button class="del" title="${t('del')}" data-del="${e.id}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
