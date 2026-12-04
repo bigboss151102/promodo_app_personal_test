@@ -1,0 +1,26 @@
+<!-- Hộp Cài đặt: khung, menu trái, nút OK. Nội dung từng tab nằm trong panels/ -->
+<div class="modal" id="setModal" hidden>
+  <div class="modal-box set-box" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="setTitle" data-i18n="settings"></div>
+      <button class="del" id="setClose" data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div class="set-layout">
+      <div class="set-tabs" role="tablist">
+        <button class="set-tab" role="tab" data-stab="timer"><i class="bi bi-stopwatch ic" aria-hidden="true"></i> <span data-i18n="stTimer"></span></button>
+        <button class="set-tab" role="tab" data-stab="sound"><i class="bi bi-volume-up ic" aria-hidden="true"></i> <span data-i18n="stSound"></span></button>
+        <button class="set-tab" role="tab" data-stab="notify"><i class="bi bi-bell ic" aria-hidden="true"></i> <span data-i18n="stNotify"></span></button>
+        <button class="set-tab" role="tab" data-stab="look"><i class="bi bi-palette ic" aria-hidden="true"></i> <span data-i18n="stLook"></span></button>
+        <button class="set-tab" role="tab" data-stab="general"><i class="bi bi-globe2 ic" aria-hidden="true"></i> <span data-i18n="stGeneral"></span></button>
+      </div>
+      <div class="set-body">
+        <div data-slot="settings-timer"></div>
+        <div data-slot="settings-sound"></div>
+        <div data-slot="settings-notify"></div>
+        <div data-slot="settings-look"></div>
+        <div data-slot="settings-general"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-primary" id="setOk">OK</button></div>
+  </div>
+</div>
