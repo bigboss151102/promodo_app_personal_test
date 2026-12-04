@@ -522,7 +522,11 @@
   .dd-title{font-weight:800;font-size:18px}
   .dd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
   .dd-head .btn{flex-shrink:0;white-space:nowrap}
-  .dd-lunar{color:var(--muted);font-size:14px;margin-top:3px}
+  .dd-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13px;line-height:1.35;
+    color:var(--muted);background:var(--soft);border:1px solid var(--line)}
+  .tag b{color:var(--text);font-weight:600}
+  .tag.now{color:var(--accent);background:var(--accent-soft);border-color:transparent;font-weight:600}
   .dd-empty{color:var(--muted);font-size:13.5px;padding:2px 0}
   .dd-list{display:grid;gap:8px;margin-bottom:14px}
   .dd-item{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:var(--soft);border-radius:13px;border-left:4px solid var(--pc);flex-wrap:wrap}
@@ -1159,8 +1163,6 @@
     more: ['+{n} nữa', '+{n} more'],
     relIn: ['Còn {n} ngày nữa', 'In {n} day|In {n} days'],
     relAgo: ['{n} ngày trước', '{n} day ago|{n} days ago'],
-    lunarText: ['ngày {d} tháng {m}{leap} năm {cc}', 'day {d}, month {m}{leap}, year {cc}'],
-    leapWord: [' (nhuận)', ' (leap)'],
     allDay: ['Cả ngày', 'All day'],
     viewCountdown: ['Xem đếm ngược', 'View countdown'],
     dayEmpty: ['Chưa có sự kiện nào trong ngày này', 'No events on this day'],
@@ -1393,7 +1395,6 @@
   const CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
   const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
   const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
-  const lunarText = d => { const l = toLunar(d); return t('lunarText', { d: l.day, m: l.month, leap: l.leap ? t('leapWord') : '', cc: canChi(l.year) }); };
 
   /* ---------- Giao diện: Sáng / Tối / Tuỳ chỉnh ---------- */
   const hexRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -2367,12 +2368,16 @@
 
   function renderDayDetail(evs){
     const d = toDate(selDay), dl = daysLeft(selDay);
-    const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl });
+    const rel = dl === 0 ? t('today') : dl > 0 ? t('relIn', { n: dl }) : t('relAgo', { n: -dl }), l = toLunar(d);
+    const tag = (ic, h, cls = '') => `<span class="tag ${cls}"><i class="bi bi-${ic} ic" aria-hidden="true"></i><span>${h}</span></span>`;
     $('#dayDetail').innerHTML = `
       <div class="dd-head">
         <div>
           <div class="dd-title">${fmtDate(d).replace(/^./, c => c.toUpperCase())}</div>
-          <div class="dd-lunar">${settings.showLunar ? `<i class="bi bi-moon-stars ic" aria-hidden="true"></i> ${t('lunar')}: ${lunarText(d)} · ` : ''}${rel}</div>
+          <div class="dd-meta">
+            ${tag(dl === 0 ? 'calendar-check' : dl > 0 ? 'hourglass-split' : 'clock-history', rel, dl === 0 ? 'now' : '')}
+            ${settings.showLunar ? tag('moon-stars', `${t('lunar')} <b>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</b> · ${canChi(l.year)}`) : ''}
+          </div>
         </div>
         <button class="btn btn-primary btn-sm" data-add-ev><i class="bi bi-plus-lg ic" aria-hidden="true"></i> ${t('addEvent')}</button>
       </div>
