@@ -1,0 +1,102 @@
+/* Appearance: Light / Dark / Custom (preset themes or picked colors) */
+import { $ } from '../../core/dom.js';
+import { on } from '../../core/bus.js';
+import { settings, saveSettings } from '../../data/settings.repo.js';
+import { t } from '../../i18n/i18n.js';
+import { fillSettings } from './settings-modal.js';
+
+const PRESETS = [
+  { bg: '#eef7f2', accent: '#2e9d6a' },
+  { bg: '#eef4fb', accent: '#2f7fd1' },
+  { bg: '#f4f0fb', accent: '#8b5cf6' },
+  { bg: '#fdf0f3', accent: '#e0567c' },
+  { bg: '#0f1726', accent: '#60a5fa' },
+  { bg: '#1c1512', accent: '#e0a86b' },
+];
+const hexRgb = h => {
+  h = h.replace('#', '');
+  if (h.length === 3) h = [...h].map(c => c + c).join('');
+  return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+};
+const rgbHex = rgb => '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, pct) => {
+  const A = hexRgb(a),
+    B = hexRgb(b);
+  return rgbHex(A.map((v, i) => v + ((B[i] - v) * pct) / 100));
+};
+const luminance = h => {
+  const [r, g, b] = hexRgb(h).map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent'];
+
+// Custom theme: derive the remaining colors from the background + accent colors
+export function applyTheme() {
+  const root = document.documentElement,
+    st = root.style;
+  THEME_VARS.forEach(v => st.removeProperty(v));
+  let base = settings.theme === 'dark' ? 'dark' : 'light',
+    bgColor = base === 'dark' ? '#141210' : '#fbf7f2';
+  if (settings.theme === 'custom') {
+    const { bg, accent } = settings.custom;
+    base = luminance(bg) < 0.18 ? 'dark' : 'light';
+    const dark = base === 'dark',
+      text = dark ? '#f3eee8' : '#29231f';
+    st.setProperty('--bg', bg);
+    st.setProperty('--card', dark ? mix(bg, '#ffffff', 7) : mix(bg, '#ffffff', 78));
+    st.setProperty('--soft', mix(bg, text, dark ? 11 : 5));
+    st.setProperty('--line', mix(bg, text, dark ? 17 : 10));
+    st.setProperty('--input', dark ? mix(bg, '#ffffff', 10) : '#ffffff');
+    st.setProperty('--text', text);
+    st.setProperty('--muted', mix(text, bg, 42));
+    st.setProperty('--accent', accent);
+    bgColor = bg;
+  }
+  root.dataset.base = base;
+  $('meta[name=theme-color]').content = bgColor;
+  renderThemeSettings();
+}
+function renderThemeSettings() {
+  $('#customBox').hidden = settings.theme !== 'custom';
+  const c = settings.custom;
+  $('#presets').innerHTML = PRESETS.map(
+    (p, i) => `
+      <button class="preset ${p.bg === c.bg && p.accent === c.accent ? 'on' : ''}" data-preset="${i}">
+        <span class="pv" style="background:${p.bg}"><i style="background:${p.accent}"></i></span>${t('pr' + i)}
+      </button>`,
+  ).join('');
+  $('#cAccent').value = c.accent;
+  $('#cBg').value = c.bg;
+}
+
+export function initTheme() {
+  $('#presets').onclick = e => {
+    const b = e.target.closest('[data-preset]');
+    if (!b) return;
+    const p = PRESETS[b.dataset.preset];
+    settings.custom = { ...p };
+    settings.theme = 'custom';
+    saveSettings();
+    applyTheme();
+    fillSettings();
+  };
+  $('#cAccent').oninput = e => {
+    settings.custom.accent = e.target.value;
+    settings.theme = 'custom';
+    saveSettings();
+    applyTheme();
+  };
+  $('#cBg').oninput = e => {
+    settings.custom.bg = e.target.value;
+    settings.theme = 'custom';
+    saveSettings();
+    applyTheme();
+  };
+  on('settings:changed', key => {
+    if (key === 'theme') applyTheme();
+  });
+  on('lang:changed', renderThemeSettings);
+}

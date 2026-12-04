@@ -1,0 +1,86 @@
+/* Theater mode: video 2/3 on the left, timer 1/3 on the right */
+body.theater .app {
+  max-width: 2200px;
+}
+/* Video column is at most 2/3 wide, but narrows with the video on short screens; the leftover space goes to the timer column */
+body.theater .pomo {
+  display: grid;
+  grid-template-columns: minmax(0, min(calc(var(--fit-h, 100vh) * 16 / 9), calc((100% - 32px) * 2 / 3))) minmax(320px, 1fr);
+  gap: 0 32px;
+  align-items: start;
+}
+body.theater .music {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body.theater .pomo-main {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* Compact the page header to make room for the video */
+body.theater {
+  padding-top: 14px;
+  padding-bottom: 24px;
+}
+body.theater header {
+  margin-bottom: 12px;
+}
+body.theater .brand-emoji {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  border-radius: 13px;
+}
+body.theater .tabs {
+  margin-bottom: 14px;
+}
+body.theater .tab {
+  padding: 9px 8px;
+}
+body.theater .pomo.card {
+  padding: 20px 26px;
+}
+body.theater footer {
+  display: none;
+}
+/* Video fits the remaining screen space (--fit-h is measured in JS), always keeping 16:9 */
+body.theater .player {
+  width: min(100%, calc(var(--fit-h, 100vh) * 16 / 9));
+}
+/* Timer scales with the screen height */
+body.theater .ring-wrap {
+  width: clamp(170px, calc(100dvh - 390px), 290px);
+  margin: 16px auto 14px;
+}
+body.theater .clock {
+  font-size: 25cqi;
+}
+body.theater .tasks {
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+@media (max-width: 900px) {
+  body.theater .pomo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.theater .pomo-main {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  body.theater .player {
+    width: 100%;
+  }
+  body.theater .ring-wrap {
+    width: min(290px, 74vw);
+  }
+  body.theater .clock {
+    font-size: clamp(50px, 15vw, 72px);
+  }
+}

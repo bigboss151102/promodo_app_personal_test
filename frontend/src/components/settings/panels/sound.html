@@ -1,0 +1,35 @@
+<!-- Settings → Sound -->
+<div data-spanel="sound" hidden>
+  <div class="tp-sub" data-i18n="ytPerMode"></div>
+  <div id="musicLinks"></div>
+  <label class="sw-row"><span data-i18n="musicAuto"></span><input type="checkbox" class="switch" data-set="musicAuto"></label>
+  <div class="vol">
+    <label for="musicVol"><span data-i18n="volMusic"></span><span id="musicVolVal"></span></label>
+    <input type="range" id="musicVol" data-vol="musicVol" min="0" max="100">
+  </div>
+
+  <div class="tp-sub" data-i18n="bellSub"></div>
+  <div class="seg four" data-seg="bellSound">
+    <button data-val="bell" data-i18n="bkBell"></button>
+    <button data-val="digital" data-i18n="bkDigital"></button>
+    <button data-val="wood" data-i18n="bkWood"></button>
+    <button data-val="chime" data-i18n="bkChime"></button>
+  </div>
+  <label class="sw-row"><span data-i18n="bellRepeat"></span>
+    <select class="mini" data-set="bellRepeat" data-num><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  </label>
+  <div class="vol">
+    <label for="bellVol"><span data-i18n="volBell"></span><span id="bellVolVal"></span></label>
+    <div class="vol-row">
+      <input type="range" id="bellVol" data-vol="bellVol" min="0" max="100">
+      <button class="btn btn-ghost btn-sm" id="testBell" style="white-space:nowrap" data-i18n="testBell"></button>
+    </div>
+  </div>
+
+  <div class="tp-sub" data-i18n="tickSub"></div>
+  <label class="sw-row"><span data-i18n="tick"></span><input type="checkbox" class="switch" data-set="tick"></label>
+  <div class="vol">
+    <label for="tickVol"><span data-i18n="volTick"></span><span id="tickVolVal"></span></label>
+    <input type="range" id="tickVol" data-vol="tickVol" min="0" max="100">
+  </div>
+</div>

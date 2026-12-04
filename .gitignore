@@ -1,0 +1,19 @@
+# Frontend
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+
+# Backend (Python)
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+Screenshot*.png

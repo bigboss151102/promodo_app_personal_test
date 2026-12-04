@@ -1,0 +1,111 @@
+/* Background image + glass effect (body.has-bg) — overrides the colors of every area when a background image is on */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: center/cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / var(--bg-dim, 0.3));
+}
+body.has-bg .bg-layer {
+  opacity: 1;
+}
+body.has-bg::before {
+  opacity: 0;
+}
+/* With a background image: always use dark glass + light text (readable on both dark and light images) */
+body.has-bg {
+  --bg: #0f1115;
+  --card: #15171c;
+  --card-o: #15171c;
+  --soft: #272a32;
+  --soft-o: #272a32;
+  --input: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.13);
+  --text: #f4f2ef;
+  --muted: rgba(244, 242, 239, 0.66);
+  --accent-soft: color-mix(in srgb, var(--accent) 24%, transparent);
+  color-scheme: dark;
+  color: var(--text);
+}
+body.has-bg header,
+body.has-bg .tabs,
+body.has-bg .panel {
+  --card: color-mix(in srgb, var(--card-o) var(--glass, 45%), transparent);
+  --soft: color-mix(in srgb, var(--soft-o) var(--glass, 45%), transparent);
+}
+body.has-bg .card,
+body.has-bg .tabs,
+body.has-bg .today,
+body.has-bg .brand-emoji,
+body.has-bg header .icon-btn,
+body.has-bg .tg-top {
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+}
+body.has-bg .tabs {
+  background: var(--card);
+}
+/* Accent (orange) areas also become tinted glass, using the same "Panel transparency" slider */
+body.has-bg {
+  --acc-hi: min(100%, calc(var(--glass, 45%) + 20%));
+  --acc-lo: min(100%, calc(var(--glass, 45%) + 5%));
+}
+body.has-bg .tab[aria-selected='true'],
+body.has-bg .app .btn-primary,
+body.has-bg .day.is-today {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) var(--acc-hi), transparent),
+    color-mix(in srgb, var(--accent) var(--acc-lo), transparent)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.15)),
+    0 8px 24px color-mix(in srgb, var(--accent) 16%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+/* Large Countdown card: dark glass like the Pomodoro card (white text unchanged) */
+body.has-bg .hero {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+body.has-bg .hero::before,
+body.has-bg .hero::after {
+  background: rgba(255, 255, 255, 0.05);
+}
+body.has-bg .unit,
+body.has-bg .hero .chip {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+body.has-bg .hero .badge {
+  background: var(--accent-soft);
+  color: #fff;
+}
+body.has-bg .pomo .btn-primary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mode) var(--acc-hi), transparent), color-mix(in srgb, var(--mode) var(--acc-lo), transparent));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mode) 45%, rgba(255, 255, 255, 0.15)),
+    0 8px 24px color-mix(in srgb, var(--mode) 16%, transparent);
+}
+body.has-bg .tg-top {
+  background: color-mix(in srgb, var(--card-o) 92%, transparent);
+}
+body.has-bg .brand-name {
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+body.has-bg footer {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}

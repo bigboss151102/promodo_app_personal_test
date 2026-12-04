@@ -1,0 +1,43 @@
+/* Tab bar: Pomodoro / Countdown / Calendar */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 20px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+.tab .ic {
+  margin-right: 3px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 13px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.25s;
+  user-select: none;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab[aria-selected='true'] {
+  color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+@media (max-width: 600px) {
+  .tab {
+    font-size: 12.5px;
+    padding: 11px 4px;
+  }
+}

@@ -1,0 +1,200 @@
+/* Base: reset, page layout, shared cards, icons, custom checkboxes, secondary text */
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  transition: background 0.35s;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 56px;
+  font-family:
+    'Be Vietnam Pro',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.35s;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 40rem at -12% -12%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+    radial-gradient(34rem 34rem at 112% 8%, color-mix(in srgb, var(--c-long) 14%, transparent), transparent 62%),
+    radial-gradient(38rem 38rem at 50% 118%, color-mix(in srgb, var(--c-short) 13%, transparent), transparent 62%);
+}
+.app {
+  width: 100%;
+  max-width: 780px;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font-family: inherit;
+}
+
+/* ============ SVG icons & custom checkboxes ============ */
+.ic {
+  display: inline-block;
+  font-size: 1.05em;
+  line-height: 1;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+.ic::before {
+  vertical-align: 0;
+}
+input.cbx {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 2px solid color-mix(in srgb, var(--cbx, var(--accent)) 45%, var(--line));
+  border-radius: 6px;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+input.cbx.round {
+  border-radius: 50%;
+}
+input.cbx::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+input.cbx:hover {
+  border-color: var(--cbx, var(--accent));
+}
+input.cbx:checked {
+  background: var(--cbx, var(--accent));
+  border-color: var(--cbx, var(--accent));
+}
+input.cbx:checked::after {
+  transform: scale(1);
+}
+input.cbx:focus {
+  box-shadow: none;
+}
+input.cbx:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cbx, var(--accent)) 22%, transparent);
+}
+
+/* ============ Shared cards ============ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  transition:
+    background 0.35s,
+    border-color 0.35s;
+}
+.panel {
+  animation: fade 0.35s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 4px 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: inline-block;
+}
+.badge {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.badge.is-today {
+  background: color-mix(in srgb, var(--p2) 16%, var(--card));
+  color: var(--p2);
+}
+.badge.past {
+  background: var(--soft);
+  color: var(--muted);
+}
+.del {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 17px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.del:hover {
+  background: var(--soft);
+  color: var(--p1);
+}
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 20px 0;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 20px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+}

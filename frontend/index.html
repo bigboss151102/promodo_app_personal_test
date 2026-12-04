@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" data-base="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf7f2">
+<title>Pomodoro</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Apply dark theme early to avoid a white flash on page load
+  try { if (JSON.parse(localStorage.getItem('settings') || '{}').theme === 'dark') document.documentElement.dataset.base = 'dark'; } catch {}
+</script>
+</head>
+<body>
+<div class="bg-layer" id="bgLayer"></div>
+<div class="app">
+  <div data-slot="header"></div>
+  <div data-slot="tabs"></div>
+  <div data-slot="pomodoro"></div>
+  <div data-slot="countdown"></div>
+  <div data-slot="calendar"></div>
+  <footer data-i18n="footer"></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Popups: each component mounts its own HTML here -->
+<div data-slot="add-event-modal"></div>
+<div data-slot="task-modal"></div>
+<div data-slot="settings-modal"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
