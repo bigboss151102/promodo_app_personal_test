@@ -1,0 +1,51 @@
+<!-- Cài đặt → Giao diện -->
+<div data-spanel="look" hidden>
+  <div class="tp-sub" data-i18n="modeSub"></div>
+  <div class="seg" data-seg="theme">
+    <button data-val="light"><i class="bi bi-sun ic" aria-hidden="true"></i> <span data-i18n="light"></span></button>
+    <button data-val="dark"><i class="bi bi-moon-stars ic" aria-hidden="true"></i> <span data-i18n="dark"></span></button>
+    <button data-val="custom"><i class="bi bi-palette2 ic" aria-hidden="true"></i> <span data-i18n="customT"></span></button>
+  </div>
+  <div id="customBox">
+    <div class="tp-sub" data-i18n="presetsSub"></div>
+    <div class="presets" id="presets"></div>
+    <div class="tp-sub" data-i18n="ownColor"></div>
+    <div class="tp-colors">
+      <label><span data-i18n="accent"></span> <input type="color" id="cAccent"></label>
+      <label><span data-i18n="bg"></span> <input type="color" id="cBg"></label>
+    </div>
+  </div>
+
+  <div class="tp-sub" data-i18n="bgSub"></div>
+  <div class="bg-grid" id="bgGrid"></div>
+  <div class="bg-tools">
+    <button class="btn btn-ghost btn-sm" id="bgUpload"><i class="bi bi-upload ic" aria-hidden="true"></i> <span data-i18n="bgUpload"></span></button>
+    <span class="hint" style="margin:0" data-i18n="bgHint"></span>
+  </div>
+  <input type="file" id="bgFile" accept="image/*" hidden>
+  <div id="bgAdjust">
+    <div class="vol">
+      <label for="bgDim"><span data-i18n="bgDim"></span><span id="bgDimVal"></span></label>
+      <input type="range" id="bgDim" data-vol="bgDim" min="0" max="80">
+    </div>
+    <div class="vol">
+      <label for="panelClear"><span data-i18n="glass"></span><span id="panelClearVal"></span></label>
+      <input type="range" id="panelClear" data-vol="panelClear" min="0" max="85">
+    </div>
+  </div>
+
+  <div class="tp-sub" data-i18n="startSub"></div>
+  <label class="sw-row"><span data-i18n="defaultTab"></span>
+    <select class="mini" data-set="defaultTab">
+      <option value="last" data-i18n="lastTab"></option><option value="pomo" data-i18n="tabPomo"></option>
+      <option value="count" data-i18n="tabCount"></option><option value="cal" data-i18n="tabCal"></option>
+    </select>
+  </label>
+
+  <div class="tp-sub" data-i18n="calSub"></div>
+  <label class="sw-row"><span data-i18n="weekStart"></span>
+    <select class="mini" data-set="weekStart" data-num><option value="1" data-i18n="monday"></option><option value="0" data-i18n="sunday"></option></select>
+  </label>
+  <label class="sw-row"><span data-i18n="showLunar"></span><input type="checkbox" class="switch" data-set="showLunar"></label>
+  <label class="sw-row"><span data-i18n="showHolidays"></span><input type="checkbox" class="switch" data-set="showHolidays"></label>
+</div>
