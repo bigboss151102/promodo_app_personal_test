@@ -1,0 +1,20 @@
+<!-- Lịch: tiêu đề, chọn chế độ xem, điều hướng, lưới, chi tiết ngày -->
+<section class="panel card" id="panel-cal">
+  <div class="cal-head">
+    <div class="cal-title" id="calTitle"></div>
+    <div class="seg cal-views" id="calViews">
+      <button data-cv="day" data-i18n="vDay"></button>
+      <button data-cv="week" data-i18n="vWeek"></button>
+      <button data-cv="month" data-i18n="vMonth"></button>
+      <button data-cv="year" data-i18n="vYear"></button>
+    </div>
+    <div class="cal-nav">
+      <button class="icon-btn" id="calPrev" data-i18n-title="prev"><i class="bi bi-chevron-left ic" aria-hidden="true"></i></button>
+      <button class="icon-btn" id="calToday" data-i18n="today"></button>
+      <button class="icon-btn" id="calNext" data-i18n-title="next"><i class="bi bi-chevron-right ic" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-hint" id="calHint"></div>
+  <div class="day-detail" id="dayDetail"></div>
+</section>
