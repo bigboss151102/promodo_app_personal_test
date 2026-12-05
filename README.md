@@ -1,4 +1,4 @@
-# Pomodoro
+# Timer Traker
 
 A Pomodoro-style focus app: a timer with YouTube video, a task list, event countdowns and a calendar (lunar calendar, Vietnamese holidays).
 

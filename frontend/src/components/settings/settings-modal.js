@@ -140,5 +140,5 @@ export function initSettings() {
     renderNotifyState();
     toast(settings.notify ? t('notifyOnToast') : t('notifyDenied'), settings.notify || 'warn');
   };
-  $('#testNotify').onclick = () => notify('🍅 Pomodoro', t('testNotifyBody'), true);
+  $('#testNotify').onclick = () => notify(`🍅 ${t('appName')}`, t('testNotifyBody'), true);
 }

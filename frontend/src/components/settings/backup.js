@@ -34,10 +34,10 @@ function exportBackup() {
     const v = store.get(k, undefined);
     if (v !== undefined) data[k] = v;
   });
-  const blob = new Blob([JSON.stringify({ app: 'pomodoro', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'timer-traker', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `pomodoro-backup-${ymd(new Date())}.json`;
+  a.download = `timer-traker-backup-${ymd(new Date())}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(t('exported'), true);
@@ -49,7 +49,7 @@ async function importBackup(file) {
   } catch {
     /* not JSON */
   }
-  if (backup?.app !== 'pomodoro' || typeof backup.data !== 'object' || !backup.data) return toast(t('importBad'), 'warn');
+  if (!['pomodoro', 'timer-traker'].includes(backup?.app) || typeof backup.data !== 'object' || !backup.data) return toast(t('importBad'), 'warn');
   if (!confirm(t('importConfirm'))) return;
   BACKUP_KEYS.forEach(k => (k in backup.data ? store.set(k, backup.data[k]) : store.del(k)));
   location.reload();
