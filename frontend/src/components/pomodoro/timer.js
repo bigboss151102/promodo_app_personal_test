@@ -22,7 +22,7 @@ function renderClock() {
   $('#ringBar').style.strokeDashoffset = RING * (1 - left / total);
   $('#pips .pip.live')?.style.setProperty('--p', 1 - left / total);
   $('#panel-pomo').classList.toggle('running', !!pomo.timer);
-  document.title = pomo.timer ? `${$('#clock').textContent} · ${t('appName')}` : t('appName');
+  document.title = pomo.timer || left < total ? `${$('#clock').textContent} - ${t('mode' + pomo.modeIdx)}` : t('appName');
 }
 const renderStartBtn = () =>
   ($('#startBtn').innerHTML = `<i class="bi bi-${pomo.timer ? 'pause-fill' : 'play-fill'} ic" aria-hidden="true"></i> ${t(pomo.timer ? 'pause' : 'start')}`);
@@ -133,8 +133,8 @@ function finish() {
   }
   const a = t('mode' + ended),
     b = t('mode' + next);
-  toast(t('timeUp', { a, b }) + (taskMsg ? ' · ' + taskMsg : ''), taskMsg ? true : 'bell');
-  notify(t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
+  toast(t('timeUp', { a, b }) + (taskMsg ? ' - ' + taskMsg : ''), taskMsg ? true : 'bell');
+  notify(t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' - ' + taskMsg : ''));
 }
 // Settings → General → Reset session counter
 export function resetCounter() {

@@ -114,6 +114,18 @@ header {
 }
 
 @media (max-width: 600px) {
+  .brand {
+    gap: 10px;
+  }
+  .brand-emoji {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+    border-radius: 13px;
+  }
+  .brand-name {
+    font-size: 18px;
+  }
   .today {
     height: 40px;
     padding: 0 3px;
