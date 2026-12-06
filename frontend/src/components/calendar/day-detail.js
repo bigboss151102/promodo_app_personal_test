@@ -5,7 +5,7 @@ import { isFixedEvent } from '../../data/events.repo.js';
 import { toDate, daysLeft } from '../../lib/date.js';
 import { toLunar, canChi } from '../../lib/lunar.js';
 import { t, fmtDate, capitalize } from '../../i18n/i18n.js';
-import { timeLabel, evIcon } from '../events/format.js';
+import { timeLabel, evIcon, holIcon } from '../events/format.js';
 import { deleteEvent, showInCountdown } from '../events/actions.js';
 import { openAdd, openEdit } from '../countdown/add-event-modal.js';
 import { cal, calHolidays, holLabel } from './state.js';
@@ -33,7 +33,7 @@ export function renderDayDetail(evs) {
         .map(
           h => `
         <div class="dd-item hol ${h[3] ? 'off' : ''}">
-          <span>${h[0]}</span>
+          <span>${holIcon(h)}</span>
           <span class="tm all">${t(h[3] ? 'dayOff' : 'holiday')}</span>
           <span class="n">${esc(holLabel(h))}</span>
         </div>`,

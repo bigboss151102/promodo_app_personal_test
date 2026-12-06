@@ -5,7 +5,7 @@ import { ymd } from '../../lib/date.js';
 import { toLunar } from '../../lib/lunar.js';
 import { t } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
-import { timeLabel, evPrefix } from '../events/format.js';
+import { timeLabel, evPrefix, holIcon } from '../events/format.js';
 import { cal, calHolidays, isOff, holLabel } from './state.js';
 
 export function renderMonth(byDate) {
@@ -28,14 +28,14 @@ export function renderMonth(byDate) {
     const evs = byDate[s] || [],
       hols = calHolidays(s, evs);
     const chips = [
-      ...hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}">${h[0]} ${esc(holLabel(h))}</span>`),
+      ...hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}">${holIcon(h)} ${esc(holLabel(h))}</span>`),
       ...evs.map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`),
     ];
     const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
     const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', isOff(s) && 'off', s === todayS && 'is-today', s === cal.selDay && 'sel']
       .filter(Boolean)
       .join(' ');
-    html += `<button class="${cls}" data-date="${s}" title="${esc([...hols.map(h => `${h[0]} ${holLabel(h)}`), ...evs.map(e => `${evPrefix(e)}${e.time ? timeLabel(e) + ' ' : ''}${e.name}`)].join('\n'))}">
+    html += `<button class="${cls}" data-date="${s}" title="${esc([...hols.map(h => holLabel(h)), ...evs.map(e => `${evPrefix(e)}${e.time ? timeLabel(e) + ' ' : ''}${e.name}`)].join('\n'))}">
         <span class="d-top"><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span><span class="sd">${d.getDate()}</span></span>
         <span class="evs">${chips.slice(0, 2).join('')}${chips.length > 2 ? `<span class="more">${t('more', { n: chips.length - 2 })}</span>` : ''}</span>
       </button>`;

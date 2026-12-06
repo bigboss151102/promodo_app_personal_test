@@ -6,7 +6,7 @@ import { toLunar } from '../../lib/lunar.js';
 import { evStart, evEnd, timeRange, isMulti } from '../../lib/event-time.js';
 import { t } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
-import { evPrefix } from '../events/format.js';
+import { evPrefix, holIcon } from '../events/format.js';
 import { cal, HOUR, calHolidays, isOff, holLabel } from './state.js';
 
 const wdName = d => WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][d.getDay()];
@@ -79,7 +79,7 @@ export function renderGrid(byDate) {
       .filter(Boolean)
       .join(' ');
     head += `<button class="tg-dh ${cls}" data-date="${s}"><span>${wdName(d)}</span><b>${d.getDate()}</b>${settings.showLunar ? `<small>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</small>` : ''}</button>`;
-    allDay += `<div class="tg-ad" data-date="${s}">${hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}" title="${esc(holLabel(h))}">${h[0]} ${esc(holLabel(h))}</span>`).join('')}${evs
+    allDay += `<div class="tg-ad" data-date="${s}">${hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}" title="${esc(holLabel(h))}">${holIcon(h)} ${esc(holLabel(h))}</span>`).join('')}${evs
       .filter(e => !e.time || isMulti(e))
       .map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${evPrefix(e)}${esc(e.name)}</span>`)
       .join('')}</div>`;

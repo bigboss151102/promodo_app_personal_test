@@ -3,8 +3,10 @@ import { toDate, daysLeft, dm } from '../../lib/date.js';
 import { eventTime, isMulti, timeRange, evDays } from '../../lib/event-time.js';
 import { t, locale, fmtDate } from '../../i18n/i18n.js';
 
-export const evPrefix = e => (e.emoji ? `${e.emoji} ` : '');
-export const evIcon = e => e.emoji || '<i class="bi bi-calendar-event ic" aria-hidden="true"></i>';
+const isIconName = v => /^[a-z0-9-]+$/.test(v || '');
+export const evPrefix = () => '';
+export const evIcon = e => `<i class="bi bi-${isIconName(e?.emoji) ? e.emoji : 'calendar-event'} ic" aria-hidden="true"></i>`;
+export const holIcon = h => `<i class="bi bi-${isIconName(h?.[0]) ? h[0] : 'calendar-event'} ic" aria-hidden="true"></i>`;
 
 // "09:00–10:00" · "All day" · "09:00 · until 04/12 17:00" (multi-day)
 export const timeLabel = e =>

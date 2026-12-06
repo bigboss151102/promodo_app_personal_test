@@ -19,33 +19,7 @@ const changed = () => {
   emit('events:changed');
 };
 
-// An earlier version replaced event emojis with icon names (e.g. "tree"): convert them back to emojis
-const ICON_TO_EMOJI = {
-  balloon: '🎉',
-  cake2: '🎂',
-  airplane: '✈️',
-  book: '📚',
-  briefcase: '💼',
-  'pin-angle': '📌',
-  heart: '❤️',
-  tree: '🎄',
-  'envelope-paper-heart': '🧧',
-  umbrella: '🏖️',
-  mortarboard: '🎓',
-  star: '⭐',
-  hospital: '🏥',
-  trophy: '⚽',
-  'cup-hot': '🍜',
-  gift: '🎉',
-  stars: '⭐',
-  'suitcase-lg': '✈️',
-  laptop: '💼',
-  'heart-pulse': '🏥',
-  capsule: '🏥',
-  people: '❤️',
-  'music-note-beamed': '🎉',
-  'calendar-event': '📌',
-};
+const FIXED_ICONS = { 1: 'tree', 2: 'stars', 3: 'envelope-paper-heart' };
 const isIconName = v => /^[a-z0-9-]+$/.test(v || '');
 
 // First launch: preload Christmas, New Year and the upcoming Tet (fixed holidays, not editable)
@@ -53,9 +27,9 @@ function defaultEvents() {
   const thisYear = new Date().getFullYear();
   const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
   return [
-    { id: 1, fixed: true, emoji: '🎄', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
-    { id: 2, fixed: true, emoji: '🎉', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
-    { id: 3, fixed: true, emoji: '🧧', name: t('evTet'), date: nextTet },
+    { id: 1, fixed: true, emoji: 'tree', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
+    { id: 2, fixed: true, emoji: 'stars', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
+    { id: 3, fixed: true, emoji: 'envelope-paper-heart', name: t('evTet'), date: nextTet },
   ];
 }
 export const isFixedEvent = e => !!e && (!!e.fixed || [1, 2, 3].some(id => sameId(e.id, id)));
@@ -65,16 +39,25 @@ export async function loadEvents() {
   // Convert items from the old "Priorities" tab into events
   const oldTasks = await source.read('tasks', null);
   if (oldTasks) {
-    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, emoji: '📌', name: x.title, date: x.due || ymd(new Date()) }));
+    oldTasks.filter(x => !x.done).forEach(x => events.push({ id: x.id, name: x.title, date: x.due || ymd(new Date()) }));
     source.remove('tasks');
     persist('countdownEvents', events);
   }
-  if (events.some(e => isIconName(e.emoji))) {
-    events.forEach(e => {
-      if (isIconName(e.emoji)) e.emoji = ICON_TO_EMOJI[e.emoji] || '📌';
-    });
-    persist('countdownEvents', events);
-  }
+  let migrated = false;
+  events.forEach(e => {
+    if (isFixedEvent(e)) {
+      const icon = FIXED_ICONS[Number(e.id)] || 'calendar-event';
+      if (e.emoji !== icon || !e.fixed) {
+        e.emoji = icon;
+        e.fixed = true;
+        migrated = true;
+      }
+    } else if (e.emoji && !isIconName(e.emoji)) {
+      delete e.emoji;
+      migrated = true;
+    }
+  });
+  if (migrated) persist('countdownEvents', events);
   activeId = await source.read('countdownActive', null);
 }
 
