@@ -16,6 +16,8 @@ export const STRINGS = {
   start: ['Bắt đầu', 'Start'],
   pause: ['Tạm dừng', 'Pause'],
   reset: ['Đặt lại', 'Reset'],
+  ringTip: ['Bấm để Bắt đầu / Tạm dừng', 'Click to Start / Pause'],
+  endsAt: ['Dự kiến xong lúc {x}', 'Ends at {x}'],
   pipsTip: ['{c}/{n} phiên {focus} - {long} sau {r} phiên nữa - Tổng {done} phiên', '{c}/{n} {focus} sessions - {long} in {r} more - {done} total'],
   pipsDone: ['Xong một chu kỳ - Đang {long} - Tổng {done} phiên', 'Cycle complete - On {long} - {done} total'],
   workingOn: ['Đang làm:', 'Working on:'],
