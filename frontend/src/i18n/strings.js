@@ -1,6 +1,7 @@
 /* The app's text table: each key maps to [Vietnamese, English].
    {x} is a variable; "one|many" picks a form by variable n (n = 1 → the first). To add text: add a line here, then use t('key'). */
 export const STRINGS = {
+  appName: ['Timer Traker', 'Timer Traker'],
   settings: ['Cài đặt', 'Settings'],
   close: ['Đóng', 'Close'],
   tabPomo: ['Pomodoro', 'Pomodoro'],

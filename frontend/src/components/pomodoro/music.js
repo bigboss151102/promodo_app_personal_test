@@ -32,6 +32,7 @@ function renderPlayerMsg() {
   const msg = esc(t(lastMsg.key, { ...lastMsg.vars, mode: t('mode' + (lastMsg.m ?? pomo.modeIdx)) }));
   const err = /^yt(Err|BadLink|LoadFail)/.test(lastMsg.key);
   $('#playerMsg').innerHTML = (err ? '<i class="bi bi-exclamation-triangle-fill ic" style="color:var(--p3)" aria-hidden="true"></i> ' : '') + msg;
+  fitPlayer();
 }
 function savePos() {
   if (!ytReady || loadedMode == null || cueOnly || !parseYT(loadedUrl) || !yt.getCurrentTime) return;

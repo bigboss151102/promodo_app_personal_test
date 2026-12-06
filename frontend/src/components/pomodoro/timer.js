@@ -22,7 +22,7 @@ function renderClock() {
   $('#ringBar').style.strokeDashoffset = RING * (1 - left / total);
   $('#pips .pip.live')?.style.setProperty('--p', 1 - left / total);
   $('#panel-pomo').classList.toggle('running', !!pomo.timer);
-  document.title = pomo.timer ? `${$('#clock').textContent} · Pomodoro` : 'Pomodoro';
+  document.title = pomo.timer ? `${$('#clock').textContent} · ${t('appName')}` : t('appName');
 }
 const renderStartBtn = () =>
   ($('#startBtn').innerHTML = `<i class="bi bi-${pomo.timer ? 'pause-fill' : 'play-fill'} ic" aria-hidden="true"></i> ${t(pomo.timer ? 'pause' : 'start')}`);

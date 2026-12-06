@@ -1,4 +1,4 @@
-/* Theater mode: video takes 2/3 of the screen, timer 1/3 */
+/* Theater mode: video takes ~80% of the screen, timer ~20% */
 import { $ } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
@@ -17,12 +17,16 @@ export function applyTheater() {
   b.innerHTML = (theater ? ICON_MIN : ICON_MAX) + ` <span>${t(theater ? 'theaterOff' : 'theaterOn')}</span>`;
   fitPlayer();
 }
-// Measure the space from the top of the video to the bottom of the screen so the video does not overflow in Theater mode
+// Measure the exact space below the top of the video so the video maximizes height without overflowing in Theater mode
 export function fitPlayer() {
   const panel = $('#panel-pomo');
   if (!document.body.classList.contains('theater') || innerWidth <= 900) return panel.style.removeProperty('--fit-h');
   const top = $('.player').getBoundingClientRect().top + scrollY;
-  panel.style.setProperty('--fit-h', Math.max(200, innerHeight - top - 60) + 'px'); // 60 = status line + card bottom padding
+  const msg = $('#playerMsg');
+  const cardPadB = parseFloat(getComputedStyle(panel).paddingBottom) || 0;
+  const bodyPadB = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+  const msgSpace = msg ? msg.offsetHeight + (parseFloat(getComputedStyle(msg).marginTop) || 0) : 0;
+  panel.style.setProperty('--fit-h', Math.max(200, innerHeight - top - Math.ceil(msgSpace + cardPadB + bodyPadB) - 2) + 'px');
 }
 export function setTheater(on) {
   theater = on;
