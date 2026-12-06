@@ -1,9 +1,8 @@
-/* Add event popup */
+/* Add / Edit event popup */
 form.add {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 16px 10px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 form.add .dt {
   grid-column: 1 / -1;

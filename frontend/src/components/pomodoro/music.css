@@ -1,9 +1,12 @@
-/* YouTube video & music, ⚙ menu */
+/* YouTube video & music, inline popover for changing video */
 .music {
   margin-top: 28px;
   padding-top: 22px;
   border-top: 1px solid var(--line);
   text-align: left;
+}
+.music-bar {
+  position: relative;
 }
 .music-head {
   display: flex;
@@ -43,73 +46,11 @@
   color: var(--mode);
   background: color-mix(in srgb, var(--mode) 12%, var(--card));
 }
-#musicMenuBtn {
-  width: 34px;
-  height: 32px;
-  justify-content: center;
-  padding: 0;
-  font-size: 16px;
-}
-/* Small menu of the ⚙ button on the video frame */
-.menu-wrap {
-  position: relative;
-}
-.pop-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 30;
-  width: 264px;
-  padding: 6px;
-  border-radius: 14px;
-  text-align: left;
-  background: var(--card-o);
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
-  animation: pmIn 0.14s ease-out;
-}
 @keyframes pmIn {
   from {
     opacity: 0;
     transform: translateY(-4px);
   }
-}
-.pm-head {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  padding: 6px 10px 4px;
-}
-.pm-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  border: 0;
-  background: none;
-  padding: 9px 10px;
-  border-radius: 9px;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  text-align: left;
-}
-.pm-item .ic {
-  color: var(--muted);
-  font-size: 15px;
-}
-.pm-item:hover {
-  background: var(--soft);
-}
-.pm-item:hover .ic {
-  color: var(--mode);
-}
-.pm-item + .pm-item {
-  margin-top: 2px;
 }
 form.yt-link {
   display: grid;
@@ -122,6 +63,34 @@ form.yt-link.has-err {
 }
 form.yt-link.can-cancel {
   grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+/* Compact floating box under "Change video" so opening it never resizes or jumps the video */
+form.yt-link.is-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  width: min(400px, 100%);
+  margin: 0;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--card-o);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  animation: pmIn 0.14s ease-out;
+}
+form.yt-link.is-pop.has-err {
+  margin-bottom: 0;
+  padding-bottom: 26px;
+}
+form.yt-link.is-pop .yt-mode {
+  display: none;
+}
+form.yt-link.is-pop input {
+  padding: 8px 10px;
+  font-size: 13.5px;
 }
 .yt-mode {
   display: inline-flex;
@@ -163,10 +132,10 @@ form.yt-link input {
 }
 
 @media (max-width: 600px) {
-  form.yt-link {
+  form.yt-link:not(.is-pop) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  form.yt-link.can-cancel {
+  form.yt-link.can-cancel:not(.is-pop) {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
   .yt-mode {

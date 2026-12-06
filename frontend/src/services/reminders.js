@@ -4,6 +4,7 @@ import { settings } from '../data/settings.repo.js';
 import { allEvents } from '../data/events.repo.js';
 import { eventTime } from '../lib/event-time.js';
 import { t } from '../i18n/i18n.js';
+import { evPrefix } from '../components/events/format.js';
 import { toast } from '../ui/toast.js';
 import { ring } from './audio.js';
 import { notify } from './notify.js';
@@ -23,7 +24,7 @@ export function checkReminders() {
     const body = t('remindBody', { time: e.time, n: Math.ceil(diff / 6e4) });
     ring(1);
     toast(`${e.name} · ${body}`, 'bell');
-    notify(`${e.emoji} ${e.name}`, body);
+    notify(`${evPrefix(e)}${e.name}`, body);
   });
   const live = new Set(events.filter(e => e.time).map(remindKey));
   Object.keys(reminded).forEach(k => {

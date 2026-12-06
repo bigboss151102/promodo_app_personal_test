@@ -45,10 +45,19 @@
   height: 14px;
   border-radius: 50%;
 }
+.tp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
 .tp-colors {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+.tp-colors.three {
+  grid-template-columns: repeat(3, 1fr);
 }
 .tp-colors label {
   display: flex;
@@ -340,6 +349,9 @@ kbd {
   }
   .bg-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .tp-colors.three {
+    grid-template-columns: 1fr;
   }
   .link-row {
     grid-template-columns: 1fr;

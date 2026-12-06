@@ -1,5 +1,5 @@
-/* Appearance: Light / Dark / Custom (preset themes or picked colors) */
-import { $ } from '../../core/dom.js';
+/* Appearance: Light / Dark / Custom (preset themes or picked colors) & Pomodoro mode colors */
+import { $, $$ } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { settings, saveSettings } from '../../data/settings.repo.js';
 import { t } from '../../i18n/i18n.js';
@@ -32,12 +32,21 @@ const luminance = h => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent'];
+const POMO_COLOR_VARS = { focus: '--c-focus', short: '--c-short', long: '--c-long' };
+const POMO_COLOR_FALLBACKS = { focus: '--accent', short: '--c-short', long: '--c-long' };
+
+const toHex = c => {
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+  const m = c.match(/\d+/g);
+  return m ? rgbHex(m.slice(0, 3).map(Number)) : '#000000';
+};
 
 // Custom theme: derive the remaining colors from the background + accent colors
 export function applyTheme() {
   const root = document.documentElement,
     st = root.style;
   THEME_VARS.forEach(v => st.removeProperty(v));
+  Object.values(POMO_COLOR_VARS).forEach(v => st.removeProperty(v));
   let base = settings.theme === 'dark' ? 'dark' : 'light',
     bgColor = base === 'dark' ? '#141210' : '#fbf7f2';
   if (settings.theme === 'custom') {
@@ -56,6 +65,9 @@ export function applyTheme() {
     bgColor = bg;
   }
   root.dataset.base = base;
+  Object.entries(POMO_COLOR_VARS).forEach(([k, v]) => {
+    if (settings.pomoColors?.[k]) st.setProperty(v, settings.pomoColors[k]);
+  });
   $('meta[name=theme-color]').content = bgColor;
   renderThemeSettings();
 }
@@ -70,6 +82,13 @@ function renderThemeSettings() {
   ).join('');
   $('#cAccent').value = c.accent;
   $('#cBg').value = c.bg;
+  const cs = getComputedStyle(document.documentElement),
+    pc = settings.pomoColors || {};
+  $$('[data-pomo-color]').forEach(el => {
+    const k = el.dataset.pomoColor;
+    el.value = toHex(pc[k] || cs.getPropertyValue(POMO_COLOR_FALLBACKS[k]).trim());
+  });
+  $('#pomoColorsReset').hidden = !Object.values(pc).some(Boolean);
 }
 
 export function initTheme() {
@@ -95,8 +114,21 @@ export function initTheme() {
     saveSettings();
     applyTheme();
   };
+  $$('[data-pomo-color]').forEach(el => {
+    el.oninput = e => {
+      settings.pomoColors[el.dataset.pomoColor] = e.target.value;
+      saveSettings();
+      applyTheme();
+    };
+  });
+  $('#pomoColorsReset').onclick = () => {
+    settings.pomoColors = { focus: '', short: '', long: '' };
+    saveSettings();
+    applyTheme();
+  };
   on('settings:changed', key => {
     if (key === 'theme') applyTheme();
   });
+  on('settings:filled', renderThemeSettings);
   on('lang:changed', renderThemeSettings);
 }

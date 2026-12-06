@@ -1,12 +1,13 @@
 /* Calendar: details of the selected day (below the grid) */
 import { $, esc } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
+import { isFixedEvent } from '../../data/events.repo.js';
 import { toDate, daysLeft } from '../../lib/date.js';
 import { toLunar, canChi } from '../../lib/lunar.js';
 import { t, fmtDate, capitalize } from '../../i18n/i18n.js';
-import { timeLabel } from '../events/format.js';
+import { timeLabel, evIcon } from '../events/format.js';
 import { deleteEvent, showInCountdown } from '../events/actions.js';
-import { openAdd } from '../countdown/add-event-modal.js';
+import { openAdd, openEdit } from '../countdown/add-event-modal.js';
 import { cal, calHolidays, holLabel } from './state.js';
 
 const tag = (ic, h, cls = '') => `<span class="tag ${cls}"><i class="bi bi-${ic} ic" aria-hidden="true"></i><span>${h}</span></span>`;
@@ -41,9 +42,10 @@ export function renderDayDetail(evs) {
         .map(
           e => `
         <div class="dd-item p0" data-id="${e.id}">
-          <span>${e.emoji}</span>
+          <span>${evIcon(e)}</span>
           <span class="tm ${e.time ? '' : 'all'}">${timeLabel(e)}</span>
           <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
+          ${isFixedEvent(e) ? '' : `<button class="edit-btn" data-edit="${e.id}" title="${t('editEvent')}"><i class="bi bi-pencil" aria-hidden="true"></i></button>`}
           <button class="del" data-del="${e.id}" title="${t('del')}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>`,
         )
@@ -54,6 +56,8 @@ export function initDayDetail() {
   $('#dayDetail').onclick = e => {
     const del = e.target.closest('[data-del]');
     if (del) return deleteEvent(del.dataset.del);
+    const edit = e.target.closest('[data-edit]');
+    if (edit) return openEdit(edit.dataset.edit);
     if (e.target.closest('[data-add-ev]')) return openAdd({ date: cal.selDay, allDay: true });
     if (e.target.closest('[data-go]')) showInCountdown(e.target.closest('[data-id]').dataset.id);
   };

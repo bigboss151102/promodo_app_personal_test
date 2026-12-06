@@ -1,11 +1,11 @@
 /* Calendar: drag and drop events (mouse: drag right away · touch: long-press, then drag); drag the bottom edge to change the end time */
 import { $, $$, esc } from '../../core/dom.js';
-import { findEvent, updateEvent } from '../../data/events.repo.js';
+import { findEvent, updateEvent, isFixedEvent } from '../../data/events.repo.js';
 import { ymd, toDate, addDays, fromMin } from '../../lib/date.js';
 import { eventTime, evStart, evEnd, evEndDT, isMulti } from '../../lib/event-time.js';
 import { t, locale } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
-import { timeLabel } from '../events/format.js';
+import { timeLabel, evPrefix } from '../events/format.js';
 import { cal, HOUR, SNAP } from './state.js';
 
 let drag = null,
@@ -25,7 +25,7 @@ function startDrag() {
   if (!drag.resize) {
     drag.ghost = document.createElement('div');
     drag.ghost.className = 'drag-ghost';
-    drag.ghost.textContent = `${drag.ev.emoji} ${drag.ev.name}`;
+    drag.ghost.textContent = `${evPrefix(drag.ev)}${drag.ev.name}`;
     document.body.append(drag.ghost);
   }
   if (drag.touch) navigator.vibrate?.(12);
@@ -46,7 +46,7 @@ function showPreview(col, st, en) {
   const h = ((en - st) * HOUR) / 60;
   p.classList.toggle('short', h < 36);
   p.style.cssText = `top:${(st * HOUR) / 60}px;height:${Math.max(h, 18) - 2}px;left:2px;right:2px`;
-  p.innerHTML = `<b>${drag.ev.emoji} ${esc(drag.ev.name)}</b><span>${fromMin(st)}–${fromMin(en)}</span>`;
+  p.innerHTML = `<b>${evPrefix(drag.ev)}${esc(drag.ev.name)}</b><span>${fromMin(st)}–${fromMin(en)}</span>`;
 }
 function moveDrag() {
   const { ev, x, y } = drag;
@@ -145,7 +145,7 @@ export function initDragDrop() {
   $('#calGrid').addEventListener('pointerdown', e => {
     const el = e.target.closest('[data-eid]'),
       ev = el && findEvent(el.dataset.eid);
-    if (!ev || e.button !== 0 || drag) return;
+    if (!ev || isFixedEvent(ev) || e.button !== 0 || drag) return;
     drag = {
       el,
       ev,

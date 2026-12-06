@@ -105,8 +105,10 @@ header {
 }
 #setBtn {
   padding: 0;
-  width: 40px;
-  font-size: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  font-size: 20px;
   justify-content: center;
 }
 
@@ -124,6 +126,9 @@ header {
     display: none;
   }
   #setBtn {
-    width: 36px;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    font-size: 18px;
   }
 }

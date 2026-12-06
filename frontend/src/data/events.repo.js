@@ -48,16 +48,17 @@ const ICON_TO_EMOJI = {
 };
 const isIconName = v => /^[a-z0-9-]+$/.test(v || '');
 
-// First launch: preload Christmas, New Year and the upcoming Tet
+// First launch: preload Christmas, New Year and the upcoming Tet (fixed holidays, not editable)
 function defaultEvents() {
   const thisYear = new Date().getFullYear();
   const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
   return [
-    { id: 1, emoji: '🎄', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
-    { id: 2, emoji: '🎉', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
-    { id: 3, emoji: '🧧', name: t('evTet'), date: nextTet },
+    { id: 1, fixed: true, emoji: '🎄', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
+    { id: 2, fixed: true, emoji: '🎉', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
+    { id: 3, fixed: true, emoji: '🧧', name: t('evTet'), date: nextTet },
   ];
 }
+export const isFixedEvent = e => !!e && (!!e.fixed || [1, 2, 3].some(id => sameId(e.id, id)));
 
 export async function loadEvents() {
   events = (await source.read('countdownEvents', null)) || defaultEvents();
@@ -81,7 +82,7 @@ export const allEvents = () => events;
 export const findEvent = id => events.find(e => sameId(e.id, id));
 export const activeEventId = () => activeId;
 
-// fields: { emoji, name, date, time?, end?, endDate? }
+// fields: { name, date, emoji?, time?, end?, endDate? }
 export function addEvent(fields) {
   const now = nowISO(),
     e = { id: newId(), ...fields, createdAt: now, updatedAt: now };
@@ -93,7 +94,7 @@ export function addEvent(fields) {
 // patch: fields to change; a null/undefined value deletes that field
 export function updateEvent(id, patch) {
   const e = findEvent(id);
-  if (!e) return;
+  if (!e || isFixedEvent(e)) return;
   Object.entries(patch).forEach(([k, v]) => {
     if (v == null) delete e[k];
     else e[k] = v;
