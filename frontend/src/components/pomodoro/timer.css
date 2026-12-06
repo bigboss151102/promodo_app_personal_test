@@ -120,8 +120,16 @@
   background: linear-gradient(135deg, color-mix(in srgb, var(--mode) 80%, white), var(--mode));
   box-shadow: 0 8px 20px color-mix(in srgb, var(--mode) 32%, transparent);
 }
-#startBtn {
-  min-width: 160px;
+.pomo-main .row .btn {
+  min-width: 148px;
+}
+
+@media (max-width: 600px) {
+  .pomo-main .row .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 14px;
+  }
 }
 .cur-task {
   margin-top: 16px;

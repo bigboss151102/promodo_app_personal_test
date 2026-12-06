@@ -29,9 +29,10 @@ function openTaskModal(task = null, focusEst = false) {
 }
 
 export function renderTasks() {
-  const tasks = allTasks();
-  $('#taskList').innerHTML = tasks.length
-    ? tasks
+  const tasks = allTasks(),
+    ordered = [...tasks.filter(x => !x.done), ...tasks.filter(x => x.done)];
+  $('#taskList').innerHTML = ordered.length
+    ? ordered
         .map(
           x => `
       <div class="task ${isCurrentTask(x) ? 'on' : ''} ${x.done ? 'done' : ''}" data-tid="${x.id}" ${x.done ? '' : `title="${t('taskPick')}"`}>
@@ -43,7 +44,7 @@ export function renderTasks() {
         )
         .join('')
     : `<div class="empty" style="padding:6px 0">${t('taskEmpty')}</div>`;
-  $('#taskClear').hidden = !tasks.some(x => x.done);
+  $('#tasksFoot').hidden = !tasks.some(x => x.done);
 }
 // Called when a Focus session ends; returns a message if the current task was just completed
 export function creditTask() {

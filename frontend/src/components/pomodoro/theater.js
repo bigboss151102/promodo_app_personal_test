@@ -17,16 +17,25 @@ export function applyTheater() {
   b.innerHTML = (theater ? ICON_MIN : ICON_MAX) + ` <span>${t(theater ? 'theaterOff' : 'theaterOn')}</span>`;
   fitPlayer();
 }
-// Measure the exact space below the top of the video so the video maximizes height without overflowing in Theater mode
+// Measure the exact space below the top of the video so both columns stay within the viewport without overflowing
 export function fitPlayer() {
   const panel = $('#panel-pomo');
-  if (!document.body.classList.contains('theater') || innerWidth <= 900) return panel.style.removeProperty('--fit-h');
+  if (!document.body.classList.contains('theater') || innerWidth <= 900) {
+    panel.style.removeProperty('--fit-h');
+    panel.style.removeProperty('--pomo-h');
+    return;
+  }
   const top = $('.player').getBoundingClientRect().top + scrollY;
   const msg = $('#playerMsg');
   const cardPadB = parseFloat(getComputedStyle(panel).paddingBottom) || 0;
   const bodyPadB = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
   const msgSpace = msg ? msg.offsetHeight + (parseFloat(getComputedStyle(msg).marginTop) || 0) : 0;
-  panel.style.setProperty('--fit-h', Math.max(200, innerHeight - top - Math.ceil(msgSpace + cardPadB + bodyPadB) - 2) + 'px');
+  const bottomReserve = Math.ceil(cardPadB + bodyPadB) + 2;
+  panel.style.setProperty('--fit-h', Math.max(200, innerHeight - top - Math.ceil(msgSpace) - bottomReserve) + 'px');
+  const pomoTop = $('.pomo-main').getBoundingClientRect().top + scrollY;
+  const viewportAvail = innerHeight - pomoTop - bottomReserve;
+  const musicH = $('.music').offsetHeight;
+  panel.style.setProperty('--pomo-h', Math.max(320, Math.min(viewportAvail, Math.max(musicH, 480))) + 'px');
 }
 export function setTheater(on) {
   theater = on;
