@@ -5,10 +5,34 @@
   border-top: 1px solid var(--line);
   text-align: left;
 }
-.head-tools {
-  display: flex;
+.tasks .music-head {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.task-add-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--mode) 28%, var(--line));
+  background: color-mix(in srgb, var(--mode) 12%, var(--card));
+  color: var(--mode);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.15s;
+}
+.task-add-btn:hover {
+  background: color-mix(in srgb, var(--mode) 20%, var(--card));
+  border-color: var(--mode);
+}
+.tasks-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
 }
 form.task-add {
   display: grid;
