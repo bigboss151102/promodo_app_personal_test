@@ -3,15 +3,15 @@ import html from './countdown.html?raw';
 import { $, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { settings } from '../../data/settings.repo.js';
-import { allEvents, activeEventId, setActiveEvent } from '../../data/events.repo.js';
+import { allEvents, activeEventId, setActiveEvent, isFixedEvent } from '../../data/events.repo.js';
 import { pad } from '../../lib/date.js';
 import { toLunar } from '../../lib/lunar.js';
 import { eventTime, sortEvents } from '../../lib/event-time.js';
 import { sameId } from '../../lib/id.js';
 import { t } from '../../i18n/i18n.js';
-import { whenParts, partHTML, status } from '../events/format.js';
+import { whenParts, partHTML, status, evIcon } from '../events/format.js';
 import { deleteEvent } from '../events/actions.js';
-import { openAdd } from './add-event-modal.js';
+import { openAdd, openEdit } from './add-event-modal.js';
 
 // Event shown in the large card: the selected event, or the nearest one if none is selected
 const heroEvent = () => {
@@ -42,7 +42,7 @@ export function renderHero() {
   const parts = whenParts(e);
   if (settings.showLunar) parts.push(['moon-stars', `${t('lunar')} ${l.day}/${l.month}${l.leap ? t('leapShort') : ''}`]);
   h.innerHTML = `
-      <div class="hero-emoji">${e.emoji}</div>
+      <div class="hero-emoji">${evIcon(e)}</div>
       <div class="hero-title">${esc(e.name)}</div>
       <div class="when">${parts.map(x => partHTML(x, 'chip')).join('')}</div>
       ${
@@ -60,7 +60,7 @@ export function renderList() {
         .map(e => {
           const [st, cls] = status(e);
           return `<div class="item ${cur && e.id === cur.id ? 'active' : ''}" data-id="${e.id}">
-        <div class="em">${e.emoji}</div>
+        <div class="em">${evIcon(e)}</div>
         <div class="info">
           <div class="name">${esc(e.name)}</div>
           <div class="date">${whenParts(e)
@@ -68,7 +68,10 @@ export function renderList() {
             .join('')}</div>
         </div>
         <span class="badge ${cls}">${st}</span>
-        <button class="del" title="${t('del')}" data-del="${e.id}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <div class="item-acts">
+          ${isFixedEvent(e) ? '' : `<button class="edit-btn" title="${t('editEvent')}" data-edit="${e.id}"><i class="bi bi-pencil" aria-hidden="true"></i></button>`}
+          <button class="del" title="${t('del')}" data-del="${e.id}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
       </div>`;
         })
         .join('')
@@ -84,6 +87,8 @@ export function initCountdown() {
   $('#list').onclick = ev => {
     const del = ev.target.closest('[data-del]');
     if (del) return deleteEvent(del.dataset.del);
+    const edit = ev.target.closest('[data-edit]');
+    if (edit) return openEdit(edit.dataset.edit);
     const item = ev.target.closest('.item');
     if (item) {
       setActiveEvent(item.dataset.id);

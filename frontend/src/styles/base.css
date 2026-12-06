@@ -159,7 +159,8 @@ input.cbx:focus-visible {
   background: var(--soft);
   color: var(--muted);
 }
-.del {
+.del,
+.edit-btn {
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -170,9 +171,16 @@ input.cbx:focus-visible {
   line-height: 1;
   flex-shrink: 0;
 }
+.edit-btn {
+  font-size: 15px;
+}
 .del:hover {
   background: var(--soft);
   color: var(--p1);
+}
+.edit-btn:hover {
+  background: var(--soft);
+  color: var(--accent);
 }
 .empty {
   color: var(--muted);

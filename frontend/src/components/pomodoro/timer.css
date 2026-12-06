@@ -1,7 +1,7 @@
 /* Pomodoro: mode selector, timer ring, session ticks, Start button */
 .pomo {
   text-align: center;
-  --mode: var(--accent);
+  --mode: var(--c-focus, var(--accent));
 }
 .pomo[data-mode='1'] {
   --mode: var(--c-short);

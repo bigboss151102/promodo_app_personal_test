@@ -1,14 +1,15 @@
-/* Add event popup (shared by Countdown and Calendar) */
+/* Add / Edit event popup (shared by Countdown and Calendar) */
 import html from './add-event-modal.html?raw';
 import { $, mount } from '../../core/dom.js';
+import { findEvent, isFixedEvent } from '../../data/events.repo.js';
 import { fromMin } from '../../lib/date.js';
 import { t } from '../../i18n/i18n.js';
 import { clearErrors, fieldError, validate } from '../../ui/form.js';
 import { picker } from '../../ui/picker.js';
 import { closableModal } from '../../ui/modal.js';
-import { createEvent } from '../events/actions.js';
+import { createEvent, editEvent } from '../events/actions.js';
 
-const EMOJIS = ['🎉', '🎂', '✈️', '📚', '💼', '📌', '❤️', '🎄', '🧧', '🏖️', '🎓', '⭐', '🏥', '⚽', '🍜'];
+let editingId = null;
 
 /* opts when opened from Calendar: { date, min } = the clicked time slot · { date, allDay: true } = all day */
 export function openAdd(opts = {}) {
@@ -16,6 +17,9 @@ export function openAdd(opts = {}) {
     { date, min, allDay = false } = opts;
   f.reset();
   clearErrors(f);
+  editingId = null;
+  $('#addTitle').textContent = t('newEvent');
+  $('#addSubmit').textContent = t('add');
   $('#allDay').checked = allDay;
   const st = !date ? '' : allDay ? date : `${date}T${fromMin(min ?? 540)}`;
   const fin = date && !allDay && min != null ? `${date}T${fromMin(Math.min(min + 60, 1439))}` : '';
@@ -23,7 +27,27 @@ export function openAdd(opts = {}) {
   $('#addModal').hidden = false;
   $('#name').focus();
 }
+export function openEdit(id) {
+  const e = findEvent(id);
+  if (!e || isFixedEvent(e)) return;
+  const f = $('#addForm'),
+    allDay = !e.time;
+  f.reset();
+  clearErrors(f);
+  editingId = e.id;
+  $('#addTitle').textContent = t('editEvent');
+  $('#addSubmit').textContent = t('save');
+  $('#name').value = e.name;
+  $('#allDay').checked = allDay;
+  const st = allDay ? e.date : `${e.date}T${e.time}`;
+  const fin = allDay ? e.endDate || '' : e.end ? `${e.endDate || e.date}T${e.end}` : '';
+  setAddMode(allDay, st, fin);
+  $('#addModal').hidden = false;
+  $('#name').focus();
+  $('#name').select();
+}
 const closeAdd = () => {
+  editingId = null;
   $('#addModal').hidden = true;
 };
 // "All day" on → pick a date only; off → pick date and time
@@ -37,7 +61,6 @@ function setAddMode(allDay, st, fin) {
 export const mountAddEvent = () => mount('add-event-modal', html);
 export function initAddEvent() {
   closableModal($('#addModal'));
-  $('#emoji').innerHTML = EMOJIS.map(e => `<option>${e}</option>`).join('');
   $('#addForm').onsubmit = ev => {
     ev.preventDefault();
     const st = $('#start'),
@@ -54,7 +77,9 @@ export function initAddEvent() {
     clearErrors($('#addForm'));
     const [date, time] = st.value.split('T'),
       [endDate, end] = fin.value ? fin.value.split('T') : [];
-    createEvent($('#emoji').value, $('#name').value.trim(), date, time, end, endDate);
+    const name = $('#name').value.trim();
+    if (editingId) editEvent(editingId, name, date, time, end, endDate);
+    else createEvent(name, date, time, end, endDate);
     closeAdd();
   };
   $('#allDay').onchange = e => {
@@ -63,6 +88,6 @@ export function initAddEvent() {
       st = $('#start').value,
       fin = $('#finish').value;
     clearErrors($('#addForm'));
-    setAddMode(on, st && (on ? day(st) : `${day(st)}T09:00`), on && fin ? day(fin) : '');
+    setAddMode(on, st && (on ? day(st) : `${day(st)}T09:00`), on && fin && day(fin) > day(st) ? day(fin) : '');
   };
 }

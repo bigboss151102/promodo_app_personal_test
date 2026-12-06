@@ -12,9 +12,57 @@
 }
 form.task-add {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
+  grid-template-columns: minmax(0, 1fr) 136px;
   gap: 16px 10px;
   align-items: end;
+}
+.est-step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--input);
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.est-step:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.est-step input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+  text-align: center;
+  padding: 11px 2px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.est-step input::-webkit-inner-spin-button,
+.est-step input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.step-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.15s;
+}
+.step-btn:hover {
+  background: var(--soft);
+  color: var(--accent);
 }
 form.task-add .modal-foot {
   grid-column: 1 / -1;
@@ -56,11 +104,25 @@ form.task-add .modal-foot {
   overflow-wrap: anywhere;
 }
 .task .tc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  background: var(--soft);
+  padding: 4px 8px;
+  border-radius: 8px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.task .tc:hover {
+  color: var(--mode);
+  border-color: color-mix(in srgb, var(--mode) 40%, var(--line));
+  background: color-mix(in srgb, var(--mode) 10%, var(--card));
 }
 .task .cbx {
   --cbx: var(--mode);

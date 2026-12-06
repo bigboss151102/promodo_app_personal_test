@@ -7,6 +7,7 @@ export const DEFAULT_SETTINGS = {
   lang: 'vi',
   theme: 'light',
   custom: { bg: '#eef7f2', accent: '#2e9d6a' },
+  pomoColors: { focus: '', short: '', long: '' }, // '' = follow theme / mode default
   minutes: [25, 5, 15],
   longInterval: 4, // long break after this many Focus sessions
   autoFocus: true,
@@ -56,7 +57,12 @@ export async function loadSettings() {
   delete stored.accent;
   delete stored.bg;
   store.del('texts'); // custom text from the old Edit mode (removed)
-  replace({ ...DEFAULT_SETTINGS, ...stored });
+  replace({
+    ...DEFAULT_SETTINGS,
+    ...stored,
+    custom: { ...DEFAULT_SETTINGS.custom, ...stored.custom },
+    pomoColors: { ...DEFAULT_SETTINGS.pomoColors, ...stored.pomoColors },
+  });
 }
 export const saveSettings = () => persist('settings', settings);
 // Restore defaults (keeping some keys, e.g. language)

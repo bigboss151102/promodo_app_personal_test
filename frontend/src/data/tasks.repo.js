@@ -32,6 +32,22 @@ export function addTask(name, est) {
   if (!currentTask()) activeId = task.id;
   changed();
 }
+export function updateTask(id, name, est, autoComplete) {
+  const task = find(id);
+  if (!task) return;
+  const oldEst = task.est;
+  task.name = name;
+  task.est = est;
+  if (est > oldEst && task.done && task.act < est) {
+    task.done = false;
+    if (!currentTask()) activeId = task.id;
+  } else if (autoComplete && !task.done && task.act >= est) {
+    task.done = true;
+    if (sameId(activeId, task.id)) activeId = nextTaskId();
+  }
+  touch(task);
+  changed();
+}
 export function removeTask(id) {
   tasks = tasks.filter(x => !sameId(x.id, id));
   if (sameId(activeId, id)) activeId = nextTaskId();

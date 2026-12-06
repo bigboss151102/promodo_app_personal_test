@@ -6,6 +6,7 @@ import { toLunar } from '../../lib/lunar.js';
 import { evStart, evEnd, timeRange, isMulti } from '../../lib/event-time.js';
 import { t } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
+import { evPrefix } from '../events/format.js';
 import { cal, HOUR, calHolidays, isOff, holLabel } from './state.js';
 
 const wdName = d => WEEKDAYS[settings.lang === 'en' ? 'en' : 'vi'][d.getDay()];
@@ -55,9 +56,9 @@ function layoutDay(list) {
 }
 const evBlock = ({ e, s, en, lane, n }) => {
   const h = ((en - s) * HOUR) / 60;
-  return `<div class="tg-ev ${h < 36 ? 'short' : ''}" data-eid="${e.id}" title="${esc(`${e.emoji} ${e.name}\n${timeRange(e)}`)}"
+  return `<div class="tg-ev ${h < 36 ? 'short' : ''}" data-eid="${e.id}" title="${esc(`${evPrefix(e)}${e.name}\n${timeRange(e)}`)}"
       style="top:${(s * HOUR) / 60}px;height:${Math.max(h, 18) - 2}px;left:calc(${(lane * 100) / n}% + 2px);width:calc(${100 / n}% - 4px)">
-      <b>${e.emoji} ${esc(e.name)}</b><span>${timeRange(e)}</span><i class="tg-rz"></i></div>`;
+      <b>${evPrefix(e)}${esc(e.name)}</b><span>${timeRange(e)}</span><i class="tg-rz"></i></div>`;
 };
 
 export function renderGrid(byDate) {
@@ -80,7 +81,7 @@ export function renderGrid(byDate) {
     head += `<button class="tg-dh ${cls}" data-date="${s}"><span>${wdName(d)}</span><b>${d.getDate()}</b>${settings.showLunar ? `<small>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</small>` : ''}</button>`;
     allDay += `<div class="tg-ad" data-date="${s}">${hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}" title="${esc(holLabel(h))}">${h[0]} ${esc(holLabel(h))}</span>`).join('')}${evs
       .filter(e => !e.time || isMulti(e))
-      .map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${e.emoji} ${esc(e.name)}</span>`)
+      .map(e => `<span class="ev p0" data-eid="${e.id}" title="${esc(e.name)}">${evPrefix(e)}${esc(e.name)}</span>`)
       .join('')}</div>`;
     const timed = layoutDay(evs.filter(e => e.time && !isMulti(e)));
     timed.forEach(it => {

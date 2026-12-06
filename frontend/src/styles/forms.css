@@ -26,10 +26,6 @@ select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
-select.emoji {
-  width: 68px;
-  text-align: center;
-}
 input[type='range'] {
   padding: 0;
   border: 0;

@@ -1,4 +1,4 @@
-/* YouTube video & music per mode: player, link input, ⚙ menu */
+/* YouTube video & music per mode: player, link input, inline Change video popover */
 import html from './music.html?raw';
 import { $, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -10,7 +10,6 @@ import { toast } from '../../ui/toast.js';
 import { clearErrors, fieldError } from '../../ui/form.js';
 import { pomo, isRunning } from './state.js';
 import { fitPlayer } from './theater.js';
-import { openSettings } from '../settings/settings-modal.js';
 
 let yt = null,
   ytReady = false,
@@ -135,20 +134,22 @@ export function renderMusicLinks() {
     )
     .join('');
 }
-// Link input right above the player, bound to the current mode
-// With a link set, hide the input (change it via ⚙ menu → "Change video"); with no link, always show the input
+// Link input bound to the current mode:
+// With a link set, keep it hidden and open as a floating popover via "Change video"; with no link, show it inline
 let ytEditing = false;
 export function renderYTForm() {
   const mode = t('mode' + pomo.modeIdx),
-    has = !!settings.music[pomo.modeIdx];
+    has = !!settings.music[pomo.modeIdx],
+    pop = has && ytEditing;
   $('#ytMode').textContent = mode;
   $('#ytUrl').value = settings.music[pomo.modeIdx] || '';
   $('#ytUrl').placeholder = t('ytPh', { mode });
   clearErrors($('#ytForm'));
   $('#ytForm').hidden = has && !ytEditing;
+  $('#ytForm').classList.toggle('is-pop', pop);
   $('#ytEditBtn').hidden = $('#ytCancel').hidden = !has;
+  $('#ytEditBtn').setAttribute('aria-expanded', String(pop));
   $('#ytForm').classList.toggle('can-cancel', has);
-  $('#pmHead').textContent = t('pmHead', { mode });
   fitPlayer();
 }
 function editYT(on) {
@@ -176,27 +177,15 @@ function setMusic(i, url) {
   toast(url ? t('musicSaved', { mode }) : t('musicCleared', { mode }), !!url);
 }
 
-// ⚙ menu: Change video · Sound settings
-export const isMusicMenuOpen = () => !$('#musicMenu').hidden;
-export function musicMenu(open) {
-  $('#musicMenu').hidden = !open;
-  $('#musicMenuBtn').setAttribute('aria-expanded', open);
-}
+export const isYTPopOpen = () => ytEditing && !!settings.music[pomo.modeIdx];
+export const closeYTPop = () => editYT(false);
 
 export const mountMusic = () => mount('music', html);
 export function initMusic() {
-  $('#musicMenuBtn').onclick = () => musicMenu($('#musicMenu').hidden);
   document.addEventListener('pointerdown', e => {
-    if (isMusicMenuOpen() && !e.target.closest('.menu-wrap')) musicMenu(false);
+    if (isYTPopOpen() && !e.target.closest('#ytForm, #ytEditBtn')) editYT(false);
   });
-  $('#soundBtn').onclick = () => {
-    musicMenu(false);
-    openSettings('sound');
-  };
-  $('#ytEditBtn').onclick = () => {
-    musicMenu(false);
-    editYT(true);
-  };
+  $('#ytEditBtn').onclick = () => editYT(!ytEditing);
   $('#ytCancel').onclick = () => editYT(false);
   $('#ytUrl').addEventListener('keydown', e => {
     if (e.key === 'Escape' && settings.music[pomo.modeIdx]) {

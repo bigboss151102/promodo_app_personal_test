@@ -3,6 +3,9 @@ import { toDate, daysLeft, dm } from '../../lib/date.js';
 import { eventTime, isMulti, timeRange, evDays } from '../../lib/event-time.js';
 import { t, locale, fmtDate } from '../../i18n/i18n.js';
 
+export const evPrefix = e => (e.emoji ? `${e.emoji} ` : '');
+export const evIcon = e => e.emoji || '<i class="bi bi-calendar-event ic" aria-hidden="true"></i>';
+
 // "09:00–10:00" · "All day" · "09:00 · until 04/12 17:00" (multi-day)
 export const timeLabel = e =>
   !e.time

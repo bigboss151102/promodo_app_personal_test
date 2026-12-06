@@ -5,7 +5,7 @@ import { ymd } from '../../lib/date.js';
 import { toLunar } from '../../lib/lunar.js';
 import { t } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
-import { timeLabel } from '../events/format.js';
+import { timeLabel, evPrefix } from '../events/format.js';
 import { cal, calHolidays, isOff, holLabel } from './state.js';
 
 export function renderMonth(byDate) {
@@ -35,7 +35,7 @@ export function renderMonth(byDate) {
     const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', isOff(s) && 'off', s === todayS && 'is-today', s === cal.selDay && 'sel']
       .filter(Boolean)
       .join(' ');
-    html += `<button class="${cls}" data-date="${s}" title="${esc([...hols.map(h => `${h[0]} ${holLabel(h)}`), ...evs.map(e => `${e.emoji} ${e.time ? timeLabel(e) + ' ' : ''}${e.name}`)].join('\n'))}">
+    html += `<button class="${cls}" data-date="${s}" title="${esc([...hols.map(h => `${h[0]} ${holLabel(h)}`), ...evs.map(e => `${evPrefix(e)}${e.time ? timeLabel(e) + ' ' : ''}${e.name}`)].join('\n'))}">
         <span class="d-top"><span class="ld ${l.day === 1 || l.day === 15 ? 'hl' : ''}">${lunar}</span><span class="sd">${d.getDate()}</span></span>
         <span class="evs">${chips.slice(0, 2).join('')}${chips.length > 2 ? `<span class="more">${t('more', { n: chips.length - 2 })}</span>` : ''}</span>
       </button>`;

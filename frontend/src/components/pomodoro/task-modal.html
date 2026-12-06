@@ -12,11 +12,15 @@
       </div>
       <div>
         <label for="taskEst" data-i18n="taskEstLbl"></label>
-        <div class="unit-input sm"><input id="taskEst" type="number" min="1" max="20" value="1"><span><i class="bi bi-stopwatch" aria-hidden="true"></i></span></div>
+        <div class="est-step">
+          <button class="step-btn" type="button" id="taskEstDec" aria-label="−">−</button>
+          <input id="taskEst" type="number" min="1" max="20" value="1">
+          <button class="step-btn" type="button" id="taskEstInc" aria-label="+">+</button>
+        </div>
       </div>
       <div class="modal-foot">
         <button class="btn btn-ghost" type="button" data-close data-i18n="cancel"></button>
-        <button class="btn btn-primary" type="submit" data-i18n="add"></button>
+        <button class="btn btn-primary" type="submit" id="taskSubmit" data-i18n="add"></button>
       </div>
     </form>
   </div>

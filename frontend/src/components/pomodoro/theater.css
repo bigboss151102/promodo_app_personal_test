@@ -22,12 +22,7 @@ body.theater .link-btn {
   padding: 4px 8px;
   font-size: 12.5px;
 }
-body.theater #musicMenuBtn {
-  width: 28px;
-  height: 28px;
-  font-size: 15px;
-}
-body.theater form.yt-link {
+body.theater form.yt-link:not(.is-pop) {
   margin-bottom: 8px;
 }
 body.theater .player {
