@@ -134,7 +134,7 @@ function finish() {
   const a = t('mode' + ended),
     b = t('mode' + next);
   toast(t('timeUp', { a, b }) + (taskMsg ? ' · ' + taskMsg : ''), taskMsg ? true : 'bell');
-  notify('🍅 ' + t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
+  notify(t('notifyDoneTitle', { a }), t('notifyDoneBody', { b }) + (taskMsg ? ' · ' + taskMsg : ''));
 }
 // Settings → General → Reset session counter
 export function resetCounter() {

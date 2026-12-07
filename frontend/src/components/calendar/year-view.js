@@ -4,7 +4,6 @@ import { settings } from '../../data/settings.repo.js';
 import { ymd } from '../../lib/date.js';
 import { t } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
-import { evPrefix } from '../events/format.js';
 import { cal, calHolidays, isOff, holLabel } from './state.js';
 
 export function renderYear(byDate) {
@@ -40,7 +39,7 @@ export function renderYear(byDate) {
       ]
         .filter(Boolean)
         .join(' ');
-      const tip = [...hols.map(h => `${h[0]} ${holLabel(h)}`), ...(out ? [] : byDate[s] || []).map(e => `${evPrefix(e)}${e.name}`)].join('\n');
+      const tip = [...hols.map(h => holLabel(h)), ...(out ? [] : byDate[s] || []).map(e => e.name)].join('\n');
       days += `<button class="${cls}" data-yd="${s}"${tip ? ` title="${esc(tip)}"` : ''}>${d.getDate()}</button>`;
     }
     html += `<div class="ym"><button class="ym-name" data-month="${m}">${name}</button><div class="ym-grid">${wds}${days}</div></div>`;
