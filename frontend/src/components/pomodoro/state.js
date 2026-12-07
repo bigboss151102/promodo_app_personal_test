@@ -7,6 +7,7 @@ export const pomo = {
   total: 0,
   left: 0, // session length in seconds · seconds remaining
   timer: null, // active setInterval (null = stopped)
+  endAt: 0, // timestamp (ms) when the running session finishes
   done: 0, // total Focus sessions completed
   cycle: 0, // Focus sessions completed since the last Long Break
   warned: false, // whether the heads-up before time is up has fired

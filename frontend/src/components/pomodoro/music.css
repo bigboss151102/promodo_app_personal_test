@@ -83,7 +83,17 @@ form.yt-link.is-pop {
 }
 form.yt-link.is-pop.has-err {
   margin-bottom: 0;
-  padding-bottom: 26px;
+  padding-bottom: 30px;
+}
+form.yt-link.is-pop .field {
+  position: static;
+}
+form.yt-link.is-pop .field-err {
+  left: 10px;
+  right: 10px;
+  top: auto;
+  bottom: 7px;
+  white-space: normal;
 }
 form.yt-link.is-pop .yt-mode {
   display: none;

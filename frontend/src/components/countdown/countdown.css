@@ -159,12 +159,6 @@
   font-size: 20px;
   color: var(--accent);
 }
-.item-acts {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex-shrink: 0;
-}
 .item .info {
   flex: 1;
   min-width: 0;

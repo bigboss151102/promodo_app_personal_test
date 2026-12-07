@@ -137,7 +137,7 @@ function moveEvent(ev, { date, time, end }, from) {
   if (date === ev.date && (time || null) === (ev.time || null) && (end || null) === (ev.end || null) && (endDate || null) === (ev.endDate || null)) return;
   cal.selDay = date;
   updateEvent(ev.id, { date, time: time || null, end: time && end ? end : null, endDate: endDate && endDate > date ? endDate : null });
-  const when = toDate(date).toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit' }) + (time ? ` · ${timeLabel(ev)}` : '');
+  const when = toDate(date).toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit' }) + (time ? ` - ${timeLabel(ev)}` : '');
   toast(t('moved', { name: ev.name, when }), true);
 }
 

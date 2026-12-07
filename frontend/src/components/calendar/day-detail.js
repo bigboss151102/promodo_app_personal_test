@@ -24,7 +24,7 @@ export function renderDayDetail(evs) {
           <div class="dd-title">${capitalize(fmtDate(d))}</div>
           <div class="dd-meta">
             ${tag(dl === 0 ? 'calendar-check' : dl > 0 ? 'hourglass-split' : 'clock-history', rel, dl === 0 ? 'now' : '')}
-            ${settings.showLunar ? tag('moon-stars', `${t('lunar')} <b>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</b> · ${canChi(l.year)}`) : ''}
+            ${settings.showLunar ? tag('moon-stars', `${t('lunar')} <b>${l.day}/${l.month}${l.leap ? t('leapShort') : ''}</b> - ${canChi(l.year)}`) : ''}
           </div>
         </div>
         <button class="btn btn-primary btn-sm" data-add-ev><i class="bi bi-plus-lg ic" aria-hidden="true"></i> ${t('addEvent')}</button>
@@ -45,8 +45,10 @@ export function renderDayDetail(evs) {
           <span>${evIcon(e)}</span>
           <span class="tm ${e.time ? '' : 'all'}">${timeLabel(e)}</span>
           <span class="n" data-go title="${t('viewCountdown')}">${esc(e.name)}</span>
-          ${isFixedEvent(e) ? '' : `<button class="edit-btn" data-edit="${e.id}" title="${t('editEvent')}"><i class="bi bi-pencil" aria-hidden="true"></i></button>`}
-          <button class="del" data-del="${e.id}" title="${t('del')}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <span class="item-acts">
+            ${isFixedEvent(e) ? '' : `<button class="edit-btn" data-edit="${e.id}" title="${t('editEvent')}"><i class="bi bi-pencil" aria-hidden="true"></i></button>`}
+            <button class="del" data-del="${e.id}" title="${t('del')}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          </span>
         </div>`,
         )
         .join('')}</div>`;

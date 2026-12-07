@@ -23,7 +23,7 @@ export function checkReminders() {
     reminded[remindKey(e)] = 1;
     const body = t('remindBody', { time: e.time, n: Math.ceil(diff / 6e4) });
     ring(1);
-    toast(`${e.name} · ${body}`, 'bell');
+    toast(`${e.name} - ${body}`, 'bell');
     notify(`${evPrefix(e)}${e.name}`, body);
   });
   const live = new Set(events.filter(e => e.time).map(remindKey));
