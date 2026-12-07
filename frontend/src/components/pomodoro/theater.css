@@ -1,6 +1,6 @@
-/* Theater mode: video ~80% on the left, compact timer ~20% on the right */
+/* Theater mode: video ~82% on the left, compact timer ~18% on the right */
 body.theater {
-  padding: 6px 8px 8px;
+  padding: 10px 12px;
 }
 body.theater .app {
   max-width: 100%;
@@ -9,7 +9,7 @@ body.theater footer {
   display: none;
 }
 body.theater .pomo.card {
-  padding: 8px 12px;
+  padding: 10px 12px;
 }
 body.theater .music-head {
   margin-bottom: 4px;
@@ -35,12 +35,12 @@ body.theater .player-msg {
 }
 
 @media (min-width: 901px) {
-  /* Collapse header and tabs into one slim top bar to minimize vertical dead space */
+  /* Single balanced 42px top bar: logo, wider centered tabs, clock & settings */
   body.theater .app {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 6px 14px;
+    gap: 10px 16px;
   }
   body.theater header {
     display: contents;
@@ -48,70 +48,70 @@ body.theater .player-msg {
   body.theater .brand {
     grid-column: 1;
     grid-row: 1;
-    gap: 8px;
+    gap: 10px;
   }
   body.theater .brand-emoji {
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
-    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    border-radius: 13px;
   }
   body.theater .brand-name {
-    font-size: 17px;
+    font-size: 19px;
   }
   body.theater .tabs {
     grid-column: 2;
     grid-row: 1;
     margin-bottom: 0;
     justify-self: center;
-    width: min(100%, 440px);
-    padding: 3px;
-    border-radius: 13px;
+    width: min(100%, 620px);
+    padding: 4px;
+    border-radius: 14px;
   }
   body.theater .tab {
-    padding: 6px 8px;
-    font-size: 13px;
+    padding: 8px 12px;
+    font-size: 13.5px;
     border-radius: 10px;
     white-space: nowrap;
   }
   body.theater .head-right {
     grid-column: 3;
     grid-row: 1;
-    gap: 6px;
+    gap: 8px;
   }
   body.theater .today {
-    height: 36px;
-    padding: 0 10px 0 5px;
-    gap: 7px;
-    border-radius: 11px;
+    height: 42px;
+    padding: 0 12px 0 6px;
+    gap: 8px;
+    border-radius: 13px;
   }
   body.theater .aclock {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
   }
   body.theater .today-txt b {
-    font-size: 13px;
+    font-size: 14px;
   }
   body.theater .today-txt span {
-    font-size: 10.5px;
+    font-size: 11px;
   }
   body.theater #setBtn {
-    height: 36px;
-    width: 36px;
-    min-width: 36px;
-    border-radius: 11px;
-    font-size: 16px;
+    height: 42px;
+    width: 42px;
+    min-width: 42px;
+    border-radius: 13px;
+    font-size: 18px;
   }
   body.theater .panel {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
-  /* ~80:20 split: video takes up to 80% (capped by --fit-h so 16:9 never overflows vertically), timer takes the rest */
+  /* ~82:18 split: video takes up to 82% (capped by --fit-h so 16:9 never overflows vertically), timer takes the rest (>= 248px) */
   body.theater .pomo {
     display: grid;
-    grid-template-columns: minmax(0, min(calc(var(--fit-h, 100vh) * 16 / 9), calc((100% - 14px) * 0.8), calc(100% - 14px - 230px))) minmax(230px, 1fr);
-    gap: 0 14px;
+    grid-template-columns: minmax(0, min(calc(var(--fit-h, 100vh) * 16 / 9), calc((100% - 12px) * 0.82), calc(100% - 12px - 248px))) minmax(248px, 1fr);
+    gap: 0 12px;
     align-items: start;
   }
   body.theater .music {
@@ -126,6 +126,9 @@ body.theater .player-msg {
     grid-column: 2;
     grid-row: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: var(--pomo-h, none);
   }
   /* Video fits the remaining screen space (--fit-h is measured in JS), always keeping 16:9 */
   body.theater .player {
@@ -133,18 +136,20 @@ body.theater .player-msg {
   }
   /* Slightly smaller circular timer & compact controls proportioned for the ~20% column */
   body.theater .modes {
+    align-self: center;
     padding: 4px;
     border-radius: 12px;
     gap: 3px;
   }
   body.theater .mode {
-    padding: 6px 8px;
+    padding: 6px 6px;
     font-size: 12px;
     border-radius: 8px;
   }
   body.theater .ring-wrap {
     width: min(88%, clamp(148px, calc(100dvh - 420px), 224px));
     margin: 12px auto 10px;
+    flex-shrink: 0;
   }
   body.theater .clock {
     font-size: 24cqi;
@@ -154,19 +159,20 @@ body.theater .player-msg {
     max-width: 76%;
   }
   body.theater .pomo-main .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;
   }
   body.theater .pomo-main .row .btn {
-    padding: 10px 14px;
-    font-size: 13.5px;
+    padding: 9px 10px;
+    font-size: 13px;
     border-radius: 11px;
-  }
-  body.theater #startBtn {
     min-width: 0;
-    flex: 1 1 115px;
+    width: 100%;
+    white-space: nowrap;
   }
-  body.theater #resetBtn {
-    flex: 0 1 auto;
+  body.theater .pomo-main .btn-primary {
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--mode) 26%, transparent);
   }
   body.theater .cur-task {
     margin-top: 10px;
@@ -176,6 +182,34 @@ body.theater .player-msg {
   body.theater .tasks {
     margin-top: 12px;
     padding-top: 12px;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body.theater .tasks .music-head {
+    margin-bottom: 8px;
+  }
+  body.theater .task-add-btn {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  body.theater .task-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    align-content: start;
+    padding: 3px 5px 3px 3px;
+    margin: -3px -5px -3px -3px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  body.theater .task-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  body.theater .task-list::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 6px;
   }
   body.theater .task {
     padding: 8px 10px;

@@ -266,6 +266,8 @@ export const STRINGS = {
   dayOff: ['Nghỉ lễ', 'Day off'],
 
   langSub: ['Ngôn ngữ', 'Language'],
+  langVi: ['Tiếng Việt', 'Vietnamese'],
+  langEn: ['Tiếng Anh', 'English'],
   dataSub: ['Dữ liệu', 'Data'],
   dataHint: [
     'Dữ liệu chỉ lưu trong trình duyệt này. Hãy sao lưu trước khi xoá dữ liệu duyệt web hoặc đổi máy.',
