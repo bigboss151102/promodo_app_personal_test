@@ -89,7 +89,7 @@
 }
 .tg-dh.sun,
 .tg-dh.sun b {
-  color: var(--p1);
+  color: var(--accent);
 }
 .tg-dh.sel b {
   box-shadow: inset 0 0 0 2px var(--accent);
@@ -241,7 +241,7 @@
   right: 0;
   height: 2px;
   margin-top: -1px;
-  background: var(--p1);
+  background: var(--accent);
   z-index: 4;
   pointer-events: none;
 }
@@ -253,7 +253,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--p1);
+  background: var(--accent);
 }
 
 /* Event drag and drop */
@@ -316,7 +316,7 @@ body.cal-resizing * {
   padding: 4px 7px 4px 0;
 }
 .wd.sun {
-  color: var(--p1);
+  color: var(--accent);
 }
 .day {
   border: 1px solid var(--line);
@@ -353,7 +353,7 @@ body.cal-resizing * {
   margin-left: auto;
 }
 .day.sun .sd {
-  color: var(--p1);
+  color: var(--accent);
 }
 .day .ld {
   font-size: 10.5px;
@@ -389,15 +389,15 @@ body.cal-resizing * {
   cursor: inherit;
 }
 .ev.hol.off {
-  background: color-mix(in srgb, var(--p1) 12%, var(--card));
-  color: var(--p1);
-  border-left-color: var(--p1);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  color: var(--accent);
+  border-left-color: var(--accent);
 }
 .day.off .sd,
 .yd.off,
 .tg-dh.off,
 .tg-dh.off b {
-  color: var(--p1);
+  color: var(--accent);
 }
 .day.is-today .ev.hol {
   background: rgba(255, 255, 255, 0.22);
@@ -470,7 +470,7 @@ body.cal-resizing * {
 }
 .ym-wd.sun,
 .yd.sun {
-  color: var(--p1);
+  color: var(--accent);
 }
 .yd {
   position: relative;
@@ -623,10 +623,10 @@ body.cal-resizing * {
   color: var(--text);
 }
 .dd-item.hol.off {
-  border-left-color: var(--p1);
+  border-left-color: var(--accent);
 }
 .dd-item.hol.off .tm {
-  color: var(--p1);
+  color: var(--accent);
 }
 
 @media (max-width: 900px) {

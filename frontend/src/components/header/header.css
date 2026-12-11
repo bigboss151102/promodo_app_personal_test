@@ -104,6 +104,7 @@ header {
   font-size: 12px;
   color: var(--muted);
 }
+#notifyBtn,
 #setBtn {
   padding: 0;
   width: 48px;
@@ -111,6 +112,56 @@ header {
   border-radius: 15px;
   font-size: 20px;
   justify-content: center;
+  position: relative;
+}
+#notifyBtn.is-on::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.notify-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 45;
+  width: min(390px, calc(100vw - 32px));
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px 18px;
+  border-radius: var(--radius);
+  background: var(--card-o);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+  animation: pop 0.16s ease-out;
+}
+.notify-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.notify-pop-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.notify-pop-title .ic {
+  color: var(--accent);
+}
+.notify-body > .tp-sub:first-child {
+  margin-top: 0;
 }
 
 @media (max-width: 600px) {
@@ -138,10 +189,15 @@ header {
   .today-txt {
     display: none;
   }
+  #notifyBtn,
   #setBtn {
     width: 40px;
     height: 40px;
     border-radius: 13px;
     font-size: 18px;
+  }
+  #notifyBtn.is-on::after {
+    top: 8px;
+    right: 8px;
   }
 }

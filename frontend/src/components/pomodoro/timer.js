@@ -1,4 +1,4 @@
-/* Pomodoro timer: mode selection, start / pause / reset, switching sessions when time is up, session ticks in the ring */
+/* Pomodoro timer: mode selection, start / pause / reset, switching sessions when time is up, session bars in the ring */
 import html from './pomodoro.html?raw';
 import { $, $$, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
@@ -16,19 +16,6 @@ import { musicLoad, musicPlay, musicPause, onModeChange } from './music.js';
 
 const RING = 2 * Math.PI * 132;
 
-function renderEndLabel() {
-  const lbl = $('#pomoLabel');
-  if (!pomo.timer || !pomo.endAt) {
-    lbl.innerHTML = '';
-    lbl.removeAttribute('title');
-    return;
-  }
-  const d = new Date(pomo.endAt),
-    hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  lbl.innerHTML = `<i class="bi bi-alarm ic" aria-hidden="true"></i> ${hm}`;
-  lbl.title = t('endsAt', { x: hm });
-}
-
 function renderClock() {
   const { left, total } = pomo;
   $('#clock').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
@@ -36,7 +23,6 @@ function renderClock() {
   $('#pips .pip.live')?.style.setProperty('--p', 1 - left / total);
   $('#panel-pomo').classList.toggle('running', !!pomo.timer);
   $('#panel-pomo').classList.toggle('paused', !pomo.timer && left < total);
-  renderEndLabel();
   document.title = pomo.timer || left < total ? `${$('#clock').textContent} - ${t('mode' + pomo.modeIdx)}` : t('appName');
 }
 const renderStartBtn = () =>
@@ -66,7 +52,6 @@ function renderSessions() {
 function stop() {
   clearInterval(pomo.timer);
   pomo.timer = null;
-  pomo.endAt = 0;
   renderStartBtn();
   renderClock();
   if (settings.musicAuto) musicPause();
@@ -104,7 +89,6 @@ function start() {
   audioCtx(); // unlock audio on the user click so the alarm can ring when time is up
   const end = Date.now() + pomo.left * 1000,
     warnAt = settings.warnBefore * 60;
-  pomo.endAt = end;
   if (pomo.left <= warnAt) pomo.warned = true; // session too short or already past the heads-up point
   pomo.timer = setInterval(() => {
     const prev = pomo.left;
