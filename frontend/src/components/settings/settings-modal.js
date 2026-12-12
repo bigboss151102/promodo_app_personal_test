@@ -3,17 +3,15 @@
 import html from './settings-modal.html?raw';
 import timerPanel from './panels/timer.html?raw';
 import soundPanel from './panels/sound.html?raw';
-import notifyPanel from './panels/notify.html?raw';
 import lookPanel from './panels/look.html?raw';
+import langPanel from './panels/lang.html?raw';
 import generalPanel from './panels/general.html?raw';
 import { $, $$, mount } from '../../core/dom.js';
 import { emit } from '../../core/bus.js';
 import { settings, saveSettings, DEFAULT_SETTINGS } from '../../data/settings.repo.js';
 import { clampInt } from '../../lib/number.js';
-import { t, applyLang } from '../../i18n/i18n.js';
-import { toast } from '../../ui/toast.js';
+import { applyLang } from '../../i18n/i18n.js';
 import { ring } from '../../services/audio.js';
-import { hasNotify, notify } from '../../services/notify.js';
 
 export function fillSettings() {
   [0, 1, 2].forEach(i => ($('#setM' + i).value = settings.minutes[i]));
@@ -30,17 +28,8 @@ export function fillSettings() {
     el.value = settings[el.dataset.vol];
     $('#' + el.id + 'Val').textContent = el.value + '%';
   });
-  renderNotifyState();
   emit('settings:filled');
   $('.kbd-list').classList.toggle('off', !settings.shortcuts);
-}
-function renderNotifyState() {
-  const ok = hasNotify(),
-    granted = ok && Notification.permission === 'granted';
-  $('#notifySw').checked = settings.notify && granted;
-  $('#notifySw').disabled = !ok;
-  $('#testNotify').hidden = !$('#notifySw').checked;
-  $('#notifyHint').textContent = !ok ? t('notifyUnsupported') : ok && Notification.permission === 'denied' ? t('notifyDenied') : t('notifyHintOn');
 }
 export function openSettings(tab) {
   if (tab) showSetTab(tab);
@@ -71,8 +60,8 @@ export function mountSettings() {
   mount('settings-modal', html);
   mount('settings-timer', timerPanel);
   mount('settings-sound', soundPanel);
-  mount('settings-notify', notifyPanel);
   mount('settings-look', lookPanel);
+  mount('settings-lang', langPanel);
   mount('settings-general', generalPanel);
 }
 export function initSettings() {
@@ -124,21 +113,4 @@ export function initSettings() {
     emit('settings:input', el.dataset.vol);
   });
   $('#testBell').onclick = () => ring(1);
-
-  // Browser notifications: request permission when turned on
-  $('#notifySw').onchange = async e => {
-    const sw = e.target;
-    if (!sw.checked) {
-      settings.notify = false;
-      saveSettings();
-      return renderNotifyState();
-    }
-    let p = Notification.permission;
-    if (p === 'default') p = await Notification.requestPermission();
-    settings.notify = p === 'granted';
-    saveSettings();
-    renderNotifyState();
-    toast(settings.notify ? t('notifyOnToast') : t('notifyDenied'), settings.notify || 'warn');
-  };
-  $('#testNotify').onclick = () => notify(t('appName'), t('testNotifyBody'), true);
 }

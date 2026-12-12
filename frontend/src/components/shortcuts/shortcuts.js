@@ -4,6 +4,7 @@ import { settings } from '../../data/settings.repo.js';
 import { toggleTimer, resetTimer, pickMode } from '../pomodoro/timer.js';
 import { isTheater, setTheater } from '../pomodoro/theater.js';
 import { isYTPopOpen, closeYTPop } from '../pomodoro/music.js';
+import { isNotifyOpen, closeNotify } from '../header/header.js';
 import { openSettings } from '../settings/settings-modal.js';
 import { showTab } from '../tabs/tabs.js';
 import { isDragging, cancelDrag } from '../calendar/drag-drop.js';
@@ -11,6 +12,7 @@ import { isDragging, cancelDrag } from '../calendar/drag-drop.js';
 function onKey(e) {
   if (e.key === 'Escape' && isDragging()) return cancelDrag();
   if (e.key === 'Escape' && isYTPopOpen()) return closeYTPop();
+  if (e.key === 'Escape' && isNotifyOpen()) return closeNotify();
   const popup = $$('.modal').find(m => !m.hidden); // Settings / Add event / Add task
   if (popup) {
     if (e.key === 'Escape') popup.hidden = true;

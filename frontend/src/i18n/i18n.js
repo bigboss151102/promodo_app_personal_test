@@ -23,7 +23,7 @@ export function applyLang() {
   $$('[data-i18n]').forEach(el => (el.textContent = t(el.dataset.i18n, v)));
   $$('[data-i18n-ph]').forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
   $$('[data-i18n-title]').forEach(el => (el.title = t(el.dataset.i18nTitle)));
-  $$('#setModal select[data-set=warnBefore] option, #setModal select[data-set=eventRemind] option').forEach(o => {
+  $$('select[data-set=warnBefore] option, select[data-set=eventRemind] option').forEach(o => {
     if (+o.value) o.textContent = t('minBefore', { n: +o.value });
   });
   emit('lang:changed');

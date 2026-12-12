@@ -96,10 +96,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 4cqi;
+  padding-top: 2cqi;
 }
 .clock {
-  font-size: clamp(50px, 15vw, 72px);
+  font-size: clamp(46px, 24.5cqi, 72px);
   font-weight: 800;
   letter-spacing: -1.5px;
   font-variant-numeric: tabular-nums;
@@ -109,31 +109,18 @@
     opacity 0.25s;
   line-height: 1;
 }
-.pomo-label {
-  color: var(--muted);
-  font-size: clamp(11px, 4.4cqi, 13px);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 18px;
-  transition: opacity 0.2s;
-}
-.pomo-label:empty {
-  opacity: 0;
-}
-/* Session dots in the ring: one dot per Focus session until the Long Break, filled when done */
+/* Vertical session bars in the ring: one bar per Focus session until the Long Break, filled from bottom to top */
 .pips {
   display: flex;
   align-items: center;
-  gap: 3.4cqi;
-  margin: 4.2cqi 0 2.6cqi;
+  justify-content: center;
+  gap: clamp(5px, 2.8cqi, 9px);
+  margin-top: clamp(8px, 4.4cqi, 14px);
 }
 .pip {
-  width: clamp(7px, 3.4cqi, 10px);
-  height: clamp(7px, 3.4cqi, 10px);
-  border-radius: 50%;
+  width: clamp(3.5px, 1.8cqi, 5.5px);
+  height: clamp(14px, 7.2cqi, 22px);
+  border-radius: 999px;
   transition:
     box-shadow 0.3s,
     transform 0.2s;
@@ -144,8 +131,8 @@
 }
 .running .pip.live {
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--mode) 25%, transparent),
-    0 0 7px color-mix(in srgb, var(--mode) 50%, transparent);
+    0 0 0 1.5px color-mix(in srgb, var(--mode) 25%, transparent),
+    0 0 8px color-mix(in srgb, var(--mode) 48%, transparent);
 }
 .row {
   display: flex;

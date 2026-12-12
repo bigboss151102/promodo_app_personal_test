@@ -1,4 +1,4 @@
-<!-- Header: logo, analog clock + today's date, Settings button -->
+<!-- Header: logo, analog clock + today's date, Notifications button, Settings button -->
 <header>
   <div class="brand">
     <span class="brand-emoji"><i class="bi bi-stopwatch ic" aria-hidden="true"></i></span>
@@ -18,6 +18,14 @@
       </svg>
       <div class="today-txt"><b id="nowTime"></b><span id="today"></span></div>
     </div>
+    <button class="icon-btn" id="notifyBtn" aria-expanded="false" aria-haspopup="dialog" data-i18n-title="stNotify"><i class="bi bi-bell ic" aria-hidden="true"></i></button>
     <button class="icon-btn" id="setBtn" data-i18n-title="settings"><i class="bi bi-gear ic" aria-hidden="true"></i></button>
+    <div class="notify-pop" id="notifyPop" role="dialog" aria-labelledby="notifyPopTitle" hidden>
+      <div class="notify-pop-head">
+        <div class="notify-pop-title" id="notifyPopTitle"><i class="bi bi-bell ic" aria-hidden="true"></i> <span data-i18n="stNotify"></span></div>
+        <button class="del" id="notifyClose" data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>
+      <div data-slot="notify-panel"></div>
+    </div>
   </div>
 </header>
