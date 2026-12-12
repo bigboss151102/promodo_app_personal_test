@@ -11,6 +11,7 @@ export const pomo = {
   cycle: 0, // Focus sessions completed since the last Long Break
   warned: false, // whether the heads-up before time is up has fired
   cycleDone: false, // in a Long Break after completing a full cycle
+  startedAt: null, // ISO timestamp when the current session first started
 };
 export const isRunning = () => !!pomo.timer;
 

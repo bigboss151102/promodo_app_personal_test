@@ -21,11 +21,13 @@ const BACKUP_KEYS = [
   'pomoTaskActive',
   'pomoDone',
   'pomoCycle',
+  'pomoSessions',
   'tab',
   'reminded',
   'ytPos',
   'theater',
   'calMode',
+  'repPeriod',
 ];
 
 function exportBackup() {
@@ -34,7 +36,9 @@ function exportBackup() {
     const v = store.get(k, undefined);
     if (v !== undefined) data[k] = v;
   });
-  const blob = new Blob([JSON.stringify({ app: 'timer-traker', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'timer-traker', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], {
+    type: 'application/json',
+  });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `timer-traker-backup-${ymd(new Date())}.json`;

@@ -21,4 +21,5 @@
 @import '../components/countdown/countdown.css';
 @import '../components/countdown/add-event-modal.css';
 @import '../components/calendar/calendar.css';
+@import '../components/report/report.css';
 @import '../ui/toast.css';
