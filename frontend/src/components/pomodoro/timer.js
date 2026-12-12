@@ -79,10 +79,10 @@ export function setMode(i, run) {
   if (run) start(); // start() loads and plays the new mode's video itself
   if (!run || !settings.musicAuto) musicLoad(false);
 }
-// Clicking a mode (or pressing 1/2/3): switch, and auto-start if enabled in Settings
+// Clicking a mode (or pressing 1/2/3): switch mode without auto-starting the timer
 export function pickMode(i) {
   if (i === pomo.modeIdx && pomo.timer) return;
-  setMode(i, settings.modeAutoStart);
+  setMode(i, false);
 }
 function start() {
   if (pomo.timer) return;

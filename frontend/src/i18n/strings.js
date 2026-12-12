@@ -2,6 +2,8 @@
    {x} is a variable; "one|many" picks a form by variable n (n = 1 → the first). To add text: add a line here, then use t('key'). */
 export const STRINGS = {
   appName: ['Timer Traker', 'Timer Traker'],
+  refreshApp: ['Tải lại trang', 'Refresh page'],
+  refreshConfirm: ['Bộ đếm đang chạy. Bạn có muốn tải lại trang không?', 'The timer is running. Reload the page anyway?'],
   settings: ['Cài đặt', 'Settings'],
   close: ['Đóng', 'Close'],
   tabPomo: ['Pomodoro', 'Pomodoro'],
@@ -151,7 +153,6 @@ export const STRINGS = {
   autoStart: ['Tự động bắt đầu', 'Automatic start'],
   autoFocus: ['Tự bắt đầu {focus}', 'Auto start {focus}'],
   autoBreak: ['Tự bắt đầu giờ nghỉ', 'Auto start breaks'],
-  modeAutoStart: ['Bấm chọn chế độ là chạy luôn', 'Start right away when picking a mode'],
   tasksSub: ['Công việc', 'Tasks'],
   autoComplete: ['Tự đánh dấu xong khi đủ số phiên', 'Auto-complete tasks when required sessions are done'],
   shortcutsSub: ['Phím tắt', 'Keyboard shortcuts'],

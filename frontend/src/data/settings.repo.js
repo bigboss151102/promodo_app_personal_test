@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS = {
   longInterval: 4, // long break after this many Focus sessions
   autoFocus: true,
   autoBreak: true, // automatically start the next session when time is up
-  modeAutoStart: true, // clicking a mode starts it immediately
+  modeAutoStart: false, // kept for backward compatibility; switching modes stays paused
   autoComplete: true, // automatically mark a task done once it reaches its session count
   shortcuts: true,
   music: [

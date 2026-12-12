@@ -9,6 +9,7 @@ import { t, fmtDate, capitalize } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
 import { hasNotify, notify } from '../../services/notify.js';
 import { openSettings } from '../settings/settings-modal.js';
+import { isRunning } from '../pomodoro/state.js';
 
 export function renderToday() {
   const d = new Date();
@@ -62,6 +63,10 @@ export function mountHeader() {
   mount('notify-panel', notifyPanel);
 }
 export function initHeader() {
+  $('#brandHome').onclick = () => {
+    if (isRunning() && !confirm(t('refreshConfirm'))) return;
+    location.reload();
+  };
   $('#notifyBtn').onclick = () => toggleNotify();
   $('#notifyClose').onclick = closeNotify;
   $('#setBtn').onclick = () => {
