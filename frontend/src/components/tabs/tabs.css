@@ -30,7 +30,7 @@
   color: var(--text);
 }
 .tab[aria-selected='true'] {
-  color: #fff;
+  color: var(--on-accent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
   box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 32%, transparent);
 }

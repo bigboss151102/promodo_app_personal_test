@@ -11,6 +11,20 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 15px;
+  transition: opacity 0.15s;
+}
+.brand:hover {
+  opacity: 0.86;
+}
+.brand:active .brand-emoji {
+  transform: scale(0.96);
 }
 .brand-emoji {
   font-size: 22px;

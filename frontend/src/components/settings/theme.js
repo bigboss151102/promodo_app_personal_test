@@ -31,7 +31,7 @@ const luminance = h => {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent'];
+const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent', '--on-accent'];
 const POMO_COLOR_VARS = { focus: '--c-focus', short: '--c-short', long: '--c-long' };
 const POMO_COLOR_FALLBACKS = { focus: '--accent', short: '--c-short', long: '--c-long' };
 
@@ -62,6 +62,7 @@ export function applyTheme() {
     st.setProperty('--text', text);
     st.setProperty('--muted', mix(text, bg, 42));
     st.setProperty('--accent', accent);
+    st.setProperty('--on-accent', luminance(accent) > 0.4 ? '#1c1815' : '#ffffff');
     bgColor = bg;
   }
   root.dataset.base = base;

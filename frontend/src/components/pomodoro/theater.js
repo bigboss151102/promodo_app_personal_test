@@ -9,10 +9,21 @@ const ICON_MAX = '<i class="bi bi-arrows-angle-expand ic" aria-hidden="true"></i
 const ICON_MIN = '<i class="bi bi-arrows-angle-contract ic" aria-hidden="true"></i>';
 const DESKTOP_MIN_W = 980;
 let theater = store.get('theater', false);
+let fitRaf = 0;
+let lastDpr = window.devicePixelRatio || 1;
 export const isTheater = () => theater;
 
 function setVar(el, name, val) {
   if (el.style.getPropertyValue(name) !== val) el.style.setProperty(name, val);
+}
+function scheduleFit() {
+  cancelAnimationFrame(fitRaf);
+  fitPlayer();
+  // Run follow-up passes after browser zoom/pinch reflows text wrapping and iframe dimensions
+  fitRaf = requestAnimationFrame(() => {
+    fitPlayer();
+    fitRaf = requestAnimationFrame(fitPlayer);
+  });
 }
 
 export function applyTheater() {
@@ -20,13 +31,15 @@ export function applyTheater() {
   const b = $('#theaterBtn');
   b.setAttribute('aria-pressed', theater);
   b.innerHTML = (theater ? ICON_MIN : ICON_MAX) + ` <span>${t(theater ? 'theaterOff' : 'theaterOn')}</span>`;
-  fitPlayer();
+  scheduleFit();
 }
 // Measure the exact space below the top of the video so both columns stay balanced within the viewport without overflowing
 export function fitPlayer() {
   const app = $('.app'),
     panel = $('#panel-pomo');
-  if (!document.body.classList.contains('theater') || innerWidth <= DESKTOP_MIN_W) {
+  const vw = Math.min(innerWidth, document.documentElement.clientWidth || innerWidth);
+  const vh = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight);
+  if (!document.body.classList.contains('theater') || vw <= DESKTOP_MIN_W) {
     app.style.removeProperty('--fit-h');
     app.style.removeProperty('--pomo-h');
     return;
@@ -39,9 +52,9 @@ export function fitPlayer() {
   const bodyPadB = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
   const msgSpace = msg ? msg.offsetHeight + (parseFloat(getComputedStyle(msg).marginTop) || 0) : 0;
   const bottomReserve = Math.ceil(cardPadB + cardBorderB + bodyPadB) + 2;
-  setVar(app, '--fit-h', Math.max(200, Math.round(innerHeight - top - Math.ceil(msgSpace) - bottomReserve)) + 'px');
+  setVar(app, '--fit-h', Math.max(200, Math.round(vh - top - Math.ceil(msgSpace) - bottomReserve)) + 'px');
   const pomoTop = $('.pomo-main').getBoundingClientRect().top + scrollY;
-  const viewportAvail = innerHeight - pomoTop - bottomReserve;
+  const viewportAvail = vh - pomoTop - bottomReserve;
   const musicH = $('.music').offsetHeight;
   setVar(app, '--pomo-h', Math.max(280, Math.round(Math.min(viewportAvail, musicH))) + 'px');
 }
@@ -54,10 +67,20 @@ export function setTheater(on) {
 }
 
 export function initTheater() {
-  addEventListener('resize', fitPlayer);
-  document.fonts?.ready.then(fitPlayer);
-  $('#panel-pomo').addEventListener('animationend', fitPlayer);
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitPlayer).observe($('.music'));
+  addEventListener('resize', scheduleFit);
+  window.visualViewport?.addEventListener('resize', scheduleFit);
+  document.fonts?.ready.then(scheduleFit);
+  $('#panel-pomo').addEventListener('animationend', scheduleFit);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(fitPlayer).observe($('.music'));
+    new ResizeObserver(() => {
+      const dpr = window.devicePixelRatio || 1;
+      if (dpr !== lastDpr) {
+        lastDpr = dpr;
+        scheduleFit();
+      }
+    }).observe(document.documentElement);
+  }
   $('#theaterBtn').onclick = () => setTheater(!theater);
   on('tab:changed', applyTheater);
   on('lang:changed', applyTheater);

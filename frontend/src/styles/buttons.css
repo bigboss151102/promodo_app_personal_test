@@ -20,7 +20,7 @@
   transform: translateY(0) scale(0.97);
 }
 .btn-primary {
-  color: #fff;
+  color: var(--on-accent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent));
   box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
 }
