@@ -285,6 +285,12 @@ export const STRINGS = {
   resetCount: ['Đặt lại bộ đếm phiên', 'Reset session counter'],
   resetCountConfirm: ['Đặt bộ đếm phiên Tập trung về 0?', 'Reset the Focus session counter to 0?'],
   resetCountDone: ['Đã đặt lại bộ đếm', 'Counter reset'],
+  resetReport: ['Xóa lịch sử báo cáo', 'Clear report history'],
+  resetReportConfirm: [
+    'Xóa toàn bộ lịch sử phiên trong Báo cáo? Hành động này không thể hoàn tác.',
+    'Clear all recorded report history? This cannot be undone.',
+  ],
+  resetReportDone: ['Đã xóa lịch sử báo cáo', 'Report history cleared'],
   resetSettings: ['Khôi phục cài đặt mặc định', 'Restore default settings'],
   resetSettingsConfirm: [
     'Khôi phục mọi cài đặt về mặc định? Sự kiện và công việc vẫn được giữ nguyên.',
@@ -307,11 +313,19 @@ export const STRINGS = {
   repRecent: ['Phiên gần đây', 'Recent sessions'],
   repAllModes: ['Tất cả', 'All'],
   repNoTask: ['Không gắn công việc', 'No task'],
+  repEmptyTitle: ['Chưa có dữ liệu trong kỳ này', 'No data for this period'],
+  repEmptySub: [
+    'Hoàn thành một phiên Tập trung để bắt đầu theo dõi thời gian và tiến độ của bạn.',
+    'Complete a Focus session to start tracking your focus time and progress.',
+  ],
   repEmptyChart: ['Chưa có phiên tập trung trong kỳ này', 'No focus sessions in this period'],
   repEmptyTasks: ['Chưa có dữ liệu công việc trong kỳ này', 'No task data in this period'],
   repEmptySessions: ['Chưa có phiên nào trong kỳ này', 'No sessions recorded in this period'],
   repSessionUnit: ['{n} phiên', '{n} session|{n} sessions'],
-  repChartTip: ['Di chuột hoặc chạm vào cột để xem chi tiết', 'Hover or tap a bar for details'],
+  repAvgPerDay: ['Trung bình/ngày', 'Avg / day'],
+  repAvgPerMonth: ['Trung bình/tháng', 'Avg / month'],
+  repDelSessionConfirm: ['Xóa phiên này khỏi báo cáo?', 'Delete this session from the report?'],
+  repDelSessionDone: ['Đã xóa phiên khỏi báo cáo', 'Session removed from report'],
   repMonthShort: ['T{m}', '{m}'],
 };
 export const WEEKDAYS = { vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };

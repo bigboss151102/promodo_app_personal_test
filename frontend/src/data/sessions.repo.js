@@ -1,22 +1,27 @@
-/* Pomodoro completed session history (`pomoSessions`). Writes emit 'sessions:changed'. */
+/* Pomodoro completed session history (`pomoSessions`) and completed-task log (`pomoTaskDoneLog`).
+   Writes emit 'sessions:changed'. */
 import { source, persist } from './source.js';
 import { emit } from '../core/bus.js';
-import { newId, nowISO } from '../lib/id.js';
+import { newId, sameId, nowISO } from '../lib/id.js';
 import { ymd } from '../lib/date.js';
 
 let sessions = [];
+let taskDoneLog = [];
 
 const changed = () => {
   persist('pomoSessions', sessions);
+  persist('pomoTaskDoneLog', taskDoneLog);
   emit('sessions:changed');
 };
 
 export async function loadSessions() {
-  const stored = await source.read('pomoSessions', []);
-  sessions = Array.isArray(stored) ? stored : [];
+  const [storedSessions, storedTaskDone] = await Promise.all([source.read('pomoSessions', []), source.read('pomoTaskDoneLog', [])]);
+  sessions = Array.isArray(storedSessions) ? storedSessions : [];
+  taskDoneLog = Array.isArray(storedTaskDone) ? storedTaskDone : [];
 }
 
 export const allSessions = () => sessions;
+export const allTaskDoneLog = () => taskDoneLog;
 
 export function recordSession({ mode = 0, durationSec = 0, startedAt, endedAt, date, taskId = null, taskName = '' }) {
   const endISO = endedAt || nowISO();
@@ -35,4 +40,35 @@ export function recordSession({ mode = 0, durationSec = 0, startedAt, endedAt, d
   sessions.push(entry);
   changed();
   return entry;
+}
+
+export function removeSession(id) {
+  const before = sessions.length;
+  sessions = sessions.filter(s => !sameId(s.id, id));
+  if (sessions.length !== before) changed();
+}
+
+export function clearSessions() {
+  sessions = [];
+  taskDoneLog = [];
+  changed();
+}
+
+export function recordTaskDone(taskId, completedAt = nowISO()) {
+  if (taskId == null || taskId === '') return;
+  const date = ymd(new Date(completedAt));
+  const existing = taskDoneLog.find(x => sameId(x.taskId, taskId));
+  if (existing) {
+    existing.date = date;
+    existing.completedAt = completedAt;
+  } else {
+    taskDoneLog.push({ taskId: String(taskId), date, completedAt });
+  }
+  changed();
+}
+
+export function unrecordTaskDone(taskId) {
+  const before = taskDoneLog.length;
+  taskDoneLog = taskDoneLog.filter(x => !sameId(x.taskId, taskId));
+  if (taskDoneLog.length !== before) changed();
 }

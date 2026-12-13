@@ -2,6 +2,7 @@
 import { $ } from '../../core/dom.js';
 import { store } from '../../core/storage.js';
 import { settings, resetSettings } from '../../data/settings.repo.js';
+import { clearSessions } from '../../data/sessions.repo.js';
 import { ymd } from '../../lib/date.js';
 import { t, applyLang } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
@@ -22,6 +23,7 @@ const BACKUP_KEYS = [
   'pomoDone',
   'pomoCycle',
   'pomoSessions',
+  'pomoTaskDoneLog',
   'tab',
   'reminded',
   'ytPos',
@@ -71,6 +73,11 @@ export function initBackup() {
     if (!confirm(t('resetCountConfirm'))) return;
     resetCounter();
     toast(t('resetCountDone'), true);
+  };
+  $('#resetReportBtn').onclick = () => {
+    if (!confirm(t('resetReportConfirm'))) return;
+    clearSessions();
+    toast(t('resetReportDone'), true);
   };
   $('#resetSetBtn').onclick = () => {
     if (!confirm(t('resetSettingsConfirm'))) return;

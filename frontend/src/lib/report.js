@@ -15,8 +15,9 @@ export function sessionDate(s) {
   return Number.isNaN(d.getTime()) ? '' : ymd(d);
 }
 
-const taskDoneDate = task => {
-  const d = new Date(task?.updatedAt || task?.createdAt || '');
+const taskDoneDate = entry => {
+  if (entry?.date && YMD_RE.test(entry.date)) return entry.date;
+  const d = new Date(entry?.completedAt || entry?.updatedAt || entry?.createdAt || '');
   return Number.isNaN(d.getTime()) ? '' : ymd(d);
 };
 
@@ -103,7 +104,15 @@ export function computeStreak(sessions = [], todayYmd = ymd(new Date())) {
   return streak;
 }
 
-export function buildReportData({ sessions = [], tasks = [], period = 'week', anchorDate = new Date(), weekStart = 1, todayYmd = ymd(new Date()) }) {
+export function buildReportData({
+  sessions = [],
+  tasks = [],
+  taskDoneLog = [],
+  period = 'week',
+  anchorDate = new Date(),
+  weekStart = 1,
+  todayYmd = ymd(new Date()),
+}) {
   const range = getPeriodRange(period, anchorDate, weekStart);
   const bucketMap = new Map(range.buckets.map(b => [b.key, b]));
 
@@ -152,11 +161,31 @@ export function buildReportData({ sessions = [], tasks = [], period = 'week', an
     }
   }
 
-  const tasksDoneCount = tasks.filter(task => {
-    if (!task?.done) return false;
+  // Deduplicate completed tasks across persistent log and legacy done tasks still in `tasks`
+  const completedById = new Map();
+  for (const item of taskDoneLog) {
+    if (item?.taskId == null || item.taskId === '') continue;
+    const doneDay = taskDoneDate(item);
+    if (doneDay) completedById.set(String(item.taskId), doneDay);
+  }
+  for (const task of tasks) {
+    if (!task?.done || task.id == null) continue;
+    const key = String(task.id);
+    if (completedById.has(key)) continue;
     const doneDay = taskDoneDate(task);
-    return doneDay && doneDay >= range.startYmd && doneDay <= range.endYmd;
-  }).length;
+    if (doneDay) completedById.set(key, doneDay);
+  }
+  let tasksDoneCount = 0;
+  for (const doneDay of completedById.values()) {
+    if (doneDay >= range.startYmd && doneDay <= range.endYmd) tasksDoneCount++;
+  }
+
+  const todayKey = range.period === 'year' ? todayYmd.slice(0, 7) : todayYmd;
+  let elapsedBuckets = 0;
+  if (todayYmd >= range.endYmd) elapsedBuckets = range.buckets.length;
+  else if (todayYmd >= range.startYmd) elapsedBuckets = Math.max(1, range.buckets.filter(b => b.key <= todayKey).length);
+  const avgFocusSec = elapsedBuckets > 0 ? Math.round(totalFocusSec / elapsedBuckets) : 0;
+  const avgUnit = range.period === 'year' ? 'month' : 'day';
 
   const taskBreakdown = Array.from(taskMap.values()).sort((a, b) => b.focusSec - a.focusSec || b.sessionCount - a.sessionCount);
   const maxFocusSec = range.buckets.reduce((max, b) => Math.max(max, b.focusSec), 0);
@@ -165,6 +194,8 @@ export function buildReportData({ sessions = [], tasks = [], period = 'week', an
   return {
     ...range,
     totalFocusSec,
+    avgFocusSec,
+    avgUnit,
     sessionCount,
     streak,
     tasksDoneCount,

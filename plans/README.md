@@ -15,10 +15,13 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
   - Bổ sung `--on-accent` (tính theo luminance ở `theme.js`) giúp chữ trên ô Hôm nay trong Lịch, tab active, nút chính và date picker luôn tương phản theo mọi theme sáng/tối.
   - Sửa lỗi zoom lên xuống không trả về kích thước cũ ở Theater mode (`visualViewport`, `devicePixelRatio` observer và 2-pass `requestAnimationFrame` trong `theater.js`).
   - Bấm logo App ở Header để tải lại trang (có hỏi xác nhận khi timer đang chạy).
-- **PR #9 (Đang mở — Branch `feat/user-report-csv`):**
+- **PR #9 (Merged vào `master` `e0d7286`):**
   - Ghi nhận lịch sử từng phiên hoàn thành (`pomoSessions`) qua `sessions.repo.js` & `timer.js`, đồng bộ `BACKUP_KEYS` trong `backup.js`.
-  - Bổ sung tab **Báo cáo / Report** (`Week / Month / Year`), KPI Cards (tổng thời gian tập trung, số phiên, chuỗi ngày Streak, số việc hoàn thành), biểu đồ cột SVG tương tác, chi tiết theo công việc và phiên gần đây.
+  - Bổ sung Báo cáo / Report (`Week / Month / Year`), KPI Cards (tổng thời gian tập trung, số phiên, chuỗi ngày Streak, số việc hoàn thành), biểu đồ cột SVG tương tác, chi tiết theo công việc và phiên gần đây.
   - Xuất báo cáo **CSV** thuần client-side kèm **UTF-8 BOM** theo kỳ đang xem hoặc tất cả, kèm unit test `frontend/tests/report.test.js`.
+- **PR #9.1 (Đang mở — Branch `feat/report-header-modal-polish`):**
+  - Đưa nút **Báo cáo / Report** (`48×48` desktop / `40×40` mobile) lên Header giữa **Đồng hồ** và **Thông báo**, mở dạng **Report Modal** và trả thanh tab chính về 3 tab gọn (`Pomodoro | Đếm ngược | Lịch`).
+  - Tách bố cục modal thành 2 tầng gọn (Header + `Tuần/Tháng/Năm`, Toolbar điều hướng + Xuất CSV), nâng cấp floating tooltip bám trực tiếp trên cột biểu đồ kèm chỉ số Trung bình/ngày (hoặc tháng), trạng thái trống hợp nhất, bảo toàn số việc hoàn thành (`pomoTaskDoneLog`) khi xóa việc đã xong, và hỗ trợ xóa từng phiên / xóa lịch sử báo cáo.
 
 ---
 
