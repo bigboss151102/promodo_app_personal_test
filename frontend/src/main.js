@@ -5,6 +5,7 @@ import { store } from './core/storage.js';
 import { loadSettings, settings } from './data/settings.repo.js';
 import { loadEvents } from './data/events.repo.js';
 import { loadTasks } from './data/tasks.repo.js';
+import { loadSessions } from './data/sessions.repo.js';
 import { applyLang } from './i18n/i18n.js';
 import { initForms } from './ui/form.js';
 import { checkReminders } from './services/reminders.js';
@@ -18,6 +19,7 @@ import { initTheater } from './components/pomodoro/theater.js';
 import { mountCountdown, initCountdown, renderHero, renderList } from './components/countdown/countdown.js';
 import { mountAddEvent, initAddEvent } from './components/countdown/add-event-modal.js';
 import { mountCalendar, initCalendar, renderCal } from './components/calendar/calendar.js';
+import { mountReport, initReport, renderReport } from './components/report/report.js';
 import { updateNowLine } from './components/calendar/time-grid.js';
 import { mountSettings, initSettings, showSetTab } from './components/settings/settings-modal.js';
 import { applyTheme, initTheme } from './components/settings/theme.js';
@@ -28,7 +30,7 @@ import { initShortcuts } from './components/shortcuts/shortcuts.js';
 async function start() {
   // 1. Data (settings first, since default event names depend on the language)
   await loadSettings();
-  await Promise.all([loadEvents(), loadTasks()]);
+  await Promise.all([loadEvents(), loadTasks(), loadSessions()]);
 
   // 2. HTML: each component mounts its template into a <div data-slot="…"> in index.html
   mountHeader();
@@ -38,6 +40,7 @@ async function start() {
   mountMusic();
   mountCountdown();
   mountCalendar();
+  mountReport();
   mountAddEvent();
   mountSettings();
 
@@ -53,6 +56,7 @@ async function start() {
   initCountdown();
   initAddEvent();
   initCalendar();
+  initReport();
   initSettings();
   initTheme();
   initWallpaper();
@@ -84,6 +88,7 @@ async function start() {
       lastDay = new Date().getDate();
       renderToday();
       renderCal();
+      renderReport();
     }
     renderList(); // refresh the "X hours Y minutes left" text for today's events
     updateNowLine();

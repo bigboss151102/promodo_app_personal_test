@@ -1,0 +1,54 @@
+<!-- Report: period switcher, navigation, CSV export, KPI cards, chart, task breakdown & session log -->
+<section class="panel card" id="panel-report">
+  <div class="rep-head">
+    <div class="rep-title" id="repTitle"></div>
+    <div class="seg rep-periods" id="repPeriods">
+      <button type="button" data-rp="week" data-i18n="vWeek"></button>
+      <button type="button" data-rp="month" data-i18n="vMonth"></button>
+      <button type="button" data-rp="year" data-i18n="vYear"></button>
+    </div>
+    <div class="rep-actions">
+      <div class="rep-nav">
+        <button type="button" class="icon-btn" id="repPrev" data-i18n-title="prev"><i class="bi bi-chevron-left ic" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn" id="repToday" data-i18n="today"></button>
+        <button type="button" class="icon-btn" id="repNext" data-i18n-title="next"><i class="bi bi-chevron-right ic" aria-hidden="true"></i></button>
+      </div>
+      <div class="rep-export-group">
+        <select class="mini rep-scope" id="repExportScope">
+          <option value="period" data-i18n="repScopePeriod"></option>
+          <option value="all" data-i18n="repScopeAll"></option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm rep-export" id="repExport">
+          <i class="bi bi-download ic" aria-hidden="true"></i> <span data-i18n="repExportCsv"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rep-kpis" id="repKpis"></div>
+
+  <div class="rep-chart-box">
+    <div class="rep-chart-head">
+      <span class="section-title" data-i18n="repChartTitle"></span>
+      <span class="rep-chart-tip" id="repChartTip"></span>
+    </div>
+    <div class="rep-chart" id="repChart"></div>
+  </div>
+
+  <div class="rep-details">
+    <div class="rep-col">
+      <div class="section-title" data-i18n="repByTask"></div>
+      <div class="rep-tasks" id="repTasks"></div>
+    </div>
+    <div class="rep-col">
+      <div class="rep-log-head">
+        <div class="section-title" data-i18n="repRecent"></div>
+        <div class="seg two rep-mode-filter" id="repModeFilter">
+          <button type="button" data-rm="focus" data-i18n="mode0"></button>
+          <button type="button" data-rm="all" data-i18n="repAllModes"></button>
+        </div>
+      </div>
+      <div class="rep-sessions" id="repSessions"></div>
+    </div>
+  </div>
+</section>

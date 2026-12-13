@@ -5,7 +5,9 @@ import { on } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
 import { settings } from '../../data/settings.repo.js';
 import { currentTask } from '../../data/tasks.repo.js';
-import { pad } from '../../lib/date.js';
+import { recordSession } from '../../data/sessions.repo.js';
+import { pad, ymd } from '../../lib/date.js';
+import { nowISO } from '../../lib/id.js';
 import { t, modeVars } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
 import { audioCtx, ring, tick } from '../../services/audio.js';
@@ -59,6 +61,7 @@ function stop() {
 export function resetTimer() {
   stop();
   pomo.left = pomo.total;
+  pomo.startedAt = null;
   pomo.warned = false;
   renderClock();
 }
@@ -68,6 +71,7 @@ export const toggleTimer = () => (pomo.timer ? stop() : start());
 export function setMode(i, run) {
   pomo.modeIdx = i;
   pomo.cycleDone = false;
+  pomo.startedAt = null;
   $('#panel-pomo').dataset.mode = i;
   $$('.mode').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === i));
   stop();
@@ -87,6 +91,7 @@ export function pickMode(i) {
 function start() {
   if (pomo.timer) return;
   audioCtx(); // unlock audio on the user click so the alarm can ring when time is up
+  if (!pomo.startedAt) pomo.startedAt = nowISO();
   const end = Date.now() + pomo.left * 1000,
     warnAt = settings.warnBefore * 60;
   if (pomo.left <= warnAt) pomo.warned = true; // session too short or already past the heads-up point
@@ -115,6 +120,18 @@ function finish() {
   stop();
   ring();
   const ended = pomo.modeIdx;
+  const endedAt = nowISO();
+  const startedAt = pomo.startedAt || new Date(new Date(endedAt).getTime() - pomo.total * 1000).toISOString();
+  const task = currentTask();
+  recordSession({
+    mode: ended,
+    durationSec: pomo.total,
+    startedAt,
+    endedAt,
+    date: ymd(new Date(endedAt)),
+    taskId: task?.id ?? null,
+    taskName: task?.name ?? '',
+  });
   let next = 0,
     taskMsg = '';
   if (ended === 0) {

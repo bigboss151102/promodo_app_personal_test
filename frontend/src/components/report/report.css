@@ -1,0 +1,351 @@
+/* Report panel: header, KPI cards, SVG bar chart, task breakdown & session log */
+.rep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.rep-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.seg.rep-periods {
+  width: 230px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.rep-periods button {
+  padding: 7px 6px;
+}
+.rep-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rep-nav {
+  display: flex;
+  gap: 6px;
+}
+.rep-export-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rep-scope {
+  height: 40px;
+  padding: 0 10px;
+  min-width: 108px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.rep-export {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+.rep-export:hover {
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+/* KPI summary cards */
+.rep-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.rep-kpi {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  min-width: 0;
+}
+.rep-kpi-lbl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rep-kpi-lbl .ic {
+  color: var(--accent);
+}
+.rep-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* Chart */
+.rep-chart-box {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 16px 12px;
+  background: color-mix(in srgb, var(--soft) 45%, var(--card));
+  margin-bottom: 20px;
+}
+.rep-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.rep-chart-head .section-title {
+  margin: 0;
+}
+.rep-chart-tip {
+  font-size: 12.5px;
+  color: var(--muted);
+  min-height: 18px;
+}
+.rep-chart-tip b {
+  color: var(--text);
+}
+.rep-chart {
+  position: relative;
+}
+.rep-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.rep-grid-line {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.rep-axis-lbl {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+}
+.rep-bar-track {
+  fill: color-mix(in srgb, var(--line) 42%, transparent);
+  transition: fill 0.15s;
+}
+.rep-bar-col {
+  cursor: pointer;
+}
+.rep-bar-col:hover .rep-bar-track,
+.rep-bar-col:focus-visible .rep-bar-track,
+.rep-bar-col.is-active .rep-bar-track {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.rep-bar-fill {
+  fill: color-mix(in srgb, var(--accent) 78%, transparent);
+  transition:
+    fill 0.15s,
+    opacity 0.15s;
+}
+.rep-bar-fill.is-today {
+  fill: var(--accent);
+}
+.rep-bar-col:hover .rep-bar-fill,
+.rep-bar-col:focus-visible .rep-bar-fill,
+.rep-bar-col.is-active .rep-bar-fill {
+  fill: var(--accent);
+}
+.rep-chart-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 6px;
+}
+
+/* Detail columns: task breakdown & recent session log */
+.rep-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+}
+.rep-col {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--soft) 35%, var(--card));
+}
+.rep-col > .section-title {
+  margin: 0 0 12px;
+}
+.rep-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rep-log-head .section-title {
+  margin: 0;
+}
+.seg.rep-mode-filter {
+  width: 148px;
+  padding: 3px;
+  border-radius: 10px;
+}
+.rep-mode-filter button {
+  padding: 5px 6px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.rep-tasks,
+.rep-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.rep-task-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.rep-task-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.rep-task-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rep-task-meta {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rep-task-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.rep-task-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.rep-sess-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+.rep-sess-main {
+  min-width: 0;
+  flex: 1;
+}
+.rep-sess-task {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.rep-sess-task span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rep-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+.rep-dot.m1 {
+  background: var(--c-short);
+}
+.rep-dot.m2 {
+  background: var(--c-long);
+}
+.rep-sess-when {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.rep-sess-dur {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  .rep-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rep-details {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .rep-head {
+    gap: 8px;
+  }
+  .rep-title {
+    font-size: 19px;
+    flex-basis: 100%;
+  }
+  .seg.rep-periods {
+    width: 100%;
+  }
+  .rep-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .rep-scope {
+    height: 36px;
+    min-width: 96px;
+  }
+  .rep-export {
+    height: 36px;
+    padding: 0 10px;
+  }
+  .rep-kpi-val {
+    font-size: 18px;
+  }
+}

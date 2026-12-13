@@ -2,7 +2,7 @@
 
 Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chuẩn** cho các phản hồi sản phẩm của **Timer Traker** (`frontend/` Vite + plain JS theo `core/bus.js` + `data/*.repo.js`, và `backend/` định hướng FastAPI theo `backend/README.md`).
 
-> **Hướng dẫn cho phiên làm việc mới:** Chỉ cần đọc file này và file plan tương ứng để tiếp tục ngay từ **PR #9 → PR #13** mà không cần nhắc lại bối cảnh.
+> **Hướng dẫn cho phiên làm việc mới:** Chỉ cần đọc file này và file plan tương ứng để tiếp tục ngay từ **PR #10 → PR #13** mà không cần nhắc lại bối cảnh.
 
 ---
 
@@ -10,11 +10,15 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
 
 - **PR #7 (Merged vào `master` `bdf4316`):**
   - Tối ưu tỷ lệ Theater đa màn hình, tách tab Ngôn ngữ trong Cài đặt, đưa Thông báo ra Header, đồng bộ màu Lịch (`--p1` → `--accent`), đổi dấu chấm phiên Pomodoro sang thanh dọc `|` và xóa giờ kết thúc.
-- **PR #8 (Đang mở — Branch `fix/pomo-mode-theme-zoom-logo`):**
+- **PR #8 (Merged vào `master` `afe19f8`):**
   - Tắt tự chạy timer khi bấm đổi chế độ (`Focus` → `Short Break` / `Long Break`).
   - Bổ sung `--on-accent` (tính theo luminance ở `theme.js`) giúp chữ trên ô Hôm nay trong Lịch, tab active, nút chính và date picker luôn tương phản theo mọi theme sáng/tối.
   - Sửa lỗi zoom lên xuống không trả về kích thước cũ ở Theater mode (`visualViewport`, `devicePixelRatio` observer và 2-pass `requestAnimationFrame` trong `theater.js`).
   - Bấm logo App ở Header để tải lại trang (có hỏi xác nhận khi timer đang chạy).
+- **PR #9 (Đang mở — Branch `feat/user-report-csv`):**
+  - Ghi nhận lịch sử từng phiên hoàn thành (`pomoSessions`) qua `sessions.repo.js` & `timer.js`, đồng bộ `BACKUP_KEYS` trong `backup.js`.
+  - Bổ sung tab **Báo cáo / Report** (`Week / Month / Year`), KPI Cards (tổng thời gian tập trung, số phiên, chuỗi ngày Streak, số việc hoàn thành), biểu đồ cột SVG tương tác, chi tiết theo công việc và phiên gần đây.
+  - Xuất báo cáo **CSV** thuần client-side kèm **UTF-8 BOM** theo kỳ đang xem hoặc tất cả, kèm unit test `frontend/tests/report.test.js`.
 
 ---
 
@@ -39,7 +43,7 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
 | `[Bug] Chữ trong lịch không đồng bộ với theme` | [06-ui-and-timer-bugfixes.md](./06-ui-and-timer-bugfixes.md) | PR #7 + PR #8 | ✅ Đã sửa |
 | `[Bug] Zoom lên xuống thì kích thước k quay như cũ` | [06-ui-and-timer-bugfixes.md](./06-ui-and-timer-bugfixes.md) | PR #8 | ✅ Đã sửa |
 | `Implement refresh page when use click logo App (Low)` | [04-app-shell-footer-faq-guide-pricing.md](./04-app-shell-footer-faq-guide-pricing.md) | PR #8 | ✅ Đã làm |
-| `Implement Feature Report for User (Week/Month/Year - High, Export CSV)` | [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) | **PR #9** | ⏳ Chờ làm |
+| `Implement Feature Report for User (Week/Month/Year - High, Export CSV)` | [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) | **PR #9** | ✅ Đã làm |
 | `Implement feature Picture in Picture` | [05-picture-in-picture.md](./05-picture-in-picture.md) | **PR #10** | ⏳ Chờ làm |
 | `Implement Footer`, `FAQ Question`, `Guide Documentation, Plan Cost` | [04-app-shell-footer-faq-guide-pricing.md](./04-app-shell-footer-faq-guide-pricing.md) | **PR #11** | ⏳ Chờ làm |
 | `Implement Feature onboarding Flow (Low)` | [03-onboarding-flow.md](./03-onboarding-flow.md) | **PR #11** | ⏳ Chờ làm |

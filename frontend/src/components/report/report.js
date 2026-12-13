@@ -1,0 +1,328 @@
+/* Report tab: Week / Month / Year analytics, SVG chart, task breakdown & UTF-8 BOM CSV export */
+import html from './report.html?raw';
+import { $, $$, esc, mount } from '../../core/dom.js';
+import { on } from '../../core/bus.js';
+import { store } from '../../core/storage.js';
+import { settings } from '../../data/settings.repo.js';
+import { allTasks } from '../../data/tasks.repo.js';
+import { allSessions } from '../../data/sessions.repo.js';
+import { pad, ymd, dm, toDate } from '../../lib/date.js';
+import { buildReportData, shiftAnchor, sessionsToCsv, sessionDate } from '../../lib/report.js';
+import { t, locale } from '../../i18n/i18n.js';
+import { WEEKDAYS } from '../../i18n/strings.js';
+import { toast } from '../../ui/toast.js';
+
+const rep = {
+  period: ['week', 'month', 'year'].includes(store.get('repPeriod', 'week')) ? store.get('repPeriod', 'week') : 'week',
+  anchor: new Date(),
+  modeFilter: 'focus',
+  activeKey: null,
+};
+
+const fmtDuration = sec => {
+  const totalMin = Math.round((Number(sec) || 0) / 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h && m) return `${h}${t('hUnit')} ${m}${t('mUnit')}`;
+  if (h) return `${h}${t('hUnit')}`;
+  return `${m}${t('mUnit')}`;
+};
+
+const fmtAxisMin = mins => {
+  if (mins === 0) return '0';
+  if (mins >= 60 && mins % 60 === 0) return `${mins / 60}${t('hUnit').trim()}`;
+  return `${mins}${t('mUnit').trim()}`;
+};
+
+const niceChartMaxMin = maxSec => {
+  const rawMin = Math.max(15, Math.ceil(maxSec / 60));
+  const steps = [15, 30, 60, 120, 180, 240, 360, 480, 720, 960, 1440];
+  return steps.find(m => m >= rawMin) ?? Math.ceil(rawMin / 120) * 120;
+};
+
+function periodTitle(data) {
+  const en = settings.lang === 'en';
+  if (data.period === 'year') return String(data.start.getFullYear());
+  if (data.period === 'month') {
+    const m = en ? data.start.toLocaleDateString('en-US', { month: 'long' }) : data.start.getMonth() + 1;
+    return t('calTitle', { m, y: data.start.getFullYear() });
+  }
+  const a = data.start;
+  const b = data.end;
+  if (en) {
+    const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return `${fmt(a)} – ${fmt(b)}, ${b.getFullYear()}`;
+  }
+  return `${a.getDate()}/${a.getMonth() + 1} – ${b.getDate()}/${b.getMonth() + 1}/${b.getFullYear()}`;
+}
+
+function bucketLabel(data, b, short = false) {
+  if (data.period === 'year') {
+    if (settings.lang === 'en') return new Date(b.year, b.month, 1).toLocaleDateString('en-US', { month: short ? 'short' : 'long' });
+    return short ? t('repMonthShort', { m: b.month + 1 }) : t('monthName', { m: b.month + 1 });
+  }
+  if (data.period === 'month') {
+    return short ? String(b.day) : dm(b.key);
+  }
+  const wd = WEEKDAYS[settings.lang][b.dow];
+  return short ? wd : `${wd} (${dm(b.key)})`;
+}
+
+function renderKpis(data) {
+  const cards = [
+    { ic: 'clock', lbl: t('repKpiTime'), val: fmtDuration(data.totalFocusSec) },
+    { ic: 'check2-circle', lbl: t('repKpiSessions'), val: String(data.sessionCount) },
+    { ic: 'fire', lbl: t('repKpiStreak'), val: t('repStreakUnit', { n: data.streak }) },
+    { ic: 'list-check', lbl: t('repKpiTasks'), val: String(data.tasksDoneCount) },
+  ];
+  $('#repKpis').innerHTML = cards
+    .map(
+      c => `
+    <div class="rep-kpi">
+      <div class="rep-kpi-lbl"><i class="bi bi-${c.ic} ic" aria-hidden="true"></i> <span>${esc(c.lbl)}</span></div>
+      <div class="rep-kpi-val">${esc(c.val)}</div>
+    </div>`,
+    )
+    .join('');
+}
+
+function renderChartTip(data, key) {
+  const b = key ? data.buckets.find(x => x.key === key) : null;
+  if (!b) {
+    $('#repChartTip').textContent = data.maxFocusSec ? t('repChartTip') : '';
+    return;
+  }
+  const lbl = bucketLabel(data, b, false);
+  $('#repChartTip').innerHTML = `<b>${esc(lbl)}</b> · ${esc(fmtDuration(b.focusSec))} · ${esc(t('repSessionUnit', { n: b.focusCount }))}`;
+}
+
+function renderChart(data) {
+  const svgW = 680,
+    svgH = 216,
+    padL = 44,
+    padR = 10,
+    padT = 14,
+    padB = 30;
+  const plotW = svgW - padL - padR;
+  const plotH = svgH - padT - padB;
+  const maxMin = niceChartMaxMin(data.maxFocusSec);
+  const n = data.buckets.length;
+  const slotW = plotW / n;
+  const barW = Math.min(38, Math.max(6, slotW * 0.62));
+  const rx = Math.min(6, barW / 2);
+  const now = new Date();
+  const todayKey = data.period === 'year' ? `${now.getFullYear()}-${pad(now.getMonth() + 1)}` : ymd(now);
+
+  const ticks = [0, 0.5, 1].map(f => {
+    const y = (padT + plotH * (1 - f)).toFixed(1);
+    const val = Math.round(maxMin * f);
+    return `
+      <line class="rep-grid-line" x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" />
+      <text class="rep-axis-lbl" x="${padL - 8}" y="${+y + 4}" text-anchor="end">${esc(fmtAxisMin(val))}</text>`;
+  });
+
+  const bars = data.buckets.map((b, i) => {
+    const x = padL + i * slotW + (slotW - barW) / 2;
+    const mins = b.focusSec / 60;
+    const barH = b.focusSec > 0 ? Math.max(4, (mins / maxMin) * plotH) : 0;
+    const y = padT + plotH - barH;
+    const isCur = b.key === todayKey;
+    const isAct = b.key === rep.activeKey;
+    const showLbl = data.period !== 'month' || b.day === 1 || b.day === n || b.day % 5 === 0;
+    const lbl = showLbl ? bucketLabel(data, b, true) : '';
+    const tipText = `${bucketLabel(data, b, false)}: ${fmtDuration(b.focusSec)} (${t('repSessionUnit', { n: b.focusCount })})`;
+
+    return `
+      <g class="rep-bar-col${isAct ? ' is-active' : ''}" data-bk="${b.key}" tabindex="0" role="button" aria-label="${esc(tipText)}">
+        <title>${esc(tipText)}</title>
+        <rect class="rep-bar-track" x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" rx="${rx.toFixed(1)}" />
+        ${barH > 0 ? `<rect class="rep-bar-fill${isCur ? ' is-today' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="${rx.toFixed(1)}" />` : ''}
+        ${lbl ? `<text class="rep-axis-lbl" x="${(x + barW / 2).toFixed(1)}" y="${svgH - 8}" text-anchor="middle">${esc(lbl)}</text>` : ''}
+      </g>`;
+  });
+
+  $('#repChart').innerHTML = `
+    <svg class="rep-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${esc(t('repChartTitle'))}">
+      ${ticks.join('')}
+      ${bars.join('')}
+    </svg>
+    ${data.maxFocusSec === 0 ? `<div class="rep-chart-empty">${esc(t('repEmptyChart'))}</div>` : ''}`;
+
+  renderChartTip(data, rep.activeKey);
+}
+
+function renderTaskBreakdown(data) {
+  const el = $('#repTasks');
+  if (!data.taskBreakdown.length) {
+    el.innerHTML = `<div class="empty">${esc(t('repEmptyTasks'))}</div>`;
+    return;
+  }
+  const topSec = Math.max(1, data.taskBreakdown[0].focusSec);
+  el.innerHTML = data.taskBreakdown
+    .map(item => {
+      const pct = Math.max(6, Math.round((item.focusSec / topSec) * 100));
+      const name = item.taskName || t('repNoTask');
+      return `
+      <div class="rep-task-row">
+        <div class="rep-task-top">
+          <span class="rep-task-name">${esc(name)}</span>
+          <span class="rep-task-meta">${esc(fmtDuration(item.focusSec))} · ${esc(t('repSessionUnit', { n: item.sessionCount }))}</span>
+        </div>
+        <div class="rep-task-bar"><span style="width:${pct}%"></span></div>
+      </div>`;
+    })
+    .join('');
+}
+
+const fmtClock = iso => {
+  const d = new Date(iso || '');
+  if (Number.isNaN(d.getTime())) return '';
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
+function renderRecentSessions(data) {
+  $$('#repModeFilter [data-rm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rm === rep.modeFilter));
+  const list = (rep.modeFilter === 'focus' ? data.periodSessions.filter(s => s.mode === 0) : data.periodSessions).slice(0, 50);
+  const el = $('#repSessions');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">${esc(t('repEmptySessions'))}</div>`;
+    return;
+  }
+  const loc = locale();
+  el.innerHTML = list
+    .map(s => {
+      const dayStr = sessionDate(s);
+      const dayLabel = dayStr ? toDate(dayStr).toLocaleDateString(loc, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+      const tStart = fmtClock(s.startedAt);
+      const tEnd = fmtClock(s.endedAt);
+      const range = tStart && tEnd ? `${tStart}–${tEnd}` : tEnd || tStart;
+      const name = s.taskName || (s.mode === 0 ? t('repNoTask') : t('mode' + s.mode));
+      return `
+      <div class="rep-sess-row">
+        <div class="rep-sess-main">
+          <div class="rep-sess-task">
+            <span class="rep-dot m${s.mode}" title="${esc(t('mode' + s.mode))}"></span>
+            <span>${esc(name)}</span>
+          </div>
+          <div class="rep-sess-when">${esc(dayLabel)}${range ? ` · ${esc(range)}` : ''} · ${esc(t('mode' + s.mode))}</div>
+        </div>
+        <div class="rep-sess-dur">${esc(fmtDuration(s.durationSec))}</div>
+      </div>`;
+    })
+    .join('');
+}
+
+let currentData = null;
+
+export function renderReport() {
+  const data = buildReportData({
+    sessions: allSessions(),
+    tasks: allTasks(),
+    period: rep.period,
+    anchorDate: rep.anchor,
+    weekStart: settings.weekStart,
+  });
+  currentData = data;
+  $('#repTitle').textContent = periodTitle(data);
+  $$('#repPeriods [data-rp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rp === rep.period));
+  renderKpis(data);
+  renderChart(data);
+  renderTaskBreakdown(data);
+  renderRecentSessions(data);
+}
+
+function exportCsv() {
+  const scope = $('#repExportScope').value;
+  const list = scope === 'all' ? allSessions() : currentData?.periodSessions || [];
+  if (!list.length) return toast(t('repExportEmpty'), 'warn');
+
+  const csv = sessionsToCsv(list, {
+    modeLabels: [t('mode0'), t('mode1'), t('mode2')],
+    emptyTaskLabel: t('repNoTask'),
+  });
+  const suffix = scope === 'all' ? `all-${ymd(new Date())}` : `${rep.period}-${currentData.startYmd}`;
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `timer-traker-report-${suffix}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(t('repExported'), true);
+}
+
+function setPeriod(p, anchor) {
+  rep.period = p;
+  if (anchor) rep.anchor = anchor;
+  rep.activeKey = null;
+  store.set('repPeriod', p);
+  renderReport();
+}
+
+export const mountReport = () => mount('report', html);
+export function initReport() {
+  $('#repPeriods').onclick = e => {
+    const b = e.target.closest('[data-rp]');
+    if (b) setPeriod(b.dataset.rp);
+  };
+  $('#repPrev').onclick = () => {
+    rep.anchor = shiftAnchor(rep.period, rep.anchor, -1);
+    rep.activeKey = null;
+    renderReport();
+  };
+  $('#repNext').onclick = () => {
+    rep.anchor = shiftAnchor(rep.period, rep.anchor, 1);
+    rep.activeKey = null;
+    renderReport();
+  };
+  $('#repToday').onclick = () => {
+    rep.anchor = new Date();
+    rep.activeKey = null;
+    renderReport();
+  };
+  $('#repModeFilter').onclick = e => {
+    const b = e.target.closest('[data-rm]');
+    if (!b || b.dataset.rm === rep.modeFilter) return;
+    rep.modeFilter = b.dataset.rm;
+    if (currentData) renderRecentSessions(currentData);
+  };
+  $('#repExport').onclick = exportCsv;
+
+  const chart = $('#repChart');
+  chart.addEventListener('mouseover', e => {
+    const col = e.target.closest('[data-bk]');
+    if (col && currentData) renderChartTip(currentData, col.dataset.bk);
+  });
+  chart.addEventListener('mouseleave', () => {
+    if (currentData) renderChartTip(currentData, rep.activeKey);
+  });
+  chart.addEventListener('focusin', e => {
+    const col = e.target.closest('[data-bk]');
+    if (col && currentData) renderChartTip(currentData, col.dataset.bk);
+  });
+  chart.onclick = e => {
+    const col = e.target.closest('[data-bk]');
+    if (!col || !currentData) return;
+    const key = col.dataset.bk;
+    if (rep.period === 'year') {
+      const b = currentData.buckets.find(x => x.key === key);
+      if (b) return setPeriod('month', new Date(b.year, b.month, 1));
+    }
+    rep.activeKey = rep.activeKey === key ? null : key;
+    $$('#repChart [data-bk]').forEach(el => el.classList.toggle('is-active', el.dataset.bk === rep.activeKey));
+    renderChartTip(currentData, rep.activeKey);
+  };
+  chart.onkeydown = e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const col = e.target.closest('[data-bk]');
+    if (!col) return;
+    e.preventDefault();
+    col.click();
+  };
+
+  on('sessions:changed', renderReport);
+  on('tasks:changed', renderReport);
+  on('lang:changed', renderReport);
+  on('settings:changed', key => {
+    if (key === 'weekStart') renderReport();
+  });
+}
