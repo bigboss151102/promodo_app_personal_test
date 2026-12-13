@@ -1,4 +1,4 @@
-/* Header: analog clock + today's date, Notifications popover, Settings button */
+/* Header: analog clock + today's date, Report button, Notifications popover, Settings button */
 import html from './header.html?raw';
 import notifyPanel from '../settings/panels/notify.html?raw';
 import { $, $$, mount } from '../../core/dom.js';
@@ -9,6 +9,7 @@ import { t, fmtDate, capitalize } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
 import { hasNotify, notify } from '../../services/notify.js';
 import { openSettings } from '../settings/settings-modal.js';
+import { openReport } from '../report/report.js';
 import { isRunning } from '../pomodoro/state.js';
 
 export function renderToday() {
@@ -66,6 +67,10 @@ export function initHeader() {
   $('#brandHome').onclick = () => {
     if (isRunning() && !confirm(t('refreshConfirm'))) return;
     location.reload();
+  };
+  $('#reportBtn').onclick = () => {
+    closeNotify();
+    openReport();
   };
   $('#notifyBtn').onclick = () => toggleNotify();
   $('#notifyClose').onclick = closeNotify;

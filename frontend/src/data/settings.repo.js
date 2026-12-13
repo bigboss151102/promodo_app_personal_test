@@ -56,6 +56,7 @@ export async function loadSettings() {
   }
   delete stored.accent;
   delete stored.bg;
+  if (stored.defaultTab === 'report') stored.defaultTab = 'last';
   store.del('texts'); // custom text from the old Edit mode (removed)
   replace({
     ...DEFAULT_SETTINGS,

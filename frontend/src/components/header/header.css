@@ -118,6 +118,7 @@ header {
   font-size: 12px;
   color: var(--muted);
 }
+#reportBtn,
 #notifyBtn,
 #setBtn {
   padding: 0;
@@ -203,6 +204,7 @@ header {
   .today-txt {
     display: none;
   }
+  #reportBtn,
   #notifyBtn,
   #setBtn {
     width: 40px;

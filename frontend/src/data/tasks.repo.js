@@ -2,6 +2,7 @@
 import { source, persist } from './source.js';
 import { emit } from '../core/bus.js';
 import { newId, sameId, nowISO } from '../lib/id.js';
+import { recordTaskDone, unrecordTaskDone } from './sessions.repo.js';
 
 let tasks = [],
   activeId = null;
@@ -36,6 +37,7 @@ export function updateTask(id, name, est, autoComplete) {
   const task = find(id);
   if (!task) return;
   const oldEst = task.est;
+  const wasDone = !!task.done;
   task.name = name;
   task.est = est;
   if (est > oldEst && task.done && task.act < est) {
@@ -46,6 +48,8 @@ export function updateTask(id, name, est, autoComplete) {
     if (sameId(activeId, task.id)) activeId = nextTaskId();
   }
   touch(task);
+  if (!wasDone && task.done) recordTaskDone(task.id, task.updatedAt);
+  else if (wasDone && !task.done) unrecordTaskDone(task.id);
   changed();
 }
 export function removeTask(id) {
@@ -62,8 +66,11 @@ export function pickTask(id) {
 export function setTaskDone(id, done) {
   const task = find(id);
   if (!task) return;
-  task.done = done;
+  const wasDone = !!task.done;
+  task.done = !!done;
   touch(task);
+  if (!wasDone && task.done) recordTaskDone(task.id, task.updatedAt);
+  else if (wasDone && !task.done) unrecordTaskDone(task.id);
   if (done && sameId(activeId, task.id)) activeId = nextTaskId();
   if (!done && !currentTask()) activeId = task.id;
   changed();
@@ -83,6 +90,7 @@ export function creditCurrentTask(autoComplete) {
     task.done = true;
     activeId = nextTaskId();
     finished = task;
+    recordTaskDone(task.id, task.updatedAt);
   }
   changed();
   return finished;

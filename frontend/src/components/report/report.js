@@ -1,15 +1,16 @@
-/* Report tab: Week / Month / Year analytics, SVG chart, task breakdown & UTF-8 BOM CSV export */
+/* Report dialog: Week / Month / Year analytics, floating chart tooltip, task breakdown, session management & UTF-8 BOM CSV export */
 import html from './report.html?raw';
 import { $, $$, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
 import { settings } from '../../data/settings.repo.js';
 import { allTasks } from '../../data/tasks.repo.js';
-import { allSessions } from '../../data/sessions.repo.js';
+import { allSessions, allTaskDoneLog, removeSession } from '../../data/sessions.repo.js';
 import { pad, ymd, dm, toDate } from '../../lib/date.js';
 import { buildReportData, shiftAnchor, sessionsToCsv, sessionDate } from '../../lib/report.js';
 import { t, locale } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
+import { closableModal } from '../../ui/modal.js';
 import { toast } from '../../ui/toast.js';
 
 const rep = {
@@ -86,17 +87,40 @@ function renderKpis(data) {
     .join('');
 }
 
-function renderChartTip(data, key) {
+function showFloatingTip(data, key) {
+  const tip = $('#repTooltip');
+  const chart = $('#repChart');
+  if (!tip || !chart) return;
   const b = key ? data.buckets.find(x => x.key === key) : null;
-  if (!b) {
-    $('#repChartTip').textContent = data.maxFocusSec ? t('repChartTip') : '';
+  const col = b ? chart.querySelector(`[data-bk="${b.key}"]`) : null;
+  if (!b || !col) {
+    tip.hidden = true;
     return;
   }
+
   const lbl = bucketLabel(data, b, false);
-  $('#repChartTip').innerHTML = `<b>${esc(lbl)}</b> · ${esc(fmtDuration(b.focusSec))} · ${esc(t('repSessionUnit', { n: b.focusCount }))}`;
+  tip.innerHTML = `<div class="rep-tt-lbl">${esc(lbl)}</div><div class="rep-tt-val"><b>${esc(fmtDuration(b.focusSec))}</b> · ${esc(t('repSessionUnit', { n: b.focusCount }))}</div>`;
+  tip.hidden = false;
+
+  const chartRect = chart.getBoundingClientRect();
+  if (!chartRect.width) return;
+  const fillEl = col.querySelector('.rep-bar-fill');
+  const trackEl = col.querySelector('.rep-bar-track');
+  const trackRect = trackEl.getBoundingClientRect();
+  const anchorTop = fillEl ? fillEl.getBoundingClientRect().top : trackRect.bottom - 10;
+  const tipW = tip.offsetWidth;
+  const tipH = tip.offsetHeight;
+  const rawLeft = trackRect.left - chartRect.left + trackRect.width / 2 - tipW / 2;
+  const left = Math.max(4, Math.min(chartRect.width - tipW - 4, rawLeft));
+  const top = Math.max(0, anchorTop - chartRect.top - tipH - 8);
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
 }
 
 function renderChart(data) {
+  const avgKey = data.avgUnit === 'month' ? 'repAvgPerMonth' : 'repAvgPerDay';
+  $('#repChartAvg').innerHTML = `${esc(t(avgKey))}: <b>${esc(fmtDuration(data.avgFocusSec))}</b>`;
+
   const svgW = 680,
     svgH = 216,
     padL = 44,
@@ -134,7 +158,6 @@ function renderChart(data) {
 
     return `
       <g class="rep-bar-col${isAct ? ' is-active' : ''}" data-bk="${b.key}" tabindex="0" role="button" aria-label="${esc(tipText)}">
-        <title>${esc(tipText)}</title>
         <rect class="rep-bar-track" x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" rx="${rx.toFixed(1)}" />
         ${barH > 0 ? `<rect class="rep-bar-fill${isCur ? ' is-today' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="${rx.toFixed(1)}" />` : ''}
         ${lbl ? `<text class="rep-axis-lbl" x="${(x + barW / 2).toFixed(1)}" y="${svgH - 8}" text-anchor="middle">${esc(lbl)}</text>` : ''}
@@ -142,13 +165,14 @@ function renderChart(data) {
   });
 
   $('#repChart').innerHTML = `
+    <div class="rep-tooltip" id="repTooltip" hidden></div>
     <svg class="rep-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${esc(t('repChartTitle'))}">
       ${ticks.join('')}
       ${bars.join('')}
     </svg>
     ${data.maxFocusSec === 0 ? `<div class="rep-chart-empty">${esc(t('repEmptyChart'))}</div>` : ''}`;
 
-  renderChartTip(data, rep.activeKey);
+  if (rep.activeKey) showFloatingTip(data, rep.activeKey);
 }
 
 function renderTaskBreakdown(data) {
@@ -206,7 +230,10 @@ function renderRecentSessions(data) {
           </div>
           <div class="rep-sess-when">${esc(dayLabel)}${range ? ` · ${esc(range)}` : ''} · ${esc(t('mode' + s.mode))}</div>
         </div>
-        <div class="rep-sess-dur">${esc(fmtDuration(s.durationSec))}</div>
+        <div class="rep-sess-right">
+          <div class="rep-sess-dur">${esc(fmtDuration(s.durationSec))}</div>
+          <button type="button" class="del rep-sess-del" data-sdel="${esc(s.id)}" title="${esc(t('del'))}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
       </div>`;
     })
     .join('');
@@ -218,6 +245,7 @@ export function renderReport() {
   const data = buildReportData({
     sessions: allSessions(),
     tasks: allTasks(),
+    taskDoneLog: allTaskDoneLog(),
     period: rep.period,
     anchorDate: rep.anchor,
     weekStart: settings.weekStart,
@@ -226,9 +254,23 @@ export function renderReport() {
   $('#repTitle').textContent = periodTitle(data);
   $$('#repPeriods [data-rp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rp === rep.period));
   renderKpis(data);
-  renderChart(data);
-  renderTaskBreakdown(data);
-  renderRecentSessions(data);
+
+  const isEmpty = data.periodSessions.length === 0;
+  $('#repEmptyState').hidden = !isEmpty;
+  $('#repContent').hidden = isEmpty;
+  if (!isEmpty) {
+    renderChart(data);
+    renderTaskBreakdown(data);
+    renderRecentSessions(data);
+  }
+}
+
+export function openReport() {
+  rep.activeKey = null;
+  $('#reportModal').hidden = false;
+  renderReport();
+  const body = $('.rep-body');
+  if (body) body.scrollTop = 0;
 }
 
 function exportCsv() {
@@ -260,6 +302,8 @@ function setPeriod(p, anchor) {
 
 export const mountReport = () => mount('report', html);
 export function initReport() {
+  closableModal($('#reportModal'));
+
   $('#repPeriods').onclick = e => {
     const b = e.target.closest('[data-rp]');
     if (b) setPeriod(b.dataset.rp);
@@ -285,19 +329,29 @@ export function initReport() {
     rep.modeFilter = b.dataset.rm;
     if (currentData) renderRecentSessions(currentData);
   };
+  $('#repSessions').onclick = e => {
+    const btn = e.target.closest('[data-sdel]');
+    if (!btn) return;
+    if (!confirm(t('repDelSessionConfirm'))) return;
+    removeSession(btn.dataset.sdel);
+    toast(t('repDelSessionDone'), true);
+  };
   $('#repExport').onclick = exportCsv;
 
   const chart = $('#repChart');
   chart.addEventListener('mouseover', e => {
     const col = e.target.closest('[data-bk]');
-    if (col && currentData) renderChartTip(currentData, col.dataset.bk);
+    if (col && currentData) showFloatingTip(currentData, col.dataset.bk);
   });
   chart.addEventListener('mouseleave', () => {
-    if (currentData) renderChartTip(currentData, rep.activeKey);
+    if (currentData) showFloatingTip(currentData, rep.activeKey);
   });
   chart.addEventListener('focusin', e => {
     const col = e.target.closest('[data-bk]');
-    if (col && currentData) renderChartTip(currentData, col.dataset.bk);
+    if (col && currentData) showFloatingTip(currentData, col.dataset.bk);
+  });
+  chart.addEventListener('focusout', e => {
+    if (currentData && !chart.contains(e.relatedTarget)) showFloatingTip(currentData, rep.activeKey);
   });
   chart.onclick = e => {
     const col = e.target.closest('[data-bk]');
@@ -309,7 +363,7 @@ export function initReport() {
     }
     rep.activeKey = rep.activeKey === key ? null : key;
     $$('#repChart [data-bk]').forEach(el => el.classList.toggle('is-active', el.dataset.bk === rep.activeKey));
-    renderChartTip(currentData, rep.activeKey);
+    showFloatingTip(currentData, rep.activeKey);
   };
   chart.onkeydown = e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;

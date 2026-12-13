@@ -1,17 +1,29 @@
-<!-- Report: period switcher, navigation, CSV export, KPI cards, chart, task breakdown & session log -->
-<section class="panel card" id="panel-report">
-  <div class="rep-head">
-    <div class="rep-title" id="repTitle"></div>
-    <div class="seg rep-periods" id="repPeriods">
-      <button type="button" data-rp="week" data-i18n="vWeek"></button>
-      <button type="button" data-rp="month" data-i18n="vMonth"></button>
-      <button type="button" data-rp="year" data-i18n="vYear"></button>
+<!-- Report dialog: header + period switcher, toolbar (navigation + CSV export), KPI cards, chart with floating tooltip, task breakdown & session log -->
+<div class="modal" id="reportModal" hidden role="dialog" aria-modal="true" aria-labelledby="repModalTitle">
+  <div class="modal-box rep-box">
+    <div class="modal-head rep-modal-head">
+      <div class="modal-title rep-modal-title" id="repModalTitle">
+        <i class="bi bi-bar-chart-line ic" aria-hidden="true"></i>
+        <span data-i18n="tabReport"></span>
+      </div>
+      <div class="seg rep-periods" id="repPeriods">
+        <button type="button" data-rp="week" data-i18n="vWeek"></button>
+        <button type="button" data-rp="month" data-i18n="vMonth"></button>
+        <button type="button" data-rp="year" data-i18n="vYear"></button>
+      </div>
+      <button type="button" class="del" id="repClose" data-close data-i18n-title="close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
     </div>
-    <div class="rep-actions">
-      <div class="rep-nav">
-        <button type="button" class="icon-btn" id="repPrev" data-i18n-title="prev"><i class="bi bi-chevron-left ic" aria-hidden="true"></i></button>
-        <button type="button" class="icon-btn" id="repToday" data-i18n="today"></button>
-        <button type="button" class="icon-btn" id="repNext" data-i18n-title="next"><i class="bi bi-chevron-right ic" aria-hidden="true"></i></button>
+
+    <div class="rep-toolbar">
+      <div class="rep-nav-wrap">
+        <div class="rep-nav">
+          <button type="button" class="icon-btn" id="repPrev" data-i18n-title="prev"><i class="bi bi-chevron-left ic" aria-hidden="true"></i></button>
+          <button type="button" class="icon-btn" id="repToday" data-i18n="today"></button>
+          <button type="button" class="icon-btn" id="repNext" data-i18n-title="next"><i class="bi bi-chevron-right ic" aria-hidden="true"></i></button>
+        </div>
+        <div class="rep-range" id="repTitle"></div>
       </div>
       <div class="rep-export-group">
         <select class="mini rep-scope" id="repExportScope">
@@ -23,32 +35,42 @@
         </button>
       </div>
     </div>
-  </div>
 
-  <div class="rep-kpis" id="repKpis"></div>
+    <div class="rep-body">
+      <div class="rep-kpis" id="repKpis"></div>
 
-  <div class="rep-chart-box">
-    <div class="rep-chart-head">
-      <span class="section-title" data-i18n="repChartTitle"></span>
-      <span class="rep-chart-tip" id="repChartTip"></span>
-    </div>
-    <div class="rep-chart" id="repChart"></div>
-  </div>
+      <div class="rep-empty-state" id="repEmptyState" hidden>
+        <div class="rep-empty-ic"><i class="bi bi-bar-chart-line ic" aria-hidden="true"></i></div>
+        <div class="rep-empty-title" data-i18n="repEmptyTitle"></div>
+        <div class="rep-empty-sub" data-i18n="repEmptySub"></div>
+      </div>
 
-  <div class="rep-details">
-    <div class="rep-col">
-      <div class="section-title" data-i18n="repByTask"></div>
-      <div class="rep-tasks" id="repTasks"></div>
-    </div>
-    <div class="rep-col">
-      <div class="rep-log-head">
-        <div class="section-title" data-i18n="repRecent"></div>
-        <div class="seg two rep-mode-filter" id="repModeFilter">
-          <button type="button" data-rm="focus" data-i18n="mode0"></button>
-          <button type="button" data-rm="all" data-i18n="repAllModes"></button>
+      <div id="repContent">
+        <div class="rep-chart-box">
+          <div class="rep-chart-head">
+            <span class="section-title" data-i18n="repChartTitle"></span>
+            <span class="rep-chart-avg" id="repChartAvg"></span>
+          </div>
+          <div class="rep-chart" id="repChart"></div>
+        </div>
+
+        <div class="rep-details">
+          <div class="rep-col">
+            <div class="section-title" data-i18n="repByTask"></div>
+            <div class="rep-tasks" id="repTasks"></div>
+          </div>
+          <div class="rep-col">
+            <div class="rep-log-head">
+              <div class="section-title" data-i18n="repRecent"></div>
+              <div class="seg two rep-mode-filter" id="repModeFilter">
+                <button type="button" data-rm="focus" data-i18n="mode0"></button>
+                <button type="button" data-rm="all" data-i18n="repAllModes"></button>
+              </div>
+            </div>
+            <div class="rep-sessions" id="repSessions"></div>
+          </div>
         </div>
       </div>
-      <div class="rep-sessions" id="repSessions"></div>
     </div>
   </div>
-</section>
+</div>

@@ -138,8 +138,37 @@ describe('report streak & aggregation', () => {
     expect(year.totalFocusSec).toBe(5700);
     expect(year.sessionCount).toBe(4);
     expect(year.tasksDoneCount).toBe(2);
+    expect(year.avgUnit).toBe('month');
+    expect(year.avgFocusSec).toBe(Math.round(5700 / 12));
     expect(year.buckets[10].focusSec).toBe(1500); // Nov
     expect(year.buckets[11].focusSec).toBe(4200); // Dec
+  });
+
+  it('preserves completed task count via taskDoneLog after tasks are cleared and computes elapsed average', () => {
+    const sessions = [
+      { id: 's1', mode: 0, durationSec: 1800, date: '2026-12-07', startedAt: '2026-12-07T02:00:00.000Z', endedAt: '2026-12-07T02:30:00.000Z' },
+      { id: 's2', mode: 0, durationSec: 1800, date: '2026-12-09', startedAt: '2026-12-09T03:00:00.000Z', endedAt: '2026-12-09T03:30:00.000Z' },
+    ];
+    // t1 is still in tasks AND in taskDoneLog (deduped); t-cleared was removed by clearDoneTasks()
+    const tasks = [{ id: 't1', name: 'Active done', done: true, updatedAt: new Date(2026, 11, 8, 9, 0).toISOString() }];
+    const taskDoneLog = [
+      { taskId: 't1', date: '2026-12-08', completedAt: new Date(2026, 11, 8, 9, 0).toISOString() },
+      { taskId: 't-cleared', date: '2026-12-09', completedAt: new Date(2026, 11, 9, 10, 0).toISOString() },
+    ];
+
+    // Ongoing week (Mon Dec 7 -> Wed Dec 9 = 3 elapsed days)
+    const ongoing = buildReportData({ sessions, tasks, taskDoneLog, period: 'week', anchorDate: '2026-12-09', weekStart: 1, todayYmd: '2026-12-09' });
+    expect(ongoing.tasksDoneCount).toBe(2);
+    expect(ongoing.avgUnit).toBe('day');
+    expect(ongoing.avgFocusSec).toBe(1200); // 3600 / 3 elapsed days
+
+    // Past week (all 7 days elapsed)
+    const past = buildReportData({ sessions, tasks, taskDoneLog, period: 'week', anchorDate: '2026-12-09', weekStart: 1, todayYmd: '2026-12-20' });
+    expect(past.avgFocusSec).toBe(Math.round(3600 / 7));
+
+    // Future week (0 elapsed)
+    const future = buildReportData({ sessions, tasks, taskDoneLog, period: 'week', anchorDate: '2026-12-21', weekStart: 1, todayYmd: '2026-12-09' });
+    expect(future.avgFocusSec).toBe(0);
   });
 });
 
