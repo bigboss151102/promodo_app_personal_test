@@ -1,0 +1,60 @@
+<!-- Help modal: Guide Documentation, FAQ Accordion (with search & filters), and Plan Cost -->
+<div class="modal" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+  <div class="modal-box help-box">
+    <div class="modal-head help-head">
+      <div class="modal-title help-title" id="helpModalTitle">
+        <i class="bi bi-life-preserver ic" aria-hidden="true"></i>
+        <span data-i18n="helpModalTitle"></span>
+      </div>
+      <div class="seg help-tabs" id="helpTabs" role="tablist">
+        <button type="button" role="tab" data-htab="guide" data-i18n="helpTabGuide"></button>
+        <button type="button" role="tab" data-htab="faq" data-i18n="helpTabFaq"></button>
+        <button type="button" role="tab" data-htab="pricing" data-i18n="helpTabPricing"></button>
+      </div>
+      <button type="button" class="del" id="helpClose" data-close data-i18n-title="close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="help-body" id="helpBody">
+      <!-- Tab 1: Guide Documentation -->
+      <section class="help-panel" data-hpanel="guide">
+        <div class="help-guide-list" id="helpGuideList"></div>
+        <div class="help-tour-banner">
+          <div>
+            <div class="help-tour-title" data-i18n="helpTourTitle"></div>
+            <div class="help-tour-sub" data-i18n="helpTourSub"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="helpStartTourBtn">
+            <i class="bi bi-compass ic" aria-hidden="true"></i> <span data-i18n="helpTourBtn"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tab 2: FAQ -->
+      <section class="help-panel" data-hpanel="faq" hidden>
+        <div class="help-faq-tools">
+          <div class="help-search-wrap">
+            <i class="bi bi-search ic" aria-hidden="true"></i>
+            <input type="search" id="helpFaqSearch" autocomplete="off" data-i18n-ph="helpFaqSearchPh">
+          </div>
+          <div class="help-faq-cats" id="helpFaqCats"></div>
+        </div>
+        <div class="help-faq-list" id="helpFaqList"></div>
+      </section>
+
+      <!-- Tab 3: Plan Cost -->
+      <section class="help-panel" data-hpanel="pricing" hidden>
+        <div class="help-plan-top">
+          <p class="help-plan-lead" data-i18n="helpPlanLead"></p>
+          <div class="seg two help-billing" id="helpBilling">
+            <button type="button" data-bill="monthly" data-i18n="helpBillMonthly"></button>
+            <button type="button" data-bill="yearly" data-i18n="helpBillYearly"></button>
+          </div>
+        </div>
+        <div class="help-plan-grid" id="helpPlanGrid"></div>
+        <p class="help-plan-note" data-i18n="helpPlanNote"></p>
+      </section>
+    </div>
+  </div>
+</div>

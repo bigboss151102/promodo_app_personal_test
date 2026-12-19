@@ -12,6 +12,8 @@ import { settings, saveSettings, DEFAULT_SETTINGS } from '../../data/settings.re
 import { clampInt } from '../../lib/number.js';
 import { applyLang } from '../../i18n/i18n.js';
 import { ring } from '../../services/audio.js';
+import { openHelp } from '../help/help-modal.js';
+import { startOnboarding } from '../onboarding/onboarding.js';
 
 export function fillSettings() {
   [0, 1, 2].forEach(i => ($('#setM' + i).value = settings.minutes[i]));
@@ -113,4 +115,12 @@ export function initSettings() {
     emit('settings:input', el.dataset.vol);
   });
   $('#testBell').onclick = () => ring(1);
+  $('#setOpenHelpBtn').onclick = () => {
+    closeSettings();
+    openHelp('guide');
+  };
+  $('#setStartTourBtn').onclick = () => {
+    closeSettings();
+    startOnboarding(true);
+  };
 }

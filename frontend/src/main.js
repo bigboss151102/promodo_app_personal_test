@@ -16,10 +16,14 @@ import { initPomoState } from './components/pomodoro/state.js';
 import { mountTasks, initTasks } from './components/pomodoro/tasks.js';
 import { mountMusic, initMusic } from './components/pomodoro/music.js';
 import { initTheater } from './components/pomodoro/theater.js';
+import { initPip } from './components/pomodoro/pip.js';
 import { mountCountdown, initCountdown, renderHero, renderList } from './components/countdown/countdown.js';
 import { mountAddEvent, initAddEvent } from './components/countdown/add-event-modal.js';
 import { mountCalendar, initCalendar, renderCal } from './components/calendar/calendar.js';
 import { mountReport, initReport, renderReport } from './components/report/report.js';
+import { mountFooter, initFooter } from './components/footer/footer.js';
+import { mountHelp, initHelp } from './components/help/help-modal.js';
+import { mountOnboarding, initOnboarding } from './components/onboarding/onboarding.js';
 import { updateNowLine } from './components/calendar/time-grid.js';
 import { mountSettings, initSettings, showSetTab } from './components/settings/settings-modal.js';
 import { applyTheme, initTheme } from './components/settings/theme.js';
@@ -40,9 +44,12 @@ async function start() {
   mountMusic();
   mountCountdown();
   mountCalendar();
+  mountFooter();
   mountReport();
   mountAddEvent();
   mountSettings();
+  mountHelp();
+  mountOnboarding();
 
   // 3. Bind event handlers
   initForms();
@@ -53,6 +60,7 @@ async function start() {
   initMusic();
   initTasks();
   initTimer();
+  initPip();
   initCountdown();
   initAddEvent();
   initCalendar();
@@ -61,6 +69,8 @@ async function start() {
   initTheme();
   initWallpaper();
   initBackup();
+  initFooter();
+  initHelp();
   initShortcuts();
   // Settings that affect how events are shown / reminders
   on('settings:changed', key => {
@@ -76,6 +86,7 @@ async function start() {
   showTab(settings.defaultTab === 'last' ? store.get('tab', 'pomo') : settings.defaultTab);
   showSetTab('timer');
   checkReminders();
+  initOnboarding();
 
   setInterval(() => {
     renderHero();

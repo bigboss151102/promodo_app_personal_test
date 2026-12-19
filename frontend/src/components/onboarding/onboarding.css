@@ -1,0 +1,178 @@
+/* Onboarding spotlight tour: dimmed backdrop, spotlight ring, and responsive popover card */
+.ob-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: auto;
+}
+.ob-layer.is-centered {
+  background: rgba(0, 0, 0, 0.54);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+}
+.ob-spot {
+  position: fixed;
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 9999px rgba(0, 0, 0, 0.54);
+  transition:
+    top 0.24s ease,
+    left 0.24s ease,
+    width 0.24s ease,
+    height 0.24s ease,
+    border-radius 0.24s ease;
+}
+.ob-card {
+  position: fixed;
+  width: min(390px, calc(100vw - 24px));
+  background: var(--card-o);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+  padding: 20px 22px 18px;
+  animation: pop 0.18s ease-out;
+  z-index: 72;
+}
+.ob-layer.is-centered .ob-card {
+  position: relative;
+  width: min(440px, 100%);
+  top: auto !important;
+  left: auto !important;
+}
+.ob-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ob-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.ob-skip {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ob-skip:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+.ob-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.ob-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.ob-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ob-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ob-extra {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.ob-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ob-quick-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.ob-quick-row .seg {
+  min-width: 170px;
+}
+.ob-notify-btn {
+  width: 100%;
+  justify-content: center;
+}
+.ob-notify-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--p2);
+}
+.ob-foot {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ob-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ob-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--line);
+  transition:
+    width 0.2s,
+    background 0.2s;
+}
+.ob-dot.on {
+  width: 20px;
+  background: var(--accent);
+}
+.ob-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .ob-layer:not(.is-centered) .ob-card {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 14px !important;
+    top: auto !important;
+    width: auto;
+  }
+}

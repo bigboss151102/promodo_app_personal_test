@@ -1,6 +1,6 @@
 /* Appearance: Light / Dark / Custom (preset themes or picked colors) & Pomodoro mode colors */
 import { $, $$ } from '../../core/dom.js';
-import { on } from '../../core/bus.js';
+import { on, emit } from '../../core/bus.js';
 import { settings, saveSettings } from '../../data/settings.repo.js';
 import { t } from '../../i18n/i18n.js';
 import { fillSettings } from './settings-modal.js';
@@ -71,6 +71,7 @@ export function applyTheme() {
   });
   $('meta[name=theme-color]').content = bgColor;
   renderThemeSettings();
+  emit('theme:changed');
 }
 function renderThemeSettings() {
   $('#customBox').hidden = settings.theme !== 'custom';
