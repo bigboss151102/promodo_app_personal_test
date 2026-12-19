@@ -1,0 +1,63 @@
+/* Picture-in-Picture toggle button next to Pomodoro timer controls */
+.pomo-pip-btn {
+  padding: 0;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  font-size: 18px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pomo-pip-btn[aria-pressed='true'] {
+  color: var(--mode);
+  border-color: color-mix(in srgb, var(--mode) 45%, var(--line));
+  background: color-mix(in srgb, var(--mode) 12%, var(--card));
+}
+.pip-hidden-video {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+  top: -9999px;
+}
+
+@media (max-width: 600px) {
+  .pomo-main .row .pomo-pip-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}
+
+@media (min-width: 981px) {
+  body.theater .pomo-main .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  body.theater .pomo-main .row .pomo-pip-btn {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+  body.theater .pomo-main .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  body.theater .pomo-main .row .pomo-pip-btn {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+}

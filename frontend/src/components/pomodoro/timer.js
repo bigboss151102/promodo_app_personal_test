@@ -1,7 +1,7 @@
 /* Pomodoro timer: mode selection, start / pause / reset, switching sessions when time is up, session bars in the ring */
 import html from './pomodoro.html?raw';
 import { $, $$, esc, mount } from '../../core/dom.js';
-import { on } from '../../core/bus.js';
+import { on, emit } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
 import { settings } from '../../data/settings.repo.js';
 import { currentTask } from '../../data/tasks.repo.js';
@@ -26,9 +26,12 @@ function renderClock() {
   $('#panel-pomo').classList.toggle('running', !!pomo.timer);
   $('#panel-pomo').classList.toggle('paused', !pomo.timer && left < total);
   document.title = pomo.timer || left < total ? `${$('#clock').textContent} - ${t('mode' + pomo.modeIdx)}` : t('appName');
+  emit('pomo:changed');
 }
-const renderStartBtn = () =>
-  ($('#startBtn').innerHTML = `<i class="bi bi-${pomo.timer ? 'pause-fill' : 'play-fill'} ic" aria-hidden="true"></i> ${t(pomo.timer ? 'pause' : 'start')}`);
+const renderStartBtn = () => {
+  $('#startBtn').innerHTML = `<i class="bi bi-${pomo.timer ? 'pause-fill' : 'play-fill'} ic" aria-hidden="true"></i> ${t(pomo.timer ? 'pause' : 'start')}`;
+  emit('pomo:changed');
+};
 
 // Session ticks in the ring + current task below the Start button
 function renderSessions() {
@@ -49,6 +52,7 @@ function renderSessions() {
   $('#sessions').innerHTML = task
     ? `<div class="cur-task"><i class="bi bi-pencil-square ic" aria-hidden="true"></i> ${t('workingOn')} <b>${esc(task.name)}</b> (${task.act}/${task.est})</div>`
     : '';
+  emit('pomo:changed');
 }
 
 function stop() {
