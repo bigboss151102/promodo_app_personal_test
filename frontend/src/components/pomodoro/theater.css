@@ -96,6 +96,7 @@ body.theater .player-msg {
   body.theater .today-txt span {
     font-size: 11px;
   }
+  body.theater #reportBtn,
   body.theater #notifyBtn,
   body.theater #setBtn {
     height: 42px;
