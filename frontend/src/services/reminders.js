@@ -1,8 +1,8 @@
-/* Advance reminders for timed events (while the page is open) */
+/* Advance reminders for Deadlines & timed Events (supports per-item multi-offset reminders and all-day deadlines) */
 import { store } from '../core/storage.js';
 import { settings } from '../data/settings.repo.js';
 import { allEvents } from '../data/events.repo.js';
-import { eventTime } from '../lib/event-time.js';
+import { isDeadline, reminderWindowMs } from '../lib/deadline.js';
 import { t } from '../i18n/i18n.js';
 import { evPrefix } from '../components/events/format.js';
 import { toast } from '../ui/toast.js';
@@ -10,25 +10,41 @@ import { ring } from './audio.js';
 import { notify } from './notify.js';
 
 let reminded = store.get('reminded', {});
-const remindKey = e => `${e.id}@${e.date}T${e.time}`;
+
+function formatRemindBody(e, diffMs) {
+  const minsLeft = Math.max(1, Math.ceil(diffMs / 6e4));
+  if (minsLeft >= 1440) return t('dlRemindInDays', { n: Math.round(minsLeft / 1440) });
+  if (minsLeft >= 120) return t('dlRemindInHours', { n: Math.round(minsLeft / 60) });
+  if (e.time) return t('remindBody', { time: e.time, n: minsLeft });
+  return t('dlRemindInMins', { n: minsLeft });
+}
+
 export function checkReminders() {
-  const mins = settings.eventRemind;
-  if (!mins) return;
-  const now = Date.now(),
-    events = allEvents();
+  const now = new Date();
+  const events = allEvents();
+  const liveKeys = new Set();
+
   events.forEach(e => {
-    if (!e.time || reminded[remindKey(e)]) return;
-    const diff = eventTime(e) - now;
-    if (diff <= 0 || diff > mins * 6e4) return;
-    reminded[remindKey(e)] = 1;
-    const body = t('remindBody', { time: e.time, n: Math.ceil(diff / 6e4) });
-    ring(1);
-    toast(`${e.name} - ${body}`, 'bell');
-    notify(`${evPrefix(e)}${e.name}`, body);
+    if (isDeadline(e) && e.done) return;
+    const offsets = Array.isArray(e.reminders) && e.reminders.length ? e.reminders : settings.eventRemind > 0 ? [settings.eventRemind] : [];
+    if (!offsets.length) return;
+
+    offsets.forEach(offsetMin => {
+      const key = `${e.id}@${e.date}T${e.time || 'allday'}@${offsetMin}`;
+      liveKeys.add(key);
+      if (reminded[key]) return;
+      const win = reminderWindowMs(e, offsetMin, now);
+      if (!win) return;
+      reminded[key] = 1;
+      const body = formatRemindBody(e, win.diffMs);
+      ring(1);
+      toast(`${e.name} - ${body}`, 'bell');
+      notify(`${evPrefix(e)}${e.name}`, body);
+    });
   });
-  const live = new Set(events.filter(e => e.time).map(remindKey));
+
   Object.keys(reminded).forEach(k => {
-    if (!live.has(k)) delete reminded[k];
+    if (!liveKeys.has(k)) delete reminded[k];
   });
   store.set('reminded', reminded);
 }

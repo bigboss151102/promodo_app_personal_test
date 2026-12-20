@@ -135,6 +135,7 @@ function finish() {
     date: ymd(new Date(endedAt)),
     taskId: task?.id ?? null,
     taskName: task?.name ?? '',
+    eventId: task?.eventId ?? null,
   });
   let next = 0,
     taskMsg = '';

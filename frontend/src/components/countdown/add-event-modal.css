@@ -1,23 +1,123 @@
-/* Add / Edit event popup */
+/* Add / Edit Deadline & Event popup */
 form.add {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 14px;
 }
 form.add .dt {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px 10px;
+  gap: 14px 10px;
+}
+form.add .dt.single {
+  grid-template-columns: minmax(0, 1fr);
 }
 form.add .modal-foot {
   grid-column: 1 / -1;
-  margin-top: 6px;
+  margin-top: 4px;
   gap: 8px;
 }
 form.add .all-day {
   grid-column: 1 / -1;
   padding: 0;
+}
+.dl-kind-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.dl-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -4px;
+}
+.dl-qchip {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.dl-qchip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.dl-extra {
+  display: grid;
+  gap: 14px;
+}
+.dl-prio-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.dl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dl-dot.p-low {
+  background: var(--p4);
+}
+.dl-dot.p-medium {
+  background: var(--p3);
+}
+.dl-dot.p-high {
+  background: var(--p1);
+}
+.dl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.dl-chip {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.dl-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.dl-chip[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+form.add textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 58px;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--input);
+  color: var(--text);
+}
+form.add textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 @media (max-width: 600px) {

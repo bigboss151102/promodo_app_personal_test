@@ -88,9 +88,117 @@ form.task-add {
   background: var(--soft);
   color: var(--accent);
 }
+form.task-add .task-dl-field {
+  grid-column: 1 / -1;
+}
 form.task-add .modal-foot {
   grid-column: 1 / -1;
   margin-top: 6px;
+}
+.task-dl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--soft);
+  vertical-align: middle;
+}
+.task-dl-chip.warn {
+  color: var(--p1);
+  background: color-mix(in srgb, var(--p1) 14%, var(--card));
+}
+.pomo-dl-strip {
+  margin: 12px auto 0;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px 7px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  font-size: 12.5px;
+  text-align: left;
+}
+.pomo-dl-strip.is-overdue,
+.pomo-dl-strip.is-critical {
+  border-color: color-mix(in srgb, var(--p1) 40%, var(--line));
+  background: color-mix(in srgb, var(--p1) 8%, var(--card));
+}
+.pomo-dl-strip.is-soon {
+  border-color: color-mix(in srgb, var(--p3) 40%, var(--line));
+}
+.pomo-dl-ic {
+  color: var(--accent);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.pomo-dl-strip.is-overdue .pomo-dl-ic,
+.pomo-dl-strip.is-critical .pomo-dl-ic {
+  color: var(--p1);
+}
+.pomo-dl-name {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: 700 12.5px/1.2 inherit;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.pomo-dl-name:hover {
+  color: var(--accent);
+}
+.pomo-dl-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--card);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.pomo-dl-badge.is-overdue,
+.pomo-dl-badge.is-critical {
+  color: var(--p1);
+  background: color-mix(in srgb, var(--p1) 15%, var(--card));
+}
+.pomo-dl-badge.is-soon {
+  color: var(--p3);
+  background: color-mix(in srgb, var(--p3) 16%, var(--card));
+}
+.pomo-dl-go,
+.pomo-dl-hide {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.15s;
+}
+.pomo-dl-go:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pomo-dl-hide:hover {
+  background: var(--card);
+  color: var(--text);
 }
 .task-list {
   display: grid;

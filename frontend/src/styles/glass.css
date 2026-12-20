@@ -79,6 +79,12 @@ body.has-bg .hero {
   box-shadow: var(--shadow);
   border: 1px solid var(--line);
 }
+body.has-bg .hero.is-overdue {
+  border-color: color-mix(in srgb, var(--p1) 55%, var(--line));
+}
+body.has-bg .hero.is-done {
+  border-color: color-mix(in srgb, var(--p2) 55%, var(--line));
+}
 body.has-bg .hero::before,
 body.has-bg .hero::after {
   background: rgba(255, 255, 255, 0.05);

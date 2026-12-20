@@ -27,9 +27,9 @@ function defaultEvents() {
   const thisYear = new Date().getFullYear();
   const nextTet = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03'].find(d => new Date(d + 'T23:59') >= new Date()) || '2030-02-03';
   return [
-    { id: 1, fixed: true, emoji: 'tree', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
-    { id: 2, fixed: true, emoji: 'stars', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
-    { id: 3, fixed: true, emoji: 'envelope-paper-heart', name: t('evTet'), date: nextTet },
+    { id: 1, fixed: true, kind: 'event', emoji: 'tree', name: t('evXmas'), date: `${new Date() > new Date(thisYear, 11, 25) ? thisYear + 1 : thisYear}-12-25` },
+    { id: 2, fixed: true, kind: 'event', emoji: 'stars', name: t('evNewYear'), date: `${thisYear + 1}-01-01` },
+    { id: 3, fixed: true, kind: 'event', emoji: 'envelope-paper-heart', name: t('evTet'), date: nextTet },
   ];
 }
 export const isFixedEvent = e => !!e && (!!e.fixed || [1, 2, 3].some(id => sameId(e.id, id)));
@@ -47,9 +47,10 @@ export async function loadEvents() {
   events.forEach(e => {
     if (isFixedEvent(e)) {
       const icon = FIXED_ICONS[Number(e.id)] || 'calendar-event';
-      if (e.emoji !== icon || !e.fixed) {
+      if (e.emoji !== icon || !e.fixed || e.kind !== 'event') {
         e.emoji = icon;
         e.fixed = true;
+        e.kind = 'event';
         migrated = true;
       }
     } else if (e.emoji && !isIconName(e.emoji)) {
@@ -65,10 +66,10 @@ export const allEvents = () => events;
 export const findEvent = id => events.find(e => sameId(e.id, id));
 export const activeEventId = () => activeId;
 
-// fields: { name, date, emoji?, time?, end?, endDate? }
+// fields: { name, date, kind?, priority?, tag?, note?, reminders?, emoji?, time?, end?, endDate? }
 export function addEvent(fields) {
   const now = nowISO(),
-    e = { id: newId(), ...fields, createdAt: now, updatedAt: now };
+    e = { id: newId(), kind: 'deadline', ...fields, createdAt: now, updatedAt: now };
   events.push(e);
   activeId = e.id;
   changed();
@@ -85,10 +86,22 @@ export function updateEvent(id, patch) {
   e.updatedAt = nowISO();
   changed();
 }
+export function toggleEventDone(id, forceDone) {
+  const e = findEvent(id);
+  if (!e || isFixedEvent(e) || e.kind === 'event') return null;
+  const next = forceDone !== undefined ? !!forceDone : !e.done;
+  e.done = next;
+  if (next) e.completedAt = nowISO();
+  else delete e.completedAt;
+  e.updatedAt = nowISO();
+  changed();
+  return next;
+}
 export function removeEvent(id) {
   events = events.filter(e => !sameId(e.id, id));
   if (sameId(activeId, id)) activeId = null;
   changed();
+  emit('event:removed', id);
 }
 export function setActiveEvent(id) {
   activeId = findEvent(id)?.id ?? null;

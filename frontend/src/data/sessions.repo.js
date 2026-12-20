@@ -23,7 +23,7 @@ export async function loadSessions() {
 export const allSessions = () => sessions;
 export const allTaskDoneLog = () => taskDoneLog;
 
-export function recordSession({ mode = 0, durationSec = 0, startedAt, endedAt, date, taskId = null, taskName = '' }) {
+export function recordSession({ mode = 0, durationSec = 0, startedAt, endedAt, date, taskId = null, taskName = '', eventId = null }) {
   const endISO = endedAt || nowISO();
   const dur = Math.max(0, Math.round(Number(durationSec) || 0));
   const startISO = startedAt || new Date(new Date(endISO).getTime() - dur * 1000).toISOString();
@@ -36,6 +36,7 @@ export function recordSession({ mode = 0, durationSec = 0, startedAt, endedAt, d
     date: date || ymd(new Date(endISO)),
     taskId: taskId ?? null,
     taskName: taskName || '',
+    ...(eventId != null ? { eventId } : {}),
   };
   sessions.push(entry);
   changed();
