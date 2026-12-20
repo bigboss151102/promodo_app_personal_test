@@ -1,4 +1,4 @@
-<!-- Add / Edit event popup (shared by Countdown and Calendar) -->
+<!-- Add / Edit Deadline & Event popup (shared by Countdown and Calendar) -->
 <div class="modal" id="addModal" hidden>
   <div class="modal-box sm" role="dialog" aria-modal="true" aria-labelledby="addTitle">
     <div class="modal-head">
@@ -6,21 +6,72 @@
       <button class="del" data-close data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
     <form class="add" id="addForm" novalidate>
+      <div class="seg two dl-kind-seg" id="evKindSeg">
+        <button type="button" data-kind="deadline" aria-pressed="true"><i class="bi bi-flag ic" aria-hidden="true"></i> <span data-i18n="dlKindDeadline"></span></button>
+        <button type="button" data-kind="event" aria-pressed="false"><i class="bi bi-calendar-event ic" aria-hidden="true"></i> <span data-i18n="dlKindEvent"></span></button>
+      </div>
+
       <div class="field">
         <label for="name" data-i18n="evName"></label>
         <input id="name" data-i18n-ph="evPh" maxlength="80" required />
       </div>
+
+      <div class="dl-quick" id="dlQuickRow">
+        <button type="button" class="dl-qchip" data-quick="today" data-i18n="dlQuickToday"></button>
+        <button type="button" class="dl-qchip" data-quick="tomorrow" data-i18n="dlQuickTomorrow"></button>
+        <button type="button" class="dl-qchip" data-quick="plus3" data-i18n="dlQuick3d"></button>
+        <button type="button" class="dl-qchip" data-quick="plus7" data-i18n="dlQuick7d"></button>
+      </div>
+
       <label class="sw-row all-day"><span data-i18n="allDay"></span><input type="checkbox" class="switch" id="allDay" /></label>
-      <div class="dt">
+      <div class="dt" id="evDtRow">
         <div class="field">
-          <label for="start" data-i18n="tStart"></label>
+          <label for="start" id="startLbl" data-i18n="dlDueLbl"></label>
           <input id="start" type="datetime-local" required />
         </div>
-        <div class="field">
+        <div class="field" id="finishField">
           <label for="finish"><span data-i18n="tEnd"></span> <span style="font-weight: 400" data-i18n="optional"></span></label>
           <input id="finish" type="datetime-local" data-i18n-title="endHint" />
         </div>
       </div>
+
+      <div class="dl-extra" id="dlExtraFields">
+        <div class="field">
+          <label data-i18n="dlPriorityLbl"></label>
+          <div class="seg three dl-prio-seg" id="evPrioSeg">
+            <button type="button" data-prio="low" aria-pressed="false"><i class="dl-dot p-low"></i> <span data-i18n="dlPrioLow"></span></button>
+            <button type="button" data-prio="medium" aria-pressed="true"><i class="dl-dot p-medium"></i> <span data-i18n="dlPrioMedium"></span></button>
+            <button type="button" data-prio="high" aria-pressed="false"><i class="dl-dot p-high"></i> <span data-i18n="dlPrioHigh"></span></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="dlRemindLbl"></label>
+          <div class="dl-chips" id="evRemindChips">
+            <button type="button" class="dl-chip" data-rem="4320" aria-pressed="false" data-i18n="dlRem3d"></button>
+            <button type="button" class="dl-chip" data-rem="1440" aria-pressed="false" data-i18n="dlRem1d"></button>
+            <button type="button" class="dl-chip" data-rem="120" aria-pressed="false" data-i18n="dlRem2h"></button>
+            <button type="button" class="dl-chip" data-rem="30" aria-pressed="false" data-i18n="dlRem30m"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="evTag" data-i18n="dlTagLbl"></label>
+        <div class="dl-chips" id="evTagChips">
+          <button type="button" class="dl-chip" data-tag="study" aria-pressed="false" data-i18n="dlTagStudy"></button>
+          <button type="button" class="dl-chip" data-tag="work" aria-pressed="false" data-i18n="dlTagWork"></button>
+          <button type="button" class="dl-chip" data-tag="exam" aria-pressed="false" data-i18n="dlTagExam"></button>
+          <button type="button" class="dl-chip" data-tag="personal" aria-pressed="false" data-i18n="dlTagPersonal"></button>
+        </div>
+        <input id="evTag" data-i18n-ph="dlTagPh" maxlength="24" />
+      </div>
+
+      <div class="field">
+        <label for="evNote" data-i18n="dlNoteLbl"></label>
+        <textarea id="evNote" rows="2" maxlength="300" data-i18n-ph="dlNotePh"></textarea>
+      </div>
+
       <div class="modal-foot">
         <button class="btn btn-ghost" type="button" data-close data-i18n="cancel"></button>
         <button class="btn btn-primary" type="submit" id="addSubmit" data-i18n="add"></button>

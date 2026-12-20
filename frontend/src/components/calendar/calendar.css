@@ -154,9 +154,9 @@
   overflow: hidden;
   cursor: grab;
   z-index: 1;
-  background: color-mix(in srgb, var(--accent) 17%, var(--card));
+  background: color-mix(in srgb, var(--pc, var(--accent)) 17%, var(--card));
   color: var(--text);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--pc, var(--accent));
   box-shadow: 0 0 0 1px var(--card);
   user-select: none;
   -webkit-user-select: none;
@@ -180,7 +180,7 @@
   display: block;
   font-size: 10.5px;
   font-weight: 600;
-  color: color-mix(in srgb, var(--accent) 75%, var(--text));
+  color: color-mix(in srgb, var(--pc, var(--accent)) 75%, var(--text));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -382,6 +382,16 @@ body.cal-resizing * {
   color: var(--pc);
   border-left: 3px solid var(--pc);
 }
+.ev.is-done {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.tg-ev.is-done {
+  opacity: 0.55;
+}
+.tg-ev.is-done b {
+  text-decoration: line-through;
+}
 .ev.hol {
   background: var(--soft);
   color: var(--text);
@@ -399,7 +409,17 @@ body.cal-resizing * {
 .tg-dh.off b {
   color: var(--accent);
 }
-.day.is-today .ev.hol {
+.day.is-today .ev.is-done {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.tg-ev.is-done {
+  opacity: 0.55;
+}
+.tg-ev.is-done b {
+  text-decoration: line-through;
+}
+.ev.hol {
   background: color-mix(in srgb, var(--on-accent) 20%, transparent);
   color: var(--on-accent);
   border-left-color: var(--on-accent);
@@ -614,6 +634,16 @@ body.cal-resizing * {
 }
 .dd-item .n:hover {
   color: var(--accent);
+}
+.dd-item.is-done {
+  opacity: 0.65;
+}
+.dd-item.is-done .n {
+  text-decoration: line-through;
+}
+.dd-item .dl-cbx {
+  --cbx: var(--p2);
+  flex-shrink: 0;
 }
 .dd-item.hol {
   border-left-color: color-mix(in srgb, var(--muted) 45%, transparent);

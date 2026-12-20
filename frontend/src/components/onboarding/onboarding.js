@@ -13,7 +13,7 @@ import { toast } from '../../ui/toast.js';
 import { pomo } from '../pomodoro/state.js';
 import { showTab } from '../tabs/tabs.js';
 import { applyTheme } from '../settings/theme.js';
-import { ONBOARDING_STEPS, shouldAutoStartOnboarding } from './steps.js';
+import { ONBOARDING_STEPS, shouldAutoStartOnboarding, mergeTargetRects, computePopoverRect } from './steps.js';
 
 const STORAGE_KEY = 'onboardingDone';
 
@@ -23,7 +23,7 @@ let prevTab = null;
 
 export const isOnboardingOpen = () => active;
 
-function resolveTarget(step) {
+function resolveTargets(step) {
   const pick = sel => {
     if (!sel) return null;
     const el = $(sel);
@@ -31,65 +31,56 @@ function resolveTarget(step) {
     const rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0 ? el : null;
   };
-  return pick(step.target) || pick(step.fallbackTarget);
+  if (Array.isArray(step.targets) && step.targets.length) {
+    const found = step.targets.map(pick).filter(Boolean);
+    if (found.length) return found;
+  }
+  const single = pick(step.target) || pick(step.fallbackTarget);
+  return single ? [single] : [];
 }
 
-function positionPopover(target) {
+function positionPopover(step, targets) {
   const layer = $('#onboardingLayer');
   const spot = $('#obSpot');
   const card = $('#obCard');
   if (!layer || !spot || !card) return;
 
-  if (!target) {
+  if (!targets || !targets.length) {
     layer.classList.add('is-centered');
     spot.hidden = true;
     return;
   }
 
   layer.classList.remove('is-centered');
-  const pad = 8;
-  const r = target.getBoundingClientRect();
-  const sTop = Math.max(6, r.top - pad);
-  const sLeft = Math.max(6, r.left - pad);
-  const sW = Math.min(window.innerWidth - sLeft - 6, r.width + pad * 2);
-  const sH = Math.min(window.innerHeight - sTop - 6, r.height + pad * 2);
-
-  spot.hidden = false;
-  spot.style.top = `${sTop}px`;
-  spot.style.left = `${sLeft}px`;
-  spot.style.width = `${Math.max(24, sW)}px`;
-  spot.style.height = `${Math.max(24, sH)}px`;
-  spot.style.borderRadius = target.id === 'ringWrap' ? '50%' : '16px';
-
-  if (window.innerWidth <= 640) return; // CSS docks card neatly at the bottom on small screens
-
-  const gap = 14;
-  const margin = 16;
-  const cardRect = card.getBoundingClientRect();
-  const cw = cardRect.width || 390;
-  const ch = cardRect.height || 240;
-
-  let top;
-  let left = sLeft + sW / 2 - cw / 2;
-
-  const spaceBelow = window.innerHeight - (sTop + sH) - margin;
-  const spaceAbove = sTop - margin;
-  if (spaceBelow >= ch + gap) {
-    top = sTop + sH + gap;
-  } else if (spaceAbove >= ch + gap) {
-    top = sTop - ch - gap;
-  } else {
-    top = Math.min(window.innerHeight - ch - margin, Math.max(margin, sTop));
-    const spaceRight = window.innerWidth - (sLeft + sW) - margin;
-    const spaceLeft = sLeft - margin;
-    if (spaceRight >= cw + gap) left = sLeft + sW + gap;
-    else if (spaceLeft >= cw + gap) left = sLeft - cw - gap;
+  const viewport = { width: window.innerWidth, height: window.innerHeight };
+  const pad = targets.length > 1 ? 10 : 8;
+  const spotRect = mergeTargetRects(
+    targets.map(el => el.getBoundingClientRect()),
+    viewport,
+    pad,
+  );
+  if (!spotRect) {
+    layer.classList.add('is-centered');
+    spot.hidden = true;
+    return;
   }
 
-  left = Math.min(window.innerWidth - cw - margin, Math.max(margin, left));
-  top = Math.min(window.innerHeight - ch - margin, Math.max(margin, top));
-  card.style.left = `${Math.round(left)}px`;
-  card.style.top = `${Math.round(top)}px`;
+  spot.hidden = false;
+  spot.style.top = `${spotRect.top}px`;
+  spot.style.left = `${spotRect.left}px`;
+  spot.style.width = `${spotRect.width}px`;
+  spot.style.height = `${spotRect.height}px`;
+  spot.style.borderRadius = targets.length === 1 && targets[0].id === 'ringWrap' ? '50%' : '20px';
+
+  if (viewport.width <= 640) return; // CSS docks card neatly at the bottom on small screens
+
+  const cardRect = card.getBoundingClientRect();
+  const isTheaterSidebar = document.body.classList.contains('theater') && viewport.width > 980 && (step.id === 'pomo' || step.id === 'tasks');
+  const pos = computePopoverRect(spotRect, { width: cardRect.width || 390, height: cardRect.height || 240 }, viewport, {
+    preferSide: isTheaterSidebar ? 'left' : null,
+  });
+  card.style.left = `${pos.left}px`;
+  card.style.top = `${pos.top}px`;
 }
 
 function renderExtra(step) {
@@ -151,15 +142,15 @@ function renderStep() {
   $('#obPrev').hidden = stepIdx === 0;
   $('#obNext').textContent = t(stepIdx === total - 1 ? 'obDone' : 'obNext');
 
-  const target = resolveTarget(step);
-  if (target) {
-    const r = target.getBoundingClientRect();
+  const targets = resolveTargets(step);
+  if (targets.length) {
+    const r = targets[0].getBoundingClientRect();
     if (r.top < 20 || r.bottom > window.innerHeight - 20) {
-      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      targets[0].scrollIntoView({ block: 'center', behavior: 'instant' });
     }
   }
   requestAnimationFrame(() => {
-    if (active) positionPopover(resolveTarget(step));
+    if (active) positionPopover(step, resolveTargets(step));
   });
 }
 
@@ -266,7 +257,10 @@ export function initOnboarding() {
   });
 
   const reposition = () => {
-    if (active) positionPopover(resolveTarget(ONBOARDING_STEPS[stepIdx]));
+    if (active) {
+      const step = ONBOARDING_STEPS[stepIdx];
+      positionPopover(step, resolveTargets(step));
+    }
   };
   window.addEventListener('resize', reposition);
   window.addEventListener('scroll', reposition, { passive: true });

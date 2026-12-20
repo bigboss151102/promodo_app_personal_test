@@ -34,6 +34,7 @@ export const DEFAULT_SETTINGS = {
   weekStart: 1, // 1 = Monday, 0 = Sunday
   showLunar: true,
   showHolidays: true,
+  showDeadlineStrip: true,
   wallpaper: 'none', // wallpaper: 'none' | built-in image key | 'upload'
   bgDim: 30,
   panelClear: 55, // background dimming % · panel transparency %

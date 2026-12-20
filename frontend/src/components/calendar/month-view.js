@@ -5,7 +5,7 @@ import { ymd } from '../../lib/date.js';
 import { toLunar } from '../../lib/lunar.js';
 import { t } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
-import { timeLabel, evPrefix, holIcon } from '../events/format.js';
+import { timeLabel, evPrefix, holIcon, calColorClass } from '../events/format.js';
 import { cal, calHolidays, isOff, holLabel } from './state.js';
 
 export function renderMonth(byDate) {
@@ -29,7 +29,10 @@ export function renderMonth(byDate) {
       hols = calHolidays(s, evs);
     const chips = [
       ...hols.map(h => `<span class="ev hol ${h[3] ? 'off' : ''}">${holIcon(h)} ${esc(holLabel(h))}</span>`),
-      ...evs.map(e => `<span class="ev p0" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`),
+      ...evs.map(
+        e =>
+          `<span class="ev ${calColorClass(e)}${e.done ? ' is-done' : ''}" data-eid="${e.id}">${e.time && e.date === s ? e.time + ' ' : ''}${esc(e.name)}</span>`,
+      ),
     ];
     const lunar = !settings.showLunar ? '' : l.day === 1 ? `${l.day}/${l.month}${l.leap ? t('leapShort') : ''}` : l.day;
     const cls = ['day', d.getMonth() !== m && 'out', d.getDay() === 0 && 'sun', isOff(s) && 'off', s === todayS && 'is-today', s === cal.selDay && 'sel']

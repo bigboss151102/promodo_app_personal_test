@@ -26,20 +26,25 @@ export const currentTask = () => tasks.find(x => sameId(x.id, activeId) && !x.do
 export const isCurrentTask = task => sameId(task.id, activeId) && !task.done;
 const nextTaskId = () => tasks.find(x => !x.done)?.id ?? null;
 
-export function addTask(name, est) {
+export function addTask(name, est, eventId = null) {
   const now = nowISO(),
-    task = { id: newId(), name, est, act: 0, done: false, createdAt: now, updatedAt: now };
+    task = { id: newId(), name, est, act: 0, done: false, ...(eventId != null ? { eventId } : {}), createdAt: now, updatedAt: now };
   tasks.push(task);
   if (!currentTask()) activeId = task.id;
   changed();
+  return task;
 }
-export function updateTask(id, name, est, autoComplete) {
+export function updateTask(id, name, est, autoComplete, eventId) {
   const task = find(id);
   if (!task) return;
   const oldEst = task.est;
   const wasDone = !!task.done;
   task.name = name;
   task.est = est;
+  if (eventId !== undefined) {
+    if (eventId == null || eventId === '') delete task.eventId;
+    else task.eventId = eventId;
+  }
   if (est > oldEst && task.done && task.act < est) {
     task.done = false;
     if (!currentTask()) activeId = task.id;
@@ -51,6 +56,31 @@ export function updateTask(id, name, est, autoComplete) {
   if (!wasDone && task.done) recordTaskDone(task.id, task.updatedAt);
   else if (wasDone && !task.done) unrecordTaskDone(task.id);
   changed();
+}
+export function findOrCreateTaskForEvent(ev, defaultEst = 2) {
+  if (!ev) return null;
+  const existing = tasks.find(x => !x.done && x.eventId != null && sameId(x.eventId, ev.id));
+  if (existing) {
+    activeId = existing.id;
+    changed();
+    return existing;
+  }
+  const now = nowISO();
+  const task = { id: newId(), name: ev.name, est: defaultEst, act: 0, done: false, eventId: ev.id, createdAt: now, updatedAt: now };
+  tasks.push(task);
+  activeId = task.id;
+  changed();
+  return task;
+}
+export function unlinkEventFromTasks(eventId) {
+  let dirty = false;
+  tasks.forEach(t => {
+    if (t.eventId != null && sameId(t.eventId, eventId)) {
+      delete t.eventId;
+      dirty = true;
+    }
+  });
+  if (dirty) changed();
 }
 export function removeTask(id) {
   tasks = tasks.filter(x => !sameId(x.id, id));

@@ -13,7 +13,7 @@ import { mountHeader, initHeader, renderToday, tickClock } from './components/he
 import { mountTabs, initTabs, showTab } from './components/tabs/tabs.js';
 import { mountPomodoro, initTimer, setMode } from './components/pomodoro/timer.js';
 import { initPomoState } from './components/pomodoro/state.js';
-import { mountTasks, initTasks } from './components/pomodoro/tasks.js';
+import { mountTasks, initTasks, renderDeadlineStrip } from './components/pomodoro/tasks.js';
 import { mountMusic, initMusic } from './components/pomodoro/music.js';
 import { initTheater } from './components/pomodoro/theater.js';
 import { initPip } from './components/pomodoro/pip.js';
@@ -102,6 +102,7 @@ async function start() {
       renderReport();
     }
     renderList(); // refresh the "X hours Y minutes left" text for today's events
+    renderDeadlineStrip();
     updateNowLine();
   }, 60000);
 }
