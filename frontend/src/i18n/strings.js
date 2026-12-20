@@ -327,5 +327,74 @@ export const STRINGS = {
   repDelSessionConfirm: ['Xóa phiên này khỏi báo cáo?', 'Delete this session from the report?'],
   repDelSessionDone: ['Đã xóa phiên khỏi báo cáo', 'Session removed from report'],
   repMonthShort: ['T{m}', '{m}'],
+
+  // Picture-in-Picture (PiP)
+  pipOn: ['Mở cửa sổ nổi (PiP) — phím P', 'Open Picture-in-Picture (P)'],
+  pipOff: ['Đóng cửa sổ nổi (PiP) — phím P', 'Close Picture-in-Picture (P)'],
+  pipNoTask: ['Chưa chọn công việc', 'No active task'],
+  pipUnsupported: ['Trình duyệt này chưa hỗ trợ Picture-in-Picture', 'Picture-in-Picture is not supported in this browser'],
+  kP: ['Mở / đóng cửa sổ nổi (PiP)', 'Toggle Picture-in-Picture'],
+  kHelp: ['Mở Hướng dẫn & FAQ', 'Open Guide & FAQ'],
+
+  // Footer & Help Modal (Guide, FAQ, Plan Cost)
+  helpSub: ['Trợ giúp & Hướng dẫn', 'Help & Documentation'],
+  helpModalTitle: ['Hướng dẫn & Trợ giúp', 'Guide & Help'],
+  helpTabGuide: ['Hướng dẫn', 'Guide'],
+  helpTabFaq: ['FAQ', 'FAQ'],
+  helpTabPricing: ['Bảng giá', 'Plan Cost'],
+  footerTour: ['Xem lại hướng dẫn', 'Quick Tour'],
+  helpTourTitle: ['Muốn đi lại một vòng các tính năng chính?', 'Want a quick interactive walkthrough?'],
+  helpTourSub: [
+    'Tour 5 bước ngắn gọn giới thiệu Pomodoro, PiP, Video, Lịch và Báo cáo.',
+    'A 5-step guided tour covering Pomodoro, PiP, Video, Calendar, and Reports.',
+  ],
+  helpTourBtn: ['Bắt đầu tour', 'Start tour'],
+  helpFaqSearchPh: ['Tìm câu hỏi (vd: PiP, YouTube, Âm lịch, CSV…)', 'Search questions (e.g. PiP, YouTube, Lunar, CSV…)'],
+  helpFaqEmpty: ['Không tìm thấy câu hỏi phù hợp', 'No matching questions found'],
+  helpPlanLead: [
+    'Dùng miễn phí trọn bộ công cụ tập trung cục bộ hoặc đón chờ gói Pro đồng bộ đa thiết bị.',
+    'Use all local focus tools free forever, or look ahead to Pro for cloud sync.',
+  ],
+  helpBillMonthly: ['Theo tháng', 'Monthly'],
+  helpBillYearly: ['Theo năm', 'Yearly'],
+  helpPlanNote: [
+    'Giá gói Pro mang tính tham khảo cho bản cập nhật có Google SSO & Cloud Sync sắp tới.',
+    'Pro pricing is indicative for the upcoming Google SSO & Cloud Sync release.',
+  ],
+  helpProSoon: ['Gói Pro sẽ ra mắt cùng bản cập nhật Google SSO & đồng bộ đám mây', 'Pro will launch with the upcoming Google SSO & Cloud Sync update'],
+
+  // Onboarding Flow
+  obStepCounter: ['Bước {n}/{total}', 'Step {n} of {total}'],
+  obSkip: ['Bỏ qua', 'Skip'],
+  obPrev: ['Quay lại', 'Back'],
+  obNext: ['Tiếp theo', 'Next'],
+  obDone: ['Bắt đầu ngay', 'Get started'],
+  obStep1Title: ['Chào mừng đến với Timer Traker', 'Welcome to Timer Traker'],
+  obStep1Desc: [
+    'Công cụ Pomodoro kết hợp Công việc, Video học tập, Đếm ngược, Lịch Âm-Dương và Báo cáo. Bạn có thể chọn nhanh ngôn ngữ và giao diện bên dưới.',
+    'Your all-in-one Pomodoro timer with Tasks, Study Video, Countdown, Lunar Calendar, and Focus Reports. Pick your preferred language and theme below.',
+  ],
+  obStep2Title: ['Đồng hồ Pomodoro & Cửa sổ nổi (PiP)', 'Pomodoro Timer & Picture-in-Picture'],
+  obStep2Desc: [
+    'Bấm trực tiếp vào vòng tròn (hoặc Space) để chạy/tạm dừng. Bấm nút PiP cạnh Đặt lại (phím P) để nổi đồng hồ lên trên VS Code, tài liệu hay ứng dụng khác.',
+    'Click the ring (or press Space) to start/pause. Click the PiP button next to Reset (or press P) to float the timer above other apps.',
+  ],
+  obStep3Title: ['Công việc & Video YouTube / Xem lớn', 'Tasks & YouTube Video / Theater'],
+  obStep3Desc: [
+    'Gắn công việc đang làm để tự động cộng phiên thực tế (act/est), dán link YouTube riêng cho từng chế độ và nhấn Xem lớn (phím V) khi học/làm việc sâu.',
+    'Attach an active task to count completed sessions (act/est), set per-mode YouTube videos, and toggle Theater mode (V) for deep focus.',
+  ],
+  obStep4Title: ['Đếm ngược, Lịch & Báo cáo CSV', 'Countdown, Calendar & CSV Reports'],
+  obStep4Desc: [
+    'Chuyển tab để theo dõi sự kiện Đếm ngược, kéo thả lịch Âm-Dương, và bấm biểu tượng Biểu đồ trên Header để xem Báo cáo Tuần/Tháng/Năm & Xuất CSV.',
+    'Switch tabs for Countdown events and drag-and-drop Lunar Calendar, and click the Chart icon in the Header for Week/Month/Year Reports & CSV export.',
+  ],
+  obStep5Title: ['Bật thông báo & Sẵn sàng tập trung', 'Enable Alerts & Ready to Focus'],
+  obStep5Desc: [
+    'Bật thông báo trình duyệt để không bỏ lỡ tiếng chuông khi hết giờ dù đang mở cửa sổ khác. Bạn luôn có thể mở lại hướng dẫn này từ thanh Footer cuối trang.',
+    'Enable browser notifications so you never miss session alerts while working in another window. You can replay this tour anytime from the Footer.',
+  ],
+  obNotifyBtn: ['Bật thông báo trình duyệt ngay', 'Enable browser notifications'],
+  obNotifyEnabled: ['Đã bật thông báo trình duyệt', 'Browser notifications enabled'],
 };
 export const WEEKDAYS = { vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };

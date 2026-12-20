@@ -14,6 +14,7 @@
 @import '../components/pomodoro/timer.css';
 @import '../components/pomodoro/music.css';
 @import '../components/pomodoro/theater.css';
+@import '../components/pomodoro/pip.css';
 @import './flatpickr-theme.css';
 @import '../components/pomodoro/tasks.css';
 @import './modal.css';
@@ -22,4 +23,7 @@
 @import '../components/countdown/add-event-modal.css';
 @import '../components/calendar/calendar.css';
 @import '../components/report/report.css';
+@import '../components/footer/footer.css';
+@import '../components/help/help-modal.css';
+@import '../components/onboarding/onboarding.css';
 @import '../ui/toast.css';

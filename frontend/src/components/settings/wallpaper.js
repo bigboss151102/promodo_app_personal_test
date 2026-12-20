@@ -1,6 +1,6 @@
 /* Wallpaper: preset images (Unsplash) or an uploaded image, background dimming and panel transparency */
 import { $, esc } from '../../core/dom.js';
-import { on } from '../../core/bus.js';
+import { on, emit } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
 import { settings, saveSettings } from '../../data/settings.repo.js';
 import { t } from '../../i18n/i18n.js';
@@ -40,6 +40,7 @@ export function applyBg() {
   $('#bgLayer').style.backgroundImage = src ? `url("${src}")` : 'none';
   applyBgVars();
   renderBgGrid();
+  emit('theme:changed');
 }
 export function applyBgVars() {
   const st = document.documentElement.style;

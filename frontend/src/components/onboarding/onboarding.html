@@ -1,0 +1,23 @@
+<!-- Onboarding tour overlay: backdrop, target spotlight box, and responsive step popover -->
+<div class="ob-layer" id="onboardingLayer" hidden role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="ob-spot" id="obSpot" hidden></div>
+  <div class="ob-card" id="obCard">
+    <div class="ob-top">
+      <span class="ob-badge" id="obStepCount"></span>
+      <button type="button" class="ob-skip" id="obSkip" data-i18n="obSkip"></button>
+    </div>
+    <div class="ob-head">
+      <div class="ob-icon" id="obIcon" aria-hidden="true"></div>
+      <h2 class="ob-title" id="obTitle"></h2>
+    </div>
+    <p class="ob-desc" id="obDesc"></p>
+    <div class="ob-extra" id="obExtra" hidden></div>
+    <div class="ob-foot">
+      <div class="ob-dots" id="obDots" aria-hidden="true"></div>
+      <div class="ob-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="obPrev" data-i18n="obPrev"></button>
+        <button type="button" class="btn btn-primary btn-sm" id="obNext"></button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,19 +1,23 @@
-/* Keyboard shortcuts: Space, R, 1/2/3, V, comma (,) and Esc */
+/* Keyboard shortcuts: Space, R, 1/2/3, P, V, comma (,), ? and Esc */
 import { $, $$ } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
 import { toggleTimer, resetTimer, pickMode } from '../pomodoro/timer.js';
 import { isTheater, setTheater } from '../pomodoro/theater.js';
+import { togglePip } from '../pomodoro/pip.js';
 import { isYTPopOpen, closeYTPop } from '../pomodoro/music.js';
 import { isNotifyOpen, closeNotify } from '../header/header.js';
 import { openSettings } from '../settings/settings-modal.js';
+import { openHelp } from '../help/help-modal.js';
+import { isOnboardingOpen, handleOnboardingKey } from '../onboarding/onboarding.js';
 import { showTab } from '../tabs/tabs.js';
 import { isDragging, cancelDrag } from '../calendar/drag-drop.js';
 
 function onKey(e) {
+  if (isOnboardingOpen()) return handleOnboardingKey(e);
   if (e.key === 'Escape' && isDragging()) return cancelDrag();
   if (e.key === 'Escape' && isYTPopOpen()) return closeYTPop();
   if (e.key === 'Escape' && isNotifyOpen()) return closeNotify();
-  const popup = $$('.modal').find(m => !m.hidden); // Settings / Add event / Add task
+  const popup = $$('.modal').find(m => !m.hidden); // Settings / Add event / Add task / Report / Help
   if (popup) {
     if (e.key === 'Escape') popup.hidden = true;
     return;
@@ -21,6 +25,10 @@ function onKey(e) {
   if (e.key === 'Escape' && isTheater() && !e.target.closest?.('input, select')) return setTheater(false);
   if (!settings.shortcuts || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (e.key === '?') {
+    e.preventDefault();
+    return openHelp('guide');
+  }
   const k = e.key.toLowerCase();
   if (k === ' ') {
     if (e.target.closest?.('button, [role=button], [role=tab], a')) return; // let Space press the focused button
@@ -28,6 +36,7 @@ function onKey(e) {
     toggleTimer();
   } else if (k === 'r') resetTimer();
   else if (k === '1' || k === '2' || k === '3') pickMode(+k - 1);
+  else if (k === 'p') return togglePip();
   else if (k === ',') return openSettings();
   else if (k === 'v') return setTheater($('#panel-pomo').hidden || !isTheater());
   else return;
