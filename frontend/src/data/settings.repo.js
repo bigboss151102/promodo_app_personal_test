@@ -10,6 +10,7 @@ export const DEFAULT_SETTINGS = {
   pomoColors: { focus: '', short: '', long: '' }, // '' = follow theme / mode default
   minutes: [25, 5, 15],
   longInterval: 4, // long break after this many Focus sessions
+  dailyGoalMin: 120, // daily Focus goal in minutes (0 = off)
   autoFocus: true,
   autoBreak: true, // automatically start the next session when time is up
   modeAutoStart: false, // kept for backward compatibility; switching modes stays paused

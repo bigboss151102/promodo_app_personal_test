@@ -5,11 +5,12 @@ import { on, emit } from '../../core/bus.js';
 import { store } from '../../core/storage.js';
 import { settings } from '../../data/settings.repo.js';
 import { currentTask } from '../../data/tasks.repo.js';
-import { recordSession } from '../../data/sessions.repo.js';
+import { recordSession, allSessions } from '../../data/sessions.repo.js';
 import { pad, ymd } from '../../lib/date.js';
 import { nowISO } from '../../lib/id.js';
 import { getCycleProgress, createCycleSnapshot, restoreCycleSnapshot } from '../../lib/cycle.js';
 import { serializeTimerState, reconcileTimerState, extendTimerState } from '../../lib/timer-persist.js';
+import { getDailyGoalProgress } from '../../lib/heatmap.js';
 import { t, modeVars } from '../../i18n/i18n.js';
 import { toast } from '../../ui/toast.js';
 import { audioCtx, ring, tick } from '../../services/audio.js';
@@ -17,6 +18,7 @@ import { notify } from '../../services/notify.js';
 import { pomo } from './state.js';
 import { creditTask } from './tasks.js';
 import { musicLoad, musicPlay, musicPause, onModeChange } from './music.js';
+import { openReport } from '../report/report.js';
 
 const RING = 2 * Math.PI * 132;
 const TAB_ID = Math.random().toString(36).slice(2, 10);
@@ -114,6 +116,30 @@ function toggleResetMenu(open = !isResetMenuOpen()) {
   menu.hidden = false;
   $('#resetMoreBtn')?.setAttribute('aria-expanded', 'true');
   $('#resetSplit')?.classList.add('is-open');
+}
+
+const fmtShortGoal = sec => {
+  const m = Math.round((Number(sec) || 0) / 60);
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  if (h && r) return `${h}${t('hUnit').trim()} ${r}${t('mUnit').trim()}`;
+  if (h) return `${h}${t('hUnit').trim()}`;
+  return `${r}${t('mUnit').trim()}`;
+};
+
+export function renderDailyGoalPill() {
+  const el = $('#pomoGoal');
+  if (!el) return;
+  const g = getDailyGoalProgress({ sessions: allSessions(), goalMinutes: settings.dailyGoalMin });
+  el.hidden = !g.enabled;
+  if (!g.enabled) return;
+  el.innerHTML = `
+    <button type="button" class="pomo-goal-pill${g.reached ? ' is-reached' : ''}" id="pomoGoalBtn" title="${esc(t('tabReport'))}">
+      <i class="bi bi-${g.reached ? 'check-circle-fill' : 'bullseye'} ic" aria-hidden="true"></i>
+      <span class="pomo-goal-lbl">${esc(t('dailyGoalTitle'))}</span>
+      <span class="pomo-goal-track" aria-hidden="true"><span style="width:${g.pct}%"></span></span>
+      <span class="pomo-goal-val">${esc(fmtShortGoal(g.focusSec))} / ${esc(fmtShortGoal(g.goalMin * 60))}</span>
+    </button>`;
 }
 
 // Session ticks in the ring + current task below the Start button
@@ -372,6 +398,9 @@ export function initTimer() {
   $('#resetCycleItem').onclick = resetCycle;
   $('#extendBtn').onclick = () => extendTimer(300);
   $('#skipBreakBtn').onclick = skipBreak;
+  $('#pomoGoal')?.addEventListener('click', e => {
+    if (e.target.closest('#pomoGoalBtn')) openReport();
+  });
   window.addEventListener('pagehide', persistTimerState);
   window.addEventListener('storage', e => {
     if (e.key === 'pomoCycle' || e.key === 'pomoDone') {
@@ -424,11 +453,13 @@ export function initTimer() {
     };
   });
   on('tasks:changed', renderSessions);
+  on('sessions:changed', renderDailyGoalPill);
   on('lang:changed', () => {
     renderStartBtn();
     renderClock();
     ringTip();
     renderSessions();
+    renderDailyGoalPill();
   });
   on('settings:changed', (key, i) => {
     // Minutes or preset changed for the current mode while the timer is stopped & untouched: apply right away
@@ -438,5 +469,7 @@ export function initTimer() {
       renderClock();
     }
     renderSessions();
+    if (key === 'dailyGoalMin') renderDailyGoalPill();
   });
+  renderDailyGoalPill();
 }

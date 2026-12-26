@@ -251,6 +251,30 @@
 .timer-preset.on strong {
   color: var(--accent);
 }
+.goal-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.goal-setting label {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.goal-setting .hint {
+  margin: 2px 0 0;
+}
+.goal-input {
+  width: 128px;
+  flex-shrink: 0;
+}
 .set-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

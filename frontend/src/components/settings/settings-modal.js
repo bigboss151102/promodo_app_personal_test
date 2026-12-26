@@ -28,6 +28,8 @@ function syncTimerPresetUI() {
 export function fillSettings() {
   [0, 1, 2].forEach(i => ($('#setM' + i).value = settings.minutes[i]));
   $('#setInterval').value = settings.longInterval;
+  const goalEl = $('#setDailyGoal');
+  if (goalEl) goalEl.value = settings.dailyGoalMin;
   syncTimerPresetUI();
   $$('#setModal [data-set]').forEach(el => {
     const v = settings[el.dataset.set];
@@ -101,6 +103,10 @@ export function initSettings() {
       el.value = settings.longInterval;
       syncTimerPresetUI();
       emit('settings:changed', 'longInterval');
+    } else if (el.id === 'setDailyGoal') {
+      settings.dailyGoalMin = clampInt(el.value, 0, 720, DEFAULT_SETTINGS.dailyGoalMin);
+      el.value = settings.dailyGoalMin;
+      emit('settings:changed', 'dailyGoalMin');
     } else if (el.dataset.set) {
       settings[el.dataset.set] = el.type === 'checkbox' ? el.checked : el.dataset.num != null ? +el.value : el.value;
       onSetting(el.dataset.set);

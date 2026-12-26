@@ -289,7 +289,7 @@ body.theater .player-msg {
   body.theater .pomo-main {
     display: grid;
     grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto auto 1fr;
     column-gap: 20px;
     align-items: start;
   }
@@ -360,9 +360,14 @@ body.theater .player-msg {
     grid-column: 1;
     grid-row: 5;
   }
-  body.theater #pomoDeadlines {
+  body.theater #pomoGoal {
     grid-column: 1;
     grid-row: 6;
+    margin-top: 8px;
+  }
+  body.theater #pomoDeadlines {
+    grid-column: 1;
+    grid-row: 7;
   }
   body.theater .cur-task {
     margin-top: 10px;

@@ -8,10 +8,12 @@ import { allTasks } from '../../data/tasks.repo.js';
 import { allSessions, allTaskDoneLog, removeSession } from '../../data/sessions.repo.js';
 import { pad, ymd, dm, toDate } from '../../lib/date.js';
 import { buildReportData, shiftAnchor, sessionsToCsv, sessionDate } from '../../lib/report.js';
+import { getDailyGoalProgress, buildFocusHeatmap } from '../../lib/heatmap.js';
 import { t, locale } from '../../i18n/i18n.js';
 import { WEEKDAYS } from '../../i18n/strings.js';
 import { closableModal } from '../../ui/modal.js';
 import { toast } from '../../ui/toast.js';
+import { openSettings } from '../settings/settings-modal.js';
 
 const rep = {
   period: ['week', 'month', 'year'].includes(store.get('repPeriod', 'week')) ? store.get('repPeriod', 'week') : 'week',
@@ -240,6 +242,133 @@ function renderRecentSessions(data) {
 }
 
 let currentData = null;
+let currentHeatmap = null;
+
+function renderDailyGoalCard() {
+  const el = $('#repGoalCard');
+  if (!el) return;
+  const g = getDailyGoalProgress({ sessions: allSessions(), goalMinutes: settings.dailyGoalMin });
+  el.hidden = !g.enabled;
+  if (!g.enabled) return;
+  const status = g.reached
+    ? `<span class="rep-goal-badge"><i class="bi bi-check-circle-fill ic" aria-hidden="true"></i> ${esc(t('dailyGoalReached'))}</span>`
+    : `<span class="rep-goal-rem">${esc(t('dailyGoalLeft', { x: fmtDuration(g.remainingMin * 60) }))}</span>`;
+  el.classList.toggle('is-reached', g.reached);
+  el.innerHTML = `
+    <div class="rep-goal-top">
+      <div class="rep-goal-title">
+        <i class="bi bi-${g.reached ? 'trophy-fill' : 'bullseye'} ic" aria-hidden="true"></i>
+        <span>${esc(t('dailyGoalTitle'))}</span>
+        ${status}
+      </div>
+      <div class="rep-goal-right">
+        <span class="rep-goal-nums"><b>${esc(fmtDuration(g.focusSec))}</b> / ${esc(fmtDuration(g.goalMin * 60))} · ${g.pct}%</span>
+        <button type="button" class="link-btn rep-goal-edit" id="repGoalEditBtn" title="${esc(t('dailyGoalEdit'))}">
+          <i class="bi bi-sliders ic" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="rep-goal-bar" role="progressbar" aria-valuenow="${g.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(t('dailyGoalTitle'))}">
+      <span style="width:${g.pct}%"></span>
+    </div>`;
+}
+
+function showHeatmapTip(cellEl) {
+  const tip = $('#repHmTip');
+  const wrap = $('#repHeatmapWrap');
+  if (!tip || !wrap || !cellEl || !currentHeatmap) {
+    if (tip) tip.hidden = true;
+    return;
+  }
+  const dateStr = cellEl.dataset.hmDate;
+  const sec = Number(cellEl.dataset.hmSec) || 0;
+  const cnt = Number(cellEl.dataset.hmCnt) || 0;
+  const dLabel = toDate(dateStr).toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+  tip.innerHTML = `<div class="rep-tt-lbl">${esc(dLabel)}</div><div class="rep-tt-val"><b>${esc(fmtDuration(sec))}</b> · ${esc(t('repSessionUnit', { n: cnt }))}</div>`;
+  tip.hidden = false;
+
+  const wrapRect = wrap.getBoundingClientRect();
+  const cellRect = cellEl.getBoundingClientRect();
+  if (!wrapRect.width) return;
+  const tipW = tip.offsetWidth;
+  const tipH = tip.offsetHeight;
+  const rawLeft = cellRect.left - wrapRect.left + cellRect.width / 2 - tipW / 2;
+  const left = Math.max(4, Math.min(wrapRect.width - tipW - 4, rawLeft));
+  const top = Math.max(0, cellRect.top - wrapRect.top - tipH - 8);
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+}
+
+function renderHeatmap() {
+  const box = $('#repHeatmap');
+  if (!box) return;
+  const hm = buildFocusHeatmap({
+    sessions: allSessions(),
+    weeks: 53,
+    weekStart: settings.weekStart,
+    goalMinutes: settings.dailyGoalMin,
+  });
+  currentHeatmap = hm;
+
+  const metaEl = $('#repHeatmapMeta');
+  if (metaEl) {
+    metaEl.textContent =
+      settings.dailyGoalMin > 0
+        ? t('repHmMeta', { days: hm.activeDays, goals: hm.goalReachedDays, n: hm.activeDays })
+        : t('repHmMetaNoGoal', { days: hm.activeDays, n: hm.activeDays });
+  }
+  const bestEl = $('#repHeatmapBest');
+  if (bestEl) {
+    if (hm.bestDay) {
+      const bestDate = toDate(hm.bestDay.date).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' });
+      bestEl.textContent = t('repHmBest', { d: bestDate, x: fmtDuration(hm.bestDay.focusSec) });
+    } else {
+      bestEl.textContent = '';
+    }
+  }
+
+  const cell = 10;
+  const gap = 3;
+  const step = cell + gap;
+  const padL = 28;
+  const padT = 18;
+  const svgW = padL + hm.weeks.length * step;
+  const svgH = padT + 7 * step;
+  const wdNames = WEEKDAYS[settings.lang];
+  const dayLabels = [0, 2, 4]
+    .map(row => {
+      const dow = (hm.weekStart + row) % 7;
+      const y = padT + row * step + cell - 1;
+      return `<text class="rep-hm-lbl" x="0" y="${y}">${esc(wdNames[dow])}</text>`;
+    })
+    .join('');
+
+  const monthLabels = hm.months
+    .map(m => {
+      const x = padL + m.col * step;
+      const lbl = settings.lang === 'en' ? new Date(m.year, m.month, 1).toLocaleDateString('en-US', { month: 'short' }) : `T${m.month + 1}`;
+      return `<text class="rep-hm-lbl" x="${x}" y="11">${esc(lbl)}</text>`;
+    })
+    .join('');
+
+  const rects = [];
+  hm.weeks.forEach((col, c) => {
+    const x = padL + c * step;
+    col.forEach((d, r) => {
+      if (d.isFuture) return;
+      const y = padT + r * step;
+      const cls = `rep-hm-cell l${d.level}${d.isToday ? ' is-today' : ''}`;
+      const aria = `${d.date}: ${fmtDuration(d.focusSec)} (${t('repSessionUnit', { n: d.focusCount })})`;
+      rects.push(
+        `<rect class="${cls}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" data-hm-date="${d.date}" data-hm-sec="${d.focusSec}" data-hm-cnt="${d.focusCount}" tabindex="0" role="img" aria-label="${esc(aria)}" />`,
+      );
+    });
+  });
+
+  box.innerHTML = `<svg class="rep-hm-svg" viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="${esc(t('repHeatmapTitle'))}">${monthLabels}${dayLabels}${rects.join('')}</svg>`;
+  const tip = $('#repHmTip');
+  if (tip) tip.hidden = true;
+}
 
 export function renderReport() {
   if ($('#reportModal')?.hidden) return;
@@ -254,6 +383,7 @@ export function renderReport() {
   currentData = data;
   $('#repTitle').textContent = periodTitle(data);
   $$('#repPeriods [data-rp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rp === rep.period));
+  renderDailyGoalCard();
   renderKpis(data);
 
   const isEmpty = data.periodSessions.length === 0;
@@ -264,6 +394,7 @@ export function renderReport() {
     renderTaskBreakdown(data);
     renderRecentSessions(data);
   }
+  renderHeatmap();
 }
 
 export function openReport() {
@@ -338,6 +469,27 @@ export function initReport() {
     toast(t('repDelSessionDone'), true);
   };
   $('#repExport').onclick = exportCsv;
+  $('#repGoalCard')?.addEventListener('click', e => {
+    if (e.target.closest('#repGoalEditBtn')) {
+      $('#reportModal').hidden = true;
+      openSettings('timer');
+    }
+  });
+  const hmBox = $('#repHeatmap');
+  if (hmBox) {
+    hmBox.addEventListener('mouseover', e => {
+      const cellEl = e.target.closest('[data-hm-date]');
+      if (cellEl) showHeatmapTip(cellEl);
+    });
+    hmBox.addEventListener('mouseleave', () => showHeatmapTip(null));
+    hmBox.addEventListener('focusin', e => {
+      const cellEl = e.target.closest('[data-hm-date]');
+      if (cellEl) showHeatmapTip(cellEl);
+    });
+    hmBox.addEventListener('focusout', e => {
+      if (!hmBox.contains(e.relatedTarget)) showHeatmapTip(null);
+    });
+  }
 
   const chart = $('#repChart');
   chart.addEventListener('mouseover', e => {
@@ -378,6 +530,6 @@ export function initReport() {
   on('tasks:changed', renderReport);
   on('lang:changed', renderReport);
   on('settings:changed', key => {
-    if (key === 'weekStart') renderReport();
+    if (key === 'weekStart' || key === 'dailyGoalMin') renderReport();
   });
 }

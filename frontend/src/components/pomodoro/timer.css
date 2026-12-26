@@ -424,3 +424,71 @@ html[data-base='dark'] .reset-menu {
 .pomo-chip-btn:active {
   transform: scale(0.97);
 }
+/* Compact daily goal progress pill under Pomodoro controls */
+#pomoGoal {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.pomo-goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--soft) 72%, var(--card));
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+.pomo-goal-pill:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  color: var(--text);
+}
+.pomo-goal-pill .ic {
+  color: var(--accent);
+}
+.pomo-goal-pill.is-reached {
+  border-color: color-mix(in srgb, var(--p2) 45%, var(--line));
+  background: color-mix(in srgb, var(--p2) 10%, var(--card));
+  color: var(--p2);
+}
+.pomo-goal-pill.is-reached .ic {
+  color: var(--p2);
+}
+.pomo-goal-lbl {
+  white-space: nowrap;
+}
+.pomo-goal-track {
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.pomo-goal-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease-out;
+}
+.pomo-goal-pill.is-reached .pomo-goal-track > span {
+  background: var(--p2);
+}
+.pomo-goal-val {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pomo-goal-pill.is-reached .pomo-goal-val {
+  color: var(--p2);
+}
