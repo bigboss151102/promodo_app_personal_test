@@ -37,6 +37,7 @@
     </div>
 
     <div class="rep-body">
+      <div class="rep-goal-card" id="repGoalCard" hidden></div>
       <div class="rep-kpis" id="repKpis"></div>
 
       <div class="rep-empty-state" id="repEmptyState" hidden>
@@ -68,6 +69,29 @@
               </div>
             </div>
             <div class="rep-sessions" id="repSessions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rep-hm-box" id="repHeatmapBox">
+        <div class="rep-hm-head">
+          <span class="section-title" data-i18n="repHeatmapTitle"></span>
+          <span class="rep-hm-meta" id="repHeatmapMeta"></span>
+        </div>
+        <div class="rep-hm-wrap" id="repHeatmapWrap">
+          <div class="rep-tooltip rep-hm-tip" id="repHmTip" hidden></div>
+          <div class="rep-hm-scroll" id="repHeatmap"></div>
+        </div>
+        <div class="rep-hm-foot">
+          <span class="rep-hm-best" id="repHeatmapBest"></span>
+          <div class="rep-hm-legend">
+            <span data-i18n="repHmLess"></span>
+            <span class="rep-hm-swatch l0"></span>
+            <span class="rep-hm-swatch l1"></span>
+            <span class="rep-hm-swatch l2"></span>
+            <span class="rep-hm-swatch l3"></span>
+            <span class="rep-hm-swatch l4"></span>
+            <span data-i18n="repHmMore"></span>
           </div>
         </div>
       </div>

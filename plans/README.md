@@ -2,7 +2,7 @@
 
 Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chuẩn** cho các phản hồi sản phẩm của **Timer Traker** (`frontend/` Vite + plain JS theo `core/bus.js` + `data/*.repo.js`, và `backend/` định hướng FastAPI theo `backend/README.md`).
 
-> **Hướng dẫn cho phiên làm việc mới:** Chỉ cần đọc file này và file plan tương ứng để tiếp tục ngay từ **PR #12 (Backend FastAPI + Google SSO + Ranking)** mà không cần nhắc lại bối cảnh.
+> **Hướng dẫn cho phiên làm việc mới:** Chỉ cần đọc file này, [01-auth-google-sso.md](./01-auth-google-sso.md), [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) và [backend/README.md](../backend/README.md) để tiếp tục ngay từ **PR #16 (Backend FastAPI + Google SSO + Cloud Sync + Ranking)** mà không cần nhắc lại bối cảnh.
 
 ---
 
@@ -26,18 +26,27 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
   - **Picture-in-Picture (PiP):** Document PiP tương tác (Start/Pause/Reset, đồng bộ theme/mode/ngôn ngữ) cho Chrome/Edge >= 116 + Canvas-Video fallback cho Safari/Firefox + phím tắt `P`.
   - **Footer & Help Modal:** Thanh Footer mới + Modal 3 tab (**Guide Documentation**, **FAQ Accordion** có tìm kiếm không dấu & lọc nhóm, **Plan Cost** Free vs Pro) song ngữ `vi`/`en` + phím tắt `?` + lối vào trong Cài đặt → Chung.
   - **Onboarding Flow:** Tour hướng dẫn 5 bước (spotlight thông minh Desktop/Mobile, cài đặt nhanh ngôn ngữ & theme, bật thông báo, bảo vệ không tự bật cho user cũ, chạy lại bất cứ lúc nào từ Footer/Help/Cài đặt).
-- **PR #12 (Đang mở — Branch `feat/deadline-pro-and-onboarding-fix` — Hotfix PR #11 & Deadline Pro):**
+- **PR #12 (Merged vào `master` `75195fb` — Branch `feat/deadline-pro-and-onboarding-fix`):**
   - **Hotfix Onboarding Step 2 & Theater Header:** Hợp nhất vùng spotlight cho `#ringWrap` + `.pomo-main .row` (`Start / Reset / PiP`), ưu tiên đặt popover bên trái cột Pomodoro khi ở Theater mode, và đồng bộ chiều cao `#reportBtn` (`42px`) trên Header Theater mode.
   - **Deadline Pro:** Tách `Deadline` vs `Sự kiện`, checkbox hoàn thành, ghim `Quá hạn` lên đầu, mức độ ưu tiên (`Cao/Trung bình/Thấp`), nhãn màu + ghi chú/link, bộ lọc thông minh + tìm kiếm không dấu + Quick-pick hạn chót, liên kết 2 chiều `Deadline ↔ Pomodoro` (`▶ Tập trung ngay`, thống kê phiên, dải mini Deadline gấp trên Pomodoro), nhắc đa mốc hỗ trợ cả deadline cả ngày, đồng bộ Calendar và xuất file `.ics` chuẩn RFC 5545.
+- **PR #13 (Merged vào `master` `13fc8ec` — Branch `perf/frontend-rendering-optimization`):**
+  - Tối ưu hiệu năng render Frontend: countdown ticks, focus stats indexing, bỏ qua render khi ẩn tab/modal, và tối ưu GPU compositing.
+- **PR #15 (Đang mở — Branch `feat/frontend-focus-pro-update`, gộp thay thế PR #14):**
+  - **Quick Cycle Reset + Undo Toast (từ PR #14):** Nút tách đôi thông minh `↺ Đặt lại | ▾` (chỉ hiện `▾` khi chu kỳ > 0), menu đặt lại chu kỳ `c/n → 0/n` giữ nguyên Báo cáo + Toast có nút **Hoàn tác (Undo)**, giữ nguyên vòng tròn timer chỉ để Start/Pause.
+  - **PWA & Vercel Security Headers:** `manifest.webmanifest`, icon SVG `any`/`maskable`, Service Worker *Network-first* cho HTML & *Cache-first* cho hashed assets (bỏ qua `/api/*` và cross-origin), nút **Cài ứng dụng** tự ẩn/hiện ở Footer, và Security Headers + CSP chuẩn trong `vercel.json`.
+  - **Timer Persistence, Presets, `+5p` & Skip Break:** Lưu/khôi phục phiên chạy & tạm dừng qua F5/reload, đồng bộ & chống ghi đúp đa tab (có kiểm tra `owner` ở `pagehide`), 4 bộ thời gian nhanh (*Classic* 25/5/15, *Deep Work* 50/10/20, *Ultradian* 90/20/30, *Sprint* 15/3/10), chip `+5 phút` và `Bỏ qua giờ nghỉ`.
+  - **Daily Focus Goal & 365-Day Focus Heatmap:** Mục tiêu tập trung mỗi ngày (`dailyGoalMin`, mặc định 120 phút, `0` = tắt) với thanh tiến độ gọn dưới đồng hồ + thẻ mục tiêu và bản đồ nhiệt 53 tuần kiểu GitHub trong Report Modal.
+  - **Procedural Ambient Sound Mixer:** Bộ trộn 5 âm thanh nền tổng hợp thuần **Web Audio API** (Rain, Brown/Pink Noise, Forest Wind, Fireplace — 0 bản quyền, chạy offline, 0% CPU khi tắt) kèm 3 preset và tuỳ chọn đồng bộ phát/dừng theo đồng hồ.
+  - **Kiểm định:** 13/13 file test (**95/95 tests pass**), 0 lỗi ESLint, Vite build sạch.
 
 ---
 
-## Lộ trình PR gộp gọn còn lại
+## Lộ trình PR còn lại
 
 | PR | Branch đề xuất | Tên & Scope | Độ ưu tiên | Plan chi tiết | Phụ thuộc |
 |---|---|---|---|---|---|
-| **PR #12** | `feat/deadline-pro-and-onboarding-fix` | **Hotfix Onboarding Step 2 & Theater Header + Nâng cấp quản lý Deadline Pro** | **High** (Đang mở) | Kế hoạch nội bộ + Unit Tests (`deadline`, `ics`, `onboarding`) | Không |
-| **PR #13** | `feat/backend-auth-ranking` | **Toàn bộ Backend: FastAPI + DB Core + Google SSO Authentication + Sync Report & Ranking Leaderboard** | Medium | [01-auth-google-sso.md](./01-auth-google-sso.md) & [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) (Giai đoạn 2) | Hạ tầng Backend + DB + Google Client ID |
+| **PR #15** | `feat/frontend-focus-pro-update` | **Focus Pro Frontend Release (Quick Cycle Reset, PWA/Security, Timer Persist/Presets, Daily Goal/Heatmap, Ambient Mixer)** | **High** (Đang mở) | Đã hoàn thiện + 95 unit tests | Chờ sếp review & merge |
+| **PR #16** | `feat/backend-auth-ranking` | **Toàn bộ Backend: FastAPI + DB Core + Google SSO Authentication + Sync Report & Ranking Leaderboard + Privacy/Terms/Delete Account** | Medium | [01-auth-google-sso.md](./01-auth-google-sso.md) & [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) (Giai đoạn 2) | Merge PR #15 + DB + Google Client ID |
 
 ---
 
@@ -54,12 +63,13 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
 | `Implement feature Picture in Picture` | [05-picture-in-picture.md](./05-picture-in-picture.md) | PR #11 | ✅ Đã merge |
 | `Implement Footer`, `FAQ Question`, `Guide Documentation, Plan Cost` | [04-app-shell-footer-faq-guide-pricing.md](./04-app-shell-footer-faq-guide-pricing.md) | PR #11 | ✅ Đã merge |
 | `Implement Feature onboarding Flow (Low)` | [03-onboarding-flow.md](./03-onboarding-flow.md) | PR #11 | ✅ Đã merge |
-| `Implement Authentication — Login SSO with Google (Medium)` | [01-auth-google-sso.md](./01-auth-google-sso.md) | **PR #13** | ⏳ Chờ làm |
-| `Ranking: Need design database (Low)` | [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) | **PR #13** | ⏳ Chờ làm |
+| `Implement Authentication — Login SSO with Google (Medium)` | [01-auth-google-sso.md](./01-auth-google-sso.md) | **PR #16** | ⏳ Chờ làm |
+| `Ranking: Need design database (Low)` | [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) | **PR #16** | ⏳ Chờ làm |
 
 ---
 
 ## Quy ước cho phiên tiếp theo
-1. Trước khi bắt đầu PR mới (ví dụ PR #9), luôn đồng bộ nhánh từ `origin/master` mới nhất: `git fetch origin && git checkout -b <branch> origin/master`.
-2. Sau khi code xong luôn chạy trong `frontend/`: `npm run lint`, `npm test`, `npm run build` và `npx prettier --check` cho các file đã sửa.
+1. Trước khi bắt đầu PR mới (PR #16), luôn đồng bộ nhánh từ `origin/master` mới nhất: `git fetch origin && git checkout -b <branch> origin/master`.
+2. Sau khi code xong luôn chạy kiểm tra: trong `frontend/` (`npm run lint`, `npm test`, `npm run build`, `npx prettier --check`) và trong `backend/` (`pytest`, linter).
 3. Push lên remote `fork` (`thanhthonggiapsn/promodo_app_personal_test`) và mở PR về `bigboss151102/promodo_app_personal_test` (`master`).
+4. Khi bật Backend + Google SSO, cập nhật thêm domain API / `accounts.google.com` vào `Content-Security-Policy` trong `vercel.json` để không bị CSP chặn Google Identity Services hoặc API calls.

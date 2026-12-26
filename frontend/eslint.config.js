@@ -16,5 +16,6 @@ export default [
       'no-unused-vars': ['error', { args: 'none' }],
     },
   },
+  { files: ['public/sw.js'], languageOptions: { globals: globals.serviceworker } },
   { files: ['*.config.js', 'tests/**/*.js'], languageOptions: { globals: globals.node } },
 ];

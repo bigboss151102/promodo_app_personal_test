@@ -63,13 +63,22 @@ Dùng **Google Identity Services (GIS) / OAuth 2.0 Authorization Code + PKCE** (
 
 ---
 
-## 4. Rủi ro & Lưu ý
-- **Cross-domain Cookie (Vercel ↔ Backend API):** cần cấu hình HTTPS + `SameSite=None; Secure` (hoặc proxy `/api` cùng domain qua Vercel rewrites).
+## 4. Rủi ro, Pháp lý & Bảo mật bắt buộc (Security & Compliance Checklist)
+- **Pháp lý / Google OAuth Consent Screen:**
+  - Bổ sung trang/modal **Privacy Policy** & **Terms of Service** công khai (bắt buộc để duyệt Google OAuth và tuân thủ Nghị định 13/2023/NĐ-CP & GDPR).
+  - Bắt buộc có endpoint & nút **Xóa tài khoản & toàn bộ dữ liệu (`DELETE /api/auth/me`)**; Ranking để **Opt-in** kèm biệt danh (không tự công khai email/tên thật).
+- **Bảo mật API & Auth:**
+  - Verify `id_token` ở phía Backend bằng `google-auth` (`aud`, `iss`, `exp`) — không tin dữ liệu user gửi thô từ client.
+  - Access Token (JWT ngắn hạn) giữ trong memory; Refresh Token đặt trong `HttpOnly; Secure; SameSite` Cookie có rotation + thu hồi khi logout.
+  - Mọi endpoint `/api/data/{key}` lấy `user_id` từ token đã xác thực (chống IDOR), có **Rate Limiting** và giới hạn kích thước JSON payload (≤ 1–2MB/key; không đẩy ảnh wallpaper upload base64 lên DB).
+  - **Anti-cheat Ranking:** Server kiểm tra tính hợp lý của session (`startedAt`/`endedAt` khớp `durationSec`, tổng giờ Focus ≤ 24h/ngày, chống trùng `session.id`).
+  - **Cross-domain Cookie & CSP:** Cấu hình CORS whitelist đúng origin frontend (`allow_credentials=True`, không dùng `*`), dùng HTTPS + `SameSite=None; Secure` (hoặc proxy `/api` qua Vercel rewrites), và cập nhật `Content-Security-Policy` trong `vercel.json` để cho phép `https://accounts.google.com` + backend origin.
 - **Chế độ Offline / Guest:** người dùng chưa đăng nhập vẫn phải dùng app bình thường bằng `localStorage`, không bắt buộc login mới được bấm Pomodoro.
 
 ## 5. Tiêu chí nghiệm thu (Acceptance Criteria)
 - [ ] Người dùng bấm đăng nhập Google, xác thực thành công và thấy avatar/tên ở Header.
 - [ ] Reload trang vẫn giữ trạng thái đăng nhập qua refresh token, không mất session.
-- [ ] Dữ liệu tasks, events, settings của user A tách biệt hoàn toàn với user B và khách (Guest).
+- [ ] Dữ liệu tasks, events, settings, sessions của user A tách biệt hoàn toàn với user B và khách (Guest).
 - [ ] Dữ liệu local trước khi đăng nhập được gộp/đồng bộ an toàn khi đăng nhập lần đầu.
 - [ ] Đăng xuất xóa token sạch sẽ và quay về chế độ local an toàn.
+- [ ] Có Privacy Policy, Terms of Service, nút Xóa tài khoản (`DELETE /api/auth/me`), và Ranking Opt-in.

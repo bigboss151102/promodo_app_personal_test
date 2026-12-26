@@ -105,6 +105,201 @@
   margin: 0 -10px 0 -2px;
 }
 
+/* Daily goal progress card */
+.rep-goal-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 15px 14px;
+  margin-bottom: 14px;
+  background: color-mix(in srgb, var(--soft) 55%, var(--card));
+}
+.rep-goal-card.is-reached {
+  border-color: color-mix(in srgb, var(--p2) 45%, var(--line));
+  background: color-mix(in srgb, var(--p2) 8%, var(--card));
+}
+.rep-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.rep-goal-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.rep-goal-title .ic {
+  color: var(--accent);
+}
+.rep-goal-card.is-reached .rep-goal-title .ic {
+  color: var(--p2);
+}
+.rep-goal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--p2) 16%, transparent);
+  color: var(--p2);
+}
+.rep-goal-rem {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rep-goal-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rep-goal-nums {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rep-goal-nums b {
+  color: var(--text);
+}
+.rep-goal-edit {
+  padding: 4px 6px;
+  font-size: 13px;
+}
+.rep-goal-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.rep-goal-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
+  transition: width 0.35s ease-out;
+}
+.rep-goal-card.is-reached .rep-goal-bar > span {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--p2) 82%, white), var(--p2));
+}
+
+/* 365-day Focus Heatmap (GitHub-style) */
+.rep-hm-box {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px 16px 13px;
+  background: color-mix(in srgb, var(--soft) 40%, var(--card));
+}
+.rep-hm-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.rep-hm-head .section-title {
+  margin: 0;
+}
+.rep-hm-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rep-hm-wrap {
+  position: relative;
+}
+.rep-hm-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.rep-hm-svg {
+  display: block;
+  min-width: 710px;
+  width: 100%;
+  height: auto;
+}
+.rep-hm-lbl {
+  fill: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  font-family: inherit;
+}
+.rep-hm-cell {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.12s;
+}
+.rep-hm-cell:hover,
+.rep-hm-cell:focus-visible {
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+.rep-hm-cell.is-today {
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.rep-hm-cell.l0,
+.rep-hm-swatch.l0 {
+  fill: color-mix(in srgb, var(--line) 72%, transparent);
+  background: color-mix(in srgb, var(--line) 72%, transparent);
+}
+.rep-hm-cell.l1,
+.rep-hm-swatch.l1 {
+  fill: color-mix(in srgb, var(--accent) 26%, var(--soft));
+  background: color-mix(in srgb, var(--accent) 26%, var(--soft));
+}
+.rep-hm-cell.l2,
+.rep-hm-swatch.l2 {
+  fill: color-mix(in srgb, var(--accent) 50%, var(--soft));
+  background: color-mix(in srgb, var(--accent) 50%, var(--soft));
+}
+.rep-hm-cell.l3,
+.rep-hm-swatch.l3 {
+  fill: color-mix(in srgb, var(--accent) 76%, var(--soft));
+  background: color-mix(in srgb, var(--accent) 76%, var(--soft));
+}
+.rep-hm-cell.l4,
+.rep-hm-swatch.l4 {
+  fill: var(--accent);
+  background: var(--accent);
+}
+.rep-hm-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.rep-hm-best {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rep-hm-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.rep-hm-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2.5px;
+  display: inline-block;
+}
+
 /* KPI summary cards */
 .rep-kpis {
   display: grid;

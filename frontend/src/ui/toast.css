@@ -18,10 +18,39 @@
   z-index: 40;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
   max-width: calc(100vw - 32px);
+  pointer-events: none;
 }
 .toast.show {
   transform: translateX(-50%);
   opacity: 1;
+  pointer-events: auto;
+}
+.toast-act {
+  margin-left: 4px;
+  border: 0;
+  border-radius: 9px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--bg);
+  background: color-mix(in srgb, var(--bg) 18%, transparent);
+  transition:
+    background 0.15s,
+    transform 0.12s;
+}
+.toast-act:hover {
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
+}
+.toast-act:active {
+  transform: scale(0.96);
+}
+.toast-act:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
 }
 .toast-ic {
   width: 22px;
