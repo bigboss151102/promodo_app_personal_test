@@ -11,6 +11,7 @@ export const STRINGS = {
   tabCal: ['Lịch', 'Calendar'],
   tabReport: ['Báo cáo', 'Report'],
   footer: ['Chúc bạn một ngày làm việc hiệu quả', 'Have a productive day'],
+  installApp: ['Cài ứng dụng', 'Install app'],
   todayIs: ['Hôm nay: {d}', 'Today: {d}'],
 
   mode0: ['Tập trung', 'Focus'],

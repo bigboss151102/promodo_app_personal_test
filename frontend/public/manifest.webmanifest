@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Timer Traker — Pomodoro & Calendar",
+  "short_name": "Timer Traker",
+  "description": "Pomodoro focus timer with YouTube video, tasks, deadline countdowns, lunar calendar and analytics.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf7f2",
+  "theme_color": "#e0604e",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

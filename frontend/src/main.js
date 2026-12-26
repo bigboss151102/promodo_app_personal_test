@@ -9,6 +9,7 @@ import { loadSessions } from './data/sessions.repo.js';
 import { applyLang } from './i18n/i18n.js';
 import { initForms } from './ui/form.js';
 import { checkReminders } from './services/reminders.js';
+import { initPwa } from './services/pwa.js';
 import { mountHeader, initHeader, renderToday, tickClock } from './components/header/header.js';
 import { mountTabs, initTabs, showTab } from './components/tabs/tabs.js';
 import { mountPomodoro, initTimer, setMode } from './components/pomodoro/timer.js';
@@ -72,6 +73,7 @@ async function start() {
   initFooter();
   initHelp();
   initShortcuts();
+  initPwa();
   // Settings that affect how events are shown / reminders
   on('settings:changed', key => {
     if (key === 'weekStart' || key === 'showLunar' || key === 'showHolidays') emit('events:changed');
