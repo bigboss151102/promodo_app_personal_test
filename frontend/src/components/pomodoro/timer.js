@@ -24,11 +24,18 @@ const RING = 2 * Math.PI * 132;
 const TAB_ID = Math.random().toString(36).slice(2, 10);
 let cycleMutationId = 0;
 
-function persistTimerState() {
+function hasActiveSession() {
+  const defaultSec = settings.minutes[pomo.modeIdx] * 60;
+  return !!pomo.timer || !!pomo.startedAt || pomo.left < pomo.total || pomo.total !== defaultSec;
+}
+
+function persistTimerState({ onlyIfOwner = false } = {}) {
+  const existing = store.get('pomoTimerState', null);
+  if (onlyIfOwner && existing && existing.owner !== TAB_ID) return;
   const isRunning = !!pomo.timer && Number.isFinite(pomo.endAt);
-  const isPausedMid = !isRunning && pomo.left > 0 && pomo.left < pomo.total;
-  if (!isRunning && !isPausedMid) {
-    store.del('pomoTimerState');
+  const isPausedActive = !isRunning && pomo.left > 0 && (pomo.left < pomo.total || !!pomo.startedAt);
+  if (!isRunning && !isPausedActive) {
+    if (!existing || existing.owner === TAB_ID) store.del('pomoTimerState');
     return;
   }
   store.set('pomoTimerState', {
@@ -47,7 +54,7 @@ function persistTimerState() {
 function renderSubActs() {
   const wrap = $('#pomoSubActs');
   if (!wrap) return;
-  const showExtend = !!pomo.timer || (pomo.left > 0 && pomo.left < pomo.total);
+  const showExtend = hasActiveSession();
   const showSkip = pomo.modeIdx !== 0;
   const ext = $('#extendBtn');
   const skip = $('#skipBreakBtn');
@@ -58,13 +65,14 @@ function renderSubActs() {
 
 function renderClock() {
   const { left, total } = pomo;
+  const active = hasActiveSession();
   $('#clock').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
   $('#ringBar').style.strokeDashoffset = RING * (1 - left / total);
   $('#pips .pip.live')?.style.setProperty('--p', 1 - left / total);
   $('#panel-pomo').classList.toggle('running', !!pomo.timer);
-  $('#panel-pomo').classList.toggle('paused', !pomo.timer && left < total);
+  $('#panel-pomo').classList.toggle('paused', !pomo.timer && active);
   renderSubActs();
-  document.title = pomo.timer || left < total ? `${$('#clock').textContent} - ${t('mode' + pomo.modeIdx)}` : t('appName');
+  document.title = active ? `${$('#clock').textContent} - ${t('mode' + pomo.modeIdx)}` : t('appName');
   emit('pomo:changed');
 }
 const renderStartBtn = () => {
@@ -100,7 +108,8 @@ function renderResetSplit(
   const tip = t('resetMoreTip', { c: prog.current, n: prog.total });
   moreBtn.title = tip;
   moreBtn.setAttribute('aria-label', tip);
-  const fullTime = `${pad(Math.floor(pomo.total / 60))}:${pad(pomo.total % 60)}`;
+  const defaultSec = settings.minutes[pomo.modeIdx] * 60;
+  const fullTime = `${pad(Math.floor(defaultSec / 60))}:${pad(defaultSec % 60)}`;
   const sub = $('#resetTimerSub');
   if (sub) sub.textContent = t('resetTimerSub', { time: fullTime, mode: t('mode' + pomo.modeIdx) });
   const badge = $('#resetCycleBadge');
@@ -122,9 +131,9 @@ const fmtShortGoal = sec => {
   const m = Math.round((Number(sec) || 0) / 60);
   const h = Math.floor(m / 60);
   const r = m % 60;
-  if (h && r) return `${h}${t('hUnit').trim()} ${r}${t('mUnit').trim()}`;
-  if (h) return `${h}${t('hUnit').trim()}`;
-  return `${r}${t('mUnit').trim()}`;
+  if (h && r) return `${h}${t('hUnit')} ${r}${t('mUnit')}`;
+  if (h) return `${h}${t('hUnit')}`;
+  return `${r}${t('mUnit')}`;
 };
 
 export function renderDailyGoalPill() {
@@ -175,7 +184,7 @@ function stop(persist = true) {
 export function resetTimer() {
   closeResetMenu();
   stop(false);
-  pomo.left = pomo.total;
+  pomo.total = pomo.left = settings.minutes[pomo.modeIdx] * 60;
   pomo.startedAt = null;
   pomo.warned = false;
   persistTimerState();
@@ -186,6 +195,7 @@ export function extendTimer(addSec = 300) {
   if (res.addedSec <= 0) return;
   pomo.left = res.left;
   pomo.total = res.total;
+  if (!pomo.startedAt) pomo.startedAt = nowISO();
   if (pomo.timer && Number.isFinite(pomo.endAt)) pomo.endAt += res.addedSec * 1000;
   if (pomo.left > settings.warnBefore * 60) pomo.warned = false;
   persistTimerState();
@@ -372,6 +382,7 @@ export function restoreTimerOnStart() {
     start({ endAt: rec.endAt, fromRestore: true });
     toast(t('timerResumedRun'), true);
   } else {
+    renderStartBtn();
     persistTimerState();
     const time = `${pad(Math.floor(pomo.left / 60))}:${pad(pomo.left % 60)}`;
     toast(t('timerResumedPause', { time }), true);
@@ -401,7 +412,7 @@ export function initTimer() {
   $('#pomoGoal')?.addEventListener('click', e => {
     if (e.target.closest('#pomoGoalBtn')) openReport();
   });
-  window.addEventListener('pagehide', persistTimerState);
+  window.addEventListener('pagehide', () => persistTimerState({ onlyIfOwner: true }));
   window.addEventListener('storage', e => {
     if (e.key === 'pomoCycle' || e.key === 'pomoDone') {
       pomo.done = store.get('pomoDone', pomo.done);
@@ -462,10 +473,13 @@ export function initTimer() {
     renderDailyGoalPill();
   });
   on('settings:changed', (key, i) => {
-    // Minutes or preset changed for the current mode while the timer is stopped & untouched: apply right away
-    const untouched = !pomo.timer && pomo.left === pomo.total;
+    // Minutes or preset changed for the current mode while the timer is stopped: apply right away and clear stale paused state
+    const untouched = !hasActiveSession();
     if ((key === 'minutes' && i === pomo.modeIdx && !pomo.timer) || (key === 'preset' && untouched)) {
       pomo.total = pomo.left = settings.minutes[pomo.modeIdx] * 60;
+      pomo.startedAt = null;
+      pomo.warned = false;
+      persistTimerState();
       renderClock();
     }
     renderSessions();

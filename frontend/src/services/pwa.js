@@ -32,8 +32,8 @@ export function initPwa() {
 
   // Register Service Worker only in production builds (never interfere with Vite dev HMR)
   if (import.meta.env?.PROD && 'serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
-    });
+    const reg = () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    if (document.readyState === 'complete') reg();
+    else window.addEventListener('load', reg, { once: true });
   }
 }

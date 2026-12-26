@@ -162,7 +162,7 @@ form.yt-link input {
   right: 0;
   top: calc(100% + 6px);
   z-index: 34;
-  width: min(350px, calc(100vw - 32px));
+  width: min(350px, 100%);
   padding: 14px 16px 12px;
   border-radius: 18px;
   background: var(--card-o);

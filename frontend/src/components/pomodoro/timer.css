@@ -435,6 +435,8 @@ html[data-base='dark'] .reset-menu {
   align-items: center;
   gap: 8px;
   max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -465,9 +467,12 @@ html[data-base='dark'] .reset-menu {
 }
 .pomo-goal-lbl {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 .pomo-goal-track {
-  width: 64px;
+  width: 56px;
   height: 5px;
   border-radius: 999px;
   background: var(--line);

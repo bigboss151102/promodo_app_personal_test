@@ -38,7 +38,8 @@ export function reconcileTimerState(saved, { now = Date.now(), maxStaleMs = 12 *
   if (!Number.isFinite(saved.savedAt) || now - saved.savedAt > maxStaleMs) return null;
 
   if (!saved.running) {
-    if (!Number.isFinite(saved.left) || saved.left <= 0 || saved.left >= saved.total) return null;
+    const isExtended = !!saved.startedAt && saved.left === saved.total;
+    if (!Number.isFinite(saved.left) || saved.left <= 0 || (saved.left >= saved.total && !isExtended)) return null;
     return {
       status: 'paused',
       modeIdx: saved.modeIdx,

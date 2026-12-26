@@ -16,6 +16,21 @@ import {
 
 let ambOpen = false;
 let saveTimer = null;
+let lastRunning = false;
+let unlockBound = false;
+
+function bindGestureUnlock() {
+  if (unlockBound) return;
+  unlockBound = true;
+  const unlock = () => {
+    unlockBound = false;
+    window.removeEventListener('pointerdown', unlock);
+    window.removeEventListener('keydown', unlock);
+    applyAudio();
+  };
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock, { passive: true });
+}
 
 function scheduleSave() {
   clearTimeout(saveTimer);
@@ -231,9 +246,16 @@ export function initAmbient() {
     });
   }
 
+  lastRunning = isRunning();
   on('pomo:changed', () => {
+    const runningNow = isRunning();
+    if (runningNow === lastRunning) return;
+    lastRunning = runningNow;
     const c = getCfg();
-    if (c.syncTimer || isAmbientPlaying()) applyAudio();
+    if (c.syncTimer || isAmbientPlaying()) {
+      applyAudio();
+      if (runningNow && c.enabled && hasActiveMix(c) && !isAmbientPlaying()) bindGestureUnlock();
+    }
   });
   on('lang:changed', () => {
     if (ambOpen) renderAmbientPop();

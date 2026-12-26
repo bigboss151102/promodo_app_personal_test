@@ -111,6 +111,27 @@ describe('reconcileTimerState', () => {
       left: 412,
       startedAt: '2026-12-26T08:50:00.000Z',
     });
+
+    // Extended (+5m) while paused can yield left === total with startedAt set -> still restorable
+    const extended = reconcileTimerState(
+      {
+        v: 1,
+        modeIdx: 0,
+        total: 1740,
+        left: 1740,
+        running: false,
+        startedAt: '2026-12-26T08:55:00.000Z',
+        savedAt: BASE - 30_000,
+      },
+      { now: BASE },
+    );
+    expect(extended).toEqual({
+      status: 'paused',
+      modeIdx: 0,
+      total: 1740,
+      left: 1740,
+      startedAt: '2026-12-26T08:55:00.000Z',
+    });
   });
 
   it('reconciles actively running state and clamps remaining seconds to total', () => {

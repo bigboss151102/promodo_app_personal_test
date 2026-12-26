@@ -294,7 +294,8 @@ function showHeatmapTip(cellEl) {
   const tipH = tip.offsetHeight;
   const rawLeft = cellRect.left - wrapRect.left + cellRect.width / 2 - tipW / 2;
   const left = Math.max(4, Math.min(wrapRect.width - tipW - 4, rawLeft));
-  const top = Math.max(0, cellRect.top - wrapRect.top - tipH - 8);
+  const rawTop = cellRect.top - wrapRect.top - tipH - 8;
+  const top = rawTop < 0 ? cellRect.bottom - wrapRect.top + 8 : rawTop;
   tip.style.left = `${left}px`;
   tip.style.top = `${top}px`;
 }
@@ -312,10 +313,8 @@ function renderHeatmap() {
 
   const metaEl = $('#repHeatmapMeta');
   if (metaEl) {
-    metaEl.textContent =
-      settings.dailyGoalMin > 0
-        ? t('repHmMeta', { days: hm.activeDays, goals: hm.goalReachedDays, n: hm.activeDays })
-        : t('repHmMetaNoGoal', { days: hm.activeDays, n: hm.activeDays });
+    const daysText = t('repHmDays', { n: hm.activeDays });
+    metaEl.textContent = settings.dailyGoalMin > 0 ? `${daysText} · ${t('repHmGoals', { n: hm.goalReachedDays })}` : daysText;
   }
   const bestEl = $('#repHeatmapBest');
   if (bestEl) {
@@ -366,6 +365,7 @@ function renderHeatmap() {
   });
 
   box.innerHTML = `<svg class="rep-hm-svg" viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="${esc(t('repHeatmapTitle'))}">${monthLabels}${dayLabels}${rects.join('')}</svg>`;
+  box.scrollLeft = box.scrollWidth;
   const tip = $('#repHmTip');
   if (tip) tip.hidden = true;
 }
@@ -489,6 +489,7 @@ export function initReport() {
     hmBox.addEventListener('focusout', e => {
       if (!hmBox.contains(e.relatedTarget)) showHeatmapTip(null);
     });
+    hmBox.addEventListener('scroll', () => showHeatmapTip(null), { passive: true });
   }
 
   const chart = $('#repChart');

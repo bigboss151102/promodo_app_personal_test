@@ -502,5 +502,5 @@ export function syncAmbientAudio(cfg, { timerRunning = false } = {}) {
 }
 
 export function isAmbientPlaying() {
-  return playing;
+  return playing && (!engineCtx || engineCtx.state !== 'suspended');
 }
