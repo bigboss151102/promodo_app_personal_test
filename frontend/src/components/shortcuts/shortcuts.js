@@ -1,7 +1,7 @@
 /* Keyboard shortcuts: Space, R, 1/2/3, P, V, comma (,), ? and Esc */
 import { $, $$ } from '../../core/dom.js';
 import { settings } from '../../data/settings.repo.js';
-import { toggleTimer, resetTimer, pickMode } from '../pomodoro/timer.js';
+import { toggleTimer, resetTimer, pickMode, isResetMenuOpen, closeResetMenu } from '../pomodoro/timer.js';
 import { isTheater, setTheater } from '../pomodoro/theater.js';
 import { togglePip } from '../pomodoro/pip.js';
 import { isYTPopOpen, closeYTPop } from '../pomodoro/music.js';
@@ -15,6 +15,7 @@ import { isDragging, cancelDrag } from '../calendar/drag-drop.js';
 function onKey(e) {
   if (isOnboardingOpen()) return handleOnboardingKey(e);
   if (e.key === 'Escape' && isDragging()) return cancelDrag();
+  if (e.key === 'Escape' && isResetMenuOpen()) return closeResetMenu(true);
   if (e.key === 'Escape' && isYTPopOpen()) return closeYTPop();
   if (e.key === 'Escape' && isNotifyOpen()) return closeNotify();
   const popup = $$('.modal').find(m => !m.hidden); // Settings / Add event / Add task / Report / Help

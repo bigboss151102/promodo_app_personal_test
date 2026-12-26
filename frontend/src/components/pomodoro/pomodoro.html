@@ -18,7 +18,43 @@
     </div>
     <div class="row">
       <button class="btn btn-primary" id="startBtn"></button>
-      <button class="btn btn-ghost" id="resetBtn"><i class="bi bi-arrow-counterclockwise ic" aria-hidden="true"></i> <span data-i18n="reset"></span></button>
+      <div class="reset-split" id="resetSplit">
+        <button type="button" class="btn btn-ghost reset-main" id="resetBtn">
+          <i class="bi bi-arrow-counterclockwise ic" aria-hidden="true"></i> <span data-i18n="reset"></span>
+        </button>
+        <button
+          type="button"
+          class="reset-more"
+          id="resetMoreBtn"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="resetMenu"
+          hidden
+        >
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="reset-menu" id="resetMenu" role="menu" hidden>
+          <button type="button" class="reset-menu-item" id="resetTimerItem" role="menuitem">
+            <span class="reset-menu-ic" aria-hidden="true"><i class="bi bi-arrow-counterclockwise"></i></span>
+            <span class="reset-menu-body">
+              <span class="reset-menu-title" data-i18n="resetTimerOpt"></span>
+              <span class="reset-menu-sub" id="resetTimerSub"></span>
+            </span>
+            <kbd class="reset-menu-kbd">R</kbd>
+          </button>
+          <div class="reset-menu-sep" role="separator"></div>
+          <button type="button" class="reset-menu-item reset-menu-cycle" id="resetCycleItem" role="menuitem">
+            <span class="reset-menu-ic" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
+            <span class="reset-menu-body">
+              <span class="reset-menu-title">
+                <span data-i18n="resetCycleOpt"></span>
+                <span class="reset-cycle-pill" id="resetCycleBadge"></span>
+              </span>
+              <span class="reset-menu-sub" data-i18n="resetCycleHint"></span>
+            </span>
+          </button>
+        </div>
+      </div>
       <button type="button" class="icon-btn pomo-pip-btn" id="pipBtn" aria-pressed="false"></button>
     </div>
     <div id="sessions"></div>

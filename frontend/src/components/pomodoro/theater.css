@@ -184,6 +184,25 @@ body.theater .player-msg {
     width: 100%;
     white-space: nowrap;
   }
+  body.theater .pomo-main .row .reset-split {
+    min-width: 0;
+    width: 100%;
+    border-radius: 11px;
+  }
+  body.theater .pomo-main .row .reset-split.has-cycle .reset-main {
+    padding: 9px 6px 9px 8px;
+    border-radius: 11px 0 0 11px;
+  }
+  body.theater .pomo-main .row .reset-split .reset-more {
+    width: 28px;
+    flex-basis: 28px;
+    border-radius: 0 11px 11px 0;
+    font-size: 11px;
+  }
+  body.theater .reset-menu {
+    right: -46px;
+    width: min(272px, calc(100vw - 24px));
+  }
   body.theater .pomo-main .btn-primary {
     box-shadow: 0 4px 12px color-mix(in srgb, var(--mode) 26%, transparent);
   }
@@ -312,6 +331,25 @@ body.theater .player-msg {
     min-width: 0;
     width: 100%;
     white-space: nowrap;
+  }
+  body.theater .pomo-main .row .reset-split {
+    min-width: 0;
+    width: 100%;
+    border-radius: 11px;
+  }
+  body.theater .pomo-main .row .reset-split.has-cycle .reset-main {
+    padding: 9px 6px 9px 8px;
+    border-radius: 11px 0 0 11px;
+  }
+  body.theater .pomo-main .row .reset-split .reset-more {
+    width: 28px;
+    flex-basis: 28px;
+    border-radius: 0 11px 11px 0;
+    font-size: 11px;
+  }
+  body.theater .reset-menu {
+    right: -46px;
+    width: min(272px, calc(100vw - 24px));
   }
   body.theater #sessions {
     grid-column: 1;
