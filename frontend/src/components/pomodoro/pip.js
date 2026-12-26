@@ -148,6 +148,23 @@ let videoStream = null;
 let videoTrack = null;
 let mode = 'none'; // 'none' | 'document' | 'canvas'
 let opening = false;
+let cachedPalette = null;
+let lastPipModeIdx = -1;
+let lastDocState = null;
+
+function resetPipRenderCache() {
+  cachedPalette = null;
+  lastPipModeIdx = -1;
+  lastDocState = null;
+}
+
+function getThemePalette(force = false) {
+  if (force || !cachedPalette || lastPipModeIdx !== pomo.modeIdx) {
+    cachedPalette = readThemePalette();
+    lastPipModeIdx = pomo.modeIdx;
+  }
+  return cachedPalette;
+}
 
 function getSnapshot() {
   return buildPipSnapshot({
@@ -201,9 +218,9 @@ function renderPipBtn() {
   btn.innerHTML = `<i class="bi bi-${open ? 'pip-fill' : 'pip'} ic" aria-hidden="true"></i>`;
 }
 
-function applyDocPipTheme() {
+function applyDocPipTheme(force = false) {
   if (!pipWin || pipWin.closed) return;
-  const pal = readThemePalette();
+  const pal = getThemePalette(force);
   const root = pipWin.document.documentElement;
   root.style.setProperty('--bg', pal.bg);
   root.style.setProperty('--card', pal.card);
@@ -222,27 +239,46 @@ function renderDocPip() {
   const snap = getSnapshot();
   const shell = doc.getElementById('pipShell');
   if (!shell) return;
-  shell.classList.toggle('running', snap.running);
-  shell.classList.toggle('paused', snap.paused);
-  doc.title = `${snap.timeText} - ${snap.modeLabel}`;
-  doc.getElementById('pipModeLabel').textContent = snap.modeLabel;
-  doc.getElementById('pipCycle').textContent = snap.cycleText;
-  doc.getElementById('pipClock').textContent = snap.timeText;
-  doc.getElementById('pipProgressBar').style.width = `${Math.round(snap.progress * 1000) / 10}%`;
-  const taskEl = doc.getElementById('pipTask');
-  taskEl.innerHTML = snap.taskName ? `<b>${esc(snap.taskName)}</b> (${esc(snap.taskProgress)})` : esc(snap.noTaskLabel);
-  const startBtn = doc.getElementById('pipStartBtn');
-  startBtn.innerHTML = `${snap.running ? ICON_PAUSE : ICON_PLAY}<span>${esc(snap.startLabel)}</span>`;
-  const resetBtn = doc.getElementById('pipResetBtn');
-  resetBtn.title = snap.resetLabel;
-  resetBtn.setAttribute('aria-label', snap.resetLabel);
+  const prev = lastDocState || {};
+  if (prev.running !== snap.running) shell.classList.toggle('running', snap.running);
+  if (prev.paused !== snap.paused) shell.classList.toggle('paused', snap.paused);
+  const title = `${snap.timeText} - ${snap.modeLabel}`;
+  if (prev.title !== title) doc.title = title;
+  if (prev.modeLabel !== snap.modeLabel) doc.getElementById('pipModeLabel').textContent = snap.modeLabel;
+  if (prev.cycleText !== snap.cycleText) doc.getElementById('pipCycle').textContent = snap.cycleText;
+  if (prev.timeText !== snap.timeText) doc.getElementById('pipClock').textContent = snap.timeText;
+  const width = `${Math.round(snap.progress * 1000) / 10}%`;
+  if (prev.width !== width) doc.getElementById('pipProgressBar').style.width = width;
+  const taskHtml = snap.taskName ? `<b>${esc(snap.taskName)}</b> (${esc(snap.taskProgress)})` : esc(snap.noTaskLabel);
+  if (prev.taskHtml !== taskHtml) doc.getElementById('pipTask').innerHTML = taskHtml;
+  const startKey = `${snap.running ? 1 : 0}:${snap.startLabel}`;
+  if (prev.startKey !== startKey) {
+    doc.getElementById('pipStartBtn').innerHTML = `${snap.running ? ICON_PAUSE : ICON_PLAY}<span>${esc(snap.startLabel)}</span>`;
+  }
+  if (prev.resetLabel !== snap.resetLabel) {
+    const resetBtn = doc.getElementById('pipResetBtn');
+    resetBtn.title = snap.resetLabel;
+    resetBtn.setAttribute('aria-label', snap.resetLabel);
+  }
+  lastDocState = {
+    running: snap.running,
+    paused: snap.paused,
+    title,
+    modeLabel: snap.modeLabel,
+    cycleText: snap.cycleText,
+    timeText: snap.timeText,
+    width,
+    taskHtml,
+    startKey,
+    resetLabel: snap.resetLabel,
+  };
 }
 
-function drawCanvasFrame() {
+function drawCanvasFrame(forceTheme = false) {
   if (!canvasEl) return;
   const ctx = canvasEl.getContext('2d');
   if (!ctx) return;
-  const pal = readThemePalette();
+  const pal = getThemePalette(forceTheme);
   const snap = getSnapshot();
   const w = CANVAS_W;
   const h = CANVAS_H;
@@ -307,14 +343,14 @@ function drawCanvasFrame() {
   videoTrack?.requestFrame?.();
 }
 
-export function syncPip() {
+export function syncPip(forceTheme = false) {
   if (mode === 'document') {
     if (!pipWin || pipWin.closed) return cleanupPip();
-    applyDocPipTheme();
+    if (forceTheme || !cachedPalette || lastPipModeIdx !== pomo.modeIdx) applyDocPipTheme(forceTheme);
     renderDocPip();
   } else if (mode === 'canvas') {
     if (!videoEl || document.pictureInPictureElement !== videoEl) return;
-    drawCanvasFrame();
+    drawCanvasFrame(forceTheme);
   }
 }
 
@@ -338,6 +374,7 @@ export function cleanupPip() {
   canvasEl = null;
   mode = 'none';
   opening = false;
+  resetPipRenderCache();
   renderPipBtn();
 }
 
@@ -389,7 +426,8 @@ function openDocumentPip() {
         }
       });
       win.addEventListener('pagehide', cleanupPip, { once: true });
-      applyDocPipTheme();
+      resetPipRenderCache();
+      applyDocPipTheme(true);
       renderDocPip();
       renderPipBtn();
     })
@@ -454,12 +492,12 @@ export function initPip() {
   const btn = $('#pipBtn');
   if (btn) btn.onclick = togglePip;
   renderPipBtn();
-  on('pomo:changed', syncPip);
-  on('tasks:changed', syncPip);
-  on('theme:changed', syncPip);
+  on('pomo:changed', () => syncPip(false));
+  on('tasks:changed', () => syncPip(false));
+  on('theme:changed', () => syncPip(true));
   on('lang:changed', () => {
     renderPipBtn();
-    syncPip();
+    syncPip(false);
   });
   window.addEventListener('pagehide', closePip);
 }

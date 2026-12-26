@@ -39,6 +39,7 @@
   aspect-ratio: 1;
   margin: 26px auto 22px;
   container-type: inline-size;
+  isolation: isolate;
   border-radius: 50%;
   cursor: pointer;
   user-select: none;
@@ -78,7 +79,6 @@
   transition:
     stroke-dashoffset 1s linear,
     stroke 0.3s;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--mode) 45%, transparent));
 }
 .ring-wrap:hover .ring-bar {
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--mode) 40%, transparent));

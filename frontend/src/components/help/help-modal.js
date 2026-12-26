@@ -174,7 +174,8 @@ export function initHelp() {
     startOnboarding(true);
   };
 
-  on('lang:changed', renderAllHelp);
-  renderAllHelp();
+  on('lang:changed', () => {
+    if (!$('#helpModal')?.hidden) renderAllHelp();
+  });
   showHelpTab('guide');
 }

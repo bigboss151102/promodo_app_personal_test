@@ -242,6 +242,7 @@ function renderRecentSessions(data) {
 let currentData = null;
 
 export function renderReport() {
+  if ($('#reportModal')?.hidden) return;
   const data = buildReportData({
     sessions: allSessions(),
     tasks: allTasks(),

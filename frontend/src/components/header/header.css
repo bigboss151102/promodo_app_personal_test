@@ -62,12 +62,15 @@ header {
   background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
+  contain: layout style;
+  isolation: isolate;
 }
 .aclock {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
   overflow: visible;
+  contain: layout style;
 }
 .aclock .face {
   fill: var(--soft);

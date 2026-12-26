@@ -23,6 +23,7 @@ export function checkReminders() {
   const now = new Date();
   const events = allEvents();
   const liveKeys = new Set();
+  let dirty = false;
 
   events.forEach(e => {
     if (isDeadline(e) && e.done) return;
@@ -36,6 +37,7 @@ export function checkReminders() {
       const win = reminderWindowMs(e, offsetMin, now);
       if (!win) return;
       reminded[key] = 1;
+      dirty = true;
       const body = formatRemindBody(e, win.diffMs);
       ring(1);
       toast(`${e.name} - ${body}`, 'bell');
@@ -44,7 +46,10 @@ export function checkReminders() {
   });
 
   Object.keys(reminded).forEach(k => {
-    if (!liveKeys.has(k)) delete reminded[k];
+    if (!liveKeys.has(k)) {
+      delete reminded[k];
+      dirty = true;
+    }
   });
-  store.set('reminded', reminded);
+  if (dirty) store.set('reminded', reminded);
 }

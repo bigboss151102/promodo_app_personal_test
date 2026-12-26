@@ -32,6 +32,8 @@ const BG_PRESETS = [
 ];
 const bgUrl = (p, w) => `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=${w}&q=${w > 800 ? 80 : 60}`;
 const ICON_NONE = '<i class="bi bi-slash-circle ic" aria-hidden="true"></i>';
+let bgGridDirty = true;
+
 export function applyBg() {
   const p = BG_PRESETS.find(x => x.key === settings.wallpaper);
   const w = Math.min(2560, Math.ceil((screen.width * (devicePixelRatio || 1)) / 640) * 640); // image just sharp enough for the screen
@@ -47,7 +49,12 @@ export function applyBgVars() {
   st.setProperty('--bg-dim', settings.bgDim / 100);
   st.setProperty('--glass', 100 - settings.panelClear + '%');
 }
-function renderBgGrid() {
+function renderBgGrid(force = false) {
+  if (!force && $('#setModal')?.hidden) {
+    bgGridDirty = true;
+    return;
+  }
+  bgGridDirty = false;
   const mine = store.get('bgImage', null),
     opt = (key, label, style, inner = '') =>
       `<button class="bg-opt ${settings.wallpaper === key ? 'on' : ''}" data-bg="${key}" title="${esc(label)}"><span class="bv" style="${style}">${inner}</span>${esc(label)}</button>`;
@@ -114,5 +121,8 @@ export function initWallpaper() {
   on('settings:input', key => {
     if (key === 'bgDim' || key === 'panelClear') applyBgVars();
   });
-  on('lang:changed', renderBgGrid);
+  on('settings:filled', () => {
+    if (bgGridDirty) renderBgGrid(true);
+  });
+  on('lang:changed', () => renderBgGrid());
 }

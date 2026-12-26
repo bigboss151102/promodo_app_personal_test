@@ -3,7 +3,7 @@ import html from './countdown.html?raw';
 import { $, esc, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { settings } from '../../data/settings.repo.js';
-import { allEvents, activeEventId, setActiveEvent, isFixedEvent } from '../../data/events.repo.js';
+import { allEvents, findEvent, activeEventId, setActiveEvent, isFixedEvent } from '../../data/events.repo.js';
 import { allTasks } from '../../data/tasks.repo.js';
 import { allSessions } from '../../data/sessions.repo.js';
 import { pad } from '../../lib/date.js';
@@ -17,7 +17,7 @@ import {
   sortDeadlines,
   filterEvents,
   countByTabs,
-  getEventFocusStats,
+  buildFocusStatsIndex,
   extractSafeUrl,
 } from '../../lib/deadline.js';
 import { sameId } from '../../lib/id.js';
@@ -29,6 +29,22 @@ import { openAdd, openEdit } from './add-event-modal.js';
 let activeFilter = 'todo';
 let searchQuery = '';
 let lastHeroSig = '';
+let focusStatsIndex = null;
+let countdownDirty = true;
+let searchDebounce = 0;
+
+const EMPTY_STATS = { sessionsCount: 0, totalMinutes: 0, linkedTasksCount: 0 };
+
+const isCountHidden = () => !!$('#panel-count')?.hidden;
+
+function getFocusStatsIndex() {
+  if (!focusStatsIndex) focusStatsIndex = buildFocusStatsIndex(allTasks(), allSessions());
+  return focusStatsIndex;
+}
+
+function getFocusStatsFor(eventId) {
+  return getFocusStatsIndex().get(String(eventId)) || EMPTY_STATS;
+}
 
 const FILTER_TABS = [
   ['todo', 'dlFilterTodo'],
@@ -44,11 +60,14 @@ function currentFilteredList() {
 
 // Event shown in Hero: selected event if still exists, else top of filtered list, else top of sorted all
 function heroEvent() {
-  const all = sortDeadlines(allEvents());
-  const selected = all.find(e => sameId(e.id, activeEventId()));
-  if (selected) return selected;
+  const activeId = activeEventId();
+  if (activeId != null) {
+    const selected = findEvent(activeId);
+    if (selected) return selected;
+  }
   const filtered = currentFilteredList();
-  return filtered[0] || all[0];
+  if (filtered.length) return filtered[0];
+  return sortDeadlines(allEvents())[0];
 }
 
 function buildCountdownUnits(e, now) {
@@ -67,11 +86,13 @@ function buildCountdownUnits(e, now) {
 export function renderHero(forceFull = false) {
   const h = $('#hero');
   if (!h) return;
+  if (!forceFull && (document.hidden || isCountHidden())) return;
   const e = heroEvent();
   const now = new Date();
 
   if (!e) {
-    lastHeroSig = '';
+    if (!forceFull && lastHeroSig === '__empty__' && h.firstElementChild) return;
+    lastHeroSig = '__empty__';
     h.className = 'card hero';
     h.innerHTML = `<div class="hero-emoji"><i class="bi bi-calendar-heart" aria-hidden="true"></i></div><div class="hero-title">${t('noEvTitle')}</div><div class="hero-date">${t('noEvSub')}</div>`;
     return;
@@ -80,26 +101,29 @@ export function renderHero(forceFull = false) {
   const dl = isDeadline(e);
   const urgency = getUrgency(e, now);
   const units = buildCountdownUnits(e, now);
-  const stats = dl ? getEventFocusStats(e.id, allTasks(), allSessions()) : null;
+  const statusText = units ? '' : status(e, now)[0];
+  const stats = dl ? getFocusStatsFor(e.id) : null;
   const progress = dl ? getTimeProgress(e, now) : null;
   const sig = [
     e.id,
     e.updatedAt || '',
     e.done ? 1 : 0,
     urgency,
-    units ? 'u' : 'b',
+    units ? 'u' : `b:${statusText}`,
     stats ? `${stats.sessionsCount}:${stats.totalMinutes}` : '',
     progress ?? '',
     settings.lang,
     settings.showLunar ? 1 : 0,
   ].join('|');
 
-  // Fast 1s tick path: only update unit numbers so clicks on Hero action buttons are never interrupted
-  if (!forceFull && sig === lastHeroSig && units) {
+  // Fast 1s tick path: update only changed unit numbers (or skip completely when no live countdown units)
+  if (!forceFull && sig === lastHeroSig) {
+    if (!units) return;
     const bEls = h.querySelectorAll('.unit b');
     if (bEls.length === 4) {
       units.forEach(([v], i) => {
-        bEls[i].textContent = i ? pad(v) : String(v);
+        const nextTxt = i ? pad(v) : String(v);
+        if (bEls[i].textContent !== nextTxt) bEls[i].textContent = nextTxt;
       });
       return;
     }
@@ -131,7 +155,7 @@ export function renderHero(forceFull = false) {
       ${
         units
           ? `<div class="units">${units.map(([v, k], i) => `<div class="unit"><b>${i ? pad(v) : v}</b><small>${t(k)}</small></div>`).join('')}</div>`
-          : `<div class="hero-status-wrap"><span class="badge">${status(e, now)[0]}</span></div>`
+          : `<div class="hero-status-wrap"><span class="badge">${statusText}</span></div>`
       }
       ${
         progress != null
@@ -173,13 +197,16 @@ function renderFilters() {
   }).join('');
 }
 
-export function renderList() {
+export function renderList(force = false) {
+  if (!force && isCountHidden()) {
+    countdownDirty = true;
+    return;
+  }
   renderFilters();
   const list = currentFilteredList();
   const cur = heroEvent();
   const now = new Date();
-  const tasks = allTasks();
-  const sessions = allSessions();
+  const statsIndex = getFocusStatsIndex();
 
   $('#list').innerHTML = list.length
     ? list
@@ -187,7 +214,7 @@ export function renderList() {
           const dl = isDeadline(e);
           const prio = getPriority(e);
           const [st, cls] = status(e, now);
-          const stats = dl ? getEventFocusStats(e.id, tasks, sessions) : null;
+          const stats = dl ? statsIndex.get(String(e.id)) || null : null;
           const itemCls = [
             'item',
             cur && sameId(e.id, cur.id) && 'active',
@@ -227,10 +254,14 @@ export function renderList() {
     : `<div class="empty">${t(allEvents().length ? 'dlEmptyFilter' : 'emptyList')}</div>`;
 }
 
-const render = () => {
-  // If user has no active deadlines yet (fresh install with only 3 holidays), stay on todo or let them switch smoothly
+const render = (force = false) => {
+  if (!force && isCountHidden()) {
+    countdownDirty = true;
+    return;
+  }
+  countdownDirty = false;
   renderHero(true);
-  renderList();
+  renderList(true);
 };
 
 export const mountCountdown = () => mount('countdown', html);
@@ -260,7 +291,8 @@ export function initCountdown() {
 
   $('#dlSearch').oninput = ev => {
     searchQuery = ev.target.value;
-    renderList();
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => renderList(), 120);
   };
 
   $('#dlExportAll').onclick = () => {
@@ -304,7 +336,18 @@ export function initCountdown() {
     }
     render();
   });
-  on('tasks:changed', render);
-  on('sessions:changed', render);
-  on('lang:changed', render);
+  on('tasks:changed', () => {
+    focusStatsIndex = null;
+    render();
+  });
+  on('sessions:changed', () => {
+    focusStatsIndex = null;
+    render();
+  });
+  on('lang:changed', () => render());
+  on('tab:changed', tab => {
+    if (tab !== 'count') return;
+    if (countdownDirty) render(true);
+    else renderHero();
+  });
 }
