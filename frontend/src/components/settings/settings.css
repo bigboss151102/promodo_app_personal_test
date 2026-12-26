@@ -200,6 +200,57 @@
 .set-body > [data-spanel] > .set-grid:first-child {
   margin-top: 0;
 }
+.timer-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.timer-preset {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  padding: 9px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  color: var(--text);
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.12s;
+}
+.timer-preset:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--soft);
+}
+.timer-preset:active {
+  transform: scale(0.98);
+}
+.timer-preset.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.timer-preset strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.timer-preset span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.timer-preset.on strong {
+  color: var(--accent);
+}
 .set-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -350,6 +401,9 @@ kbd {
   }
   .set-grid {
     gap: 14px 12px;
+  }
+  .timer-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .set-cols {
     grid-template-columns: 1fr;

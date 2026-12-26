@@ -12,7 +12,7 @@ import { checkReminders } from './services/reminders.js';
 import { initPwa } from './services/pwa.js';
 import { mountHeader, initHeader, renderToday, tickClock } from './components/header/header.js';
 import { mountTabs, initTabs, showTab } from './components/tabs/tabs.js';
-import { mountPomodoro, initTimer, setMode } from './components/pomodoro/timer.js';
+import { mountPomodoro, initTimer, restoreTimerOnStart } from './components/pomodoro/timer.js';
 import { initPomoState } from './components/pomodoro/state.js';
 import { mountTasks, initTasks, renderDeadlineStrip } from './components/pomodoro/tasks.js';
 import { mountMusic, initMusic } from './components/pomodoro/music.js';
@@ -83,7 +83,7 @@ async function start() {
   // 4. First render
   applyTheme();
   applyBg();
-  setMode(0);
+  restoreTimerOnStart();
   applyLang();
   showTab(settings.defaultTab === 'last' ? store.get('tab', 'pomo') : settings.defaultTab);
   showSetTab('timer');

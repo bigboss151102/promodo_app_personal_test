@@ -1,5 +1,24 @@
 <!-- Settings → Timer -->
 <div data-spanel="timer">
+  <div class="tp-sub" data-i18n="timerPresetsSub"></div>
+  <div class="timer-presets" id="timerPresets" role="group">
+    <button type="button" class="timer-preset" data-tpreset="classic">
+      <strong data-i18n="tpClassic"></strong>
+      <span>25 / 5 / 15 · ×4</span>
+    </button>
+    <button type="button" class="timer-preset" data-tpreset="deep">
+      <strong data-i18n="tpDeep"></strong>
+      <span>50 / 10 / 20 · ×4</span>
+    </button>
+    <button type="button" class="timer-preset" data-tpreset="ultradian">
+      <strong data-i18n="tpUltradian"></strong>
+      <span>90 / 20 / 30 · ×2</span>
+    </button>
+    <button type="button" class="timer-preset" data-tpreset="sprint">
+      <strong data-i18n="tpSprint"></strong>
+      <span>15 / 3 / 10 · ×4</span>
+    </button>
+  </div>
   <div class="set-grid">
     <div><label for="setM0" data-i18n="mode0"></label><div class="unit-input"><input type="number" id="setM0" data-min="0" min="1" max="180"><span data-i18n="unitMin"></span></div></div>
     <div><label for="setM1" data-i18n="mode1"></label><div class="unit-input"><input type="number" id="setM1" data-min="1" min="1" max="180"><span data-i18n="unitMin"></span></div></div>

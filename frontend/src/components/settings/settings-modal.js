@@ -10,14 +10,25 @@ import { $, $$, mount } from '../../core/dom.js';
 import { emit } from '../../core/bus.js';
 import { settings, saveSettings, DEFAULT_SETTINGS } from '../../data/settings.repo.js';
 import { clampInt } from '../../lib/number.js';
+import { TIMER_PRESETS, findMatchingPreset } from '../../lib/timer-persist.js';
 import { applyLang } from '../../i18n/i18n.js';
 import { ring } from '../../services/audio.js';
 import { openHelp } from '../help/help-modal.js';
 import { startOnboarding } from '../onboarding/onboarding.js';
 
+function syncTimerPresetUI() {
+  const active = findMatchingPreset(settings.minutes, settings.longInterval);
+  $$('#timerPresets [data-tpreset]').forEach(b => {
+    const on = b.dataset.tpreset === active;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
 export function fillSettings() {
   [0, 1, 2].forEach(i => ($('#setM' + i).value = settings.minutes[i]));
   $('#setInterval').value = settings.longInterval;
+  syncTimerPresetUI();
   $$('#setModal [data-set]').forEach(el => {
     const v = settings[el.dataset.set];
     if (el.type === 'checkbox') el.checked = !!v;
@@ -83,10 +94,12 @@ export function initSettings() {
         v = clampInt(el.value, 1, 180, DEFAULT_SETTINGS.minutes[i]);
       settings.minutes[i] = v;
       el.value = v;
+      syncTimerPresetUI();
       emit('settings:changed', 'minutes', i);
     } else if (el.id === 'setInterval') {
       settings.longInterval = clampInt(el.value, 1, 12, DEFAULT_SETTINGS.longInterval);
       el.value = settings.longInterval;
+      syncTimerPresetUI();
       emit('settings:changed', 'longInterval');
     } else if (el.dataset.set) {
       settings[el.dataset.set] = el.type === 'checkbox' ? el.checked : el.dataset.num != null ? +el.value : el.value;
@@ -95,6 +108,20 @@ export function initSettings() {
       // already applied while dragging (input), just save
     } else return;
     saveSettings();
+  });
+  // Timer quick presets (Classic / Deep Work / Ultradian / Sprint)
+  $('#timerPresets')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-tpreset]');
+    if (!b) return;
+    const preset = TIMER_PRESETS.find(p => p.id === b.dataset.tpreset);
+    if (!preset) return;
+    settings.minutes = preset.minutes.slice();
+    settings.longInterval = preset.longInterval;
+    saveSettings();
+    [0, 1, 2].forEach(i => ($('#setM' + i).value = settings.minutes[i]));
+    $('#setInterval').value = settings.longInterval;
+    syncTimerPresetUI();
+    emit('settings:changed', 'preset');
   });
   // Option buttons (theme, language, alarm sound)
   $('#setModal').addEventListener('click', e => {
