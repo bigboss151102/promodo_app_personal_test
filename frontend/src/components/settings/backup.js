@@ -12,6 +12,7 @@ import { applyBg } from './wallpaper.js';
 import { pomo } from '../pomodoro/state.js';
 import { setMode, resetCounter } from '../pomodoro/timer.js';
 import { setMusicVolume } from '../pomodoro/music.js';
+import { stopAmbientAudio } from '../../services/ambient.js';
 
 // localStorage keys included in the backup file (keep them unchanged so old backups can still be restored)
 const BACKUP_KEYS = [
@@ -88,6 +89,7 @@ export function initBackup() {
     applyLang();
     fillSettings();
     setMusicVolume();
+    stopAmbientAudio();
     toast(t('resetSettingsDone'), true);
   };
 }

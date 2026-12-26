@@ -16,6 +16,7 @@ import { mountPomodoro, initTimer, restoreTimerOnStart, renderDailyGoalPill } fr
 import { initPomoState } from './components/pomodoro/state.js';
 import { mountTasks, initTasks, renderDeadlineStrip } from './components/pomodoro/tasks.js';
 import { mountMusic, initMusic } from './components/pomodoro/music.js';
+import { initAmbient } from './components/pomodoro/ambient-ui.js';
 import { initTheater } from './components/pomodoro/theater.js';
 import { initPip } from './components/pomodoro/pip.js';
 import { mountCountdown, initCountdown, renderHero, renderList } from './components/countdown/countdown.js';
@@ -59,6 +60,7 @@ async function start() {
   initTabs();
   initTheater();
   initMusic();
+  initAmbient();
   initTasks();
   initTimer();
   initPip();

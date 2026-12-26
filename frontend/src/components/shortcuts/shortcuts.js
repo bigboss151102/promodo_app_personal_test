@@ -5,6 +5,7 @@ import { toggleTimer, resetTimer, pickMode, isResetMenuOpen, closeResetMenu } fr
 import { isTheater, setTheater } from '../pomodoro/theater.js';
 import { togglePip } from '../pomodoro/pip.js';
 import { isYTPopOpen, closeYTPop } from '../pomodoro/music.js';
+import { isAmbientOpen, closeAmbient } from '../pomodoro/ambient-ui.js';
 import { isNotifyOpen, closeNotify } from '../header/header.js';
 import { openSettings } from '../settings/settings-modal.js';
 import { openHelp } from '../help/help-modal.js';
@@ -16,6 +17,7 @@ function onKey(e) {
   if (isOnboardingOpen()) return handleOnboardingKey(e);
   if (e.key === 'Escape' && isDragging()) return cancelDrag();
   if (e.key === 'Escape' && isResetMenuOpen()) return closeResetMenu(true);
+  if (e.key === 'Escape' && isAmbientOpen()) return closeAmbient();
   if (e.key === 'Escape' && isYTPopOpen()) return closeYTPop();
   if (e.key === 'Escape' && isNotifyOpen()) return closeNotify();
   const popup = $$('.modal').find(m => !m.hidden); // Settings / Add event / Add task / Report / Help

@@ -104,7 +104,8 @@ body.has-bg .pomo .btn-primary {
     inset 0 0 0 1px color-mix(in srgb, var(--mode) 45%, rgba(255, 255, 255, 0.15)),
     0 8px 24px color-mix(in srgb, var(--mode) 16%, transparent);
 }
-body.has-bg .reset-menu {
+body.has-bg .reset-menu,
+body.has-bg .amb-pop {
   background: color-mix(in srgb, var(--card-o) 92%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   backdrop-filter: blur(16px) saturate(1.5);

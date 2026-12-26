@@ -2,6 +2,7 @@
    `settings` is a single object shared across the app: read settings.xxx directly, and call saveSettings() after changing it. */
 import { source, persist } from './source.js';
 import { store } from '../core/storage.js';
+import { DEFAULT_AMBIENT, normalizeAmbientConfig } from '../services/ambient.js';
 
 export const DEFAULT_SETTINGS = {
   lang: 'vi',
@@ -28,6 +29,7 @@ export const DEFAULT_SETTINGS = {
   bellVol: 70,
   tick: false,
   tickVol: 30,
+  ambient: structuredClone(DEFAULT_AMBIENT),
   notify: false,
   warnBefore: 0, // minutes; 0 = off
   eventRemind: 0, // minutes; 0 = off
@@ -65,6 +67,7 @@ export async function loadSettings() {
     ...stored,
     custom: { ...DEFAULT_SETTINGS.custom, ...stored.custom },
     pomoColors: { ...DEFAULT_SETTINGS.pomoColors, ...stored.pomoColors },
+    ambient: normalizeAmbientConfig(stored.ambient),
   });
 }
 export const saveSettings = () => persist('settings', settings);
