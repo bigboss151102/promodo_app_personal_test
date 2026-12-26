@@ -29,7 +29,7 @@ const DOC_PIP_STYLE = `
     height: 100%;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
   }
@@ -39,9 +39,7 @@ const DOC_PIP_STYLE = `
     flex-direction: column;
     justify-content: space-between;
     padding: 14px 16px 14px;
-    background:
-      radial-gradient(220px 140px at 100% 0%, color-mix(in srgb, var(--mode) 16%, transparent), transparent 72%),
-      var(--card);
+    background: var(--card);
   }
   .pip-head {
     display: flex;
@@ -83,8 +81,8 @@ const DOC_PIP_STYLE = `
   .pip-clock {
     font-size: 46px;
     line-height: 1.05;
-    font-weight: 800;
-    letter-spacing: -1.5px;
+    font-weight: 700;
+    letter-spacing: -2px;
     font-variant-numeric: tabular-nums;
     color: var(--mode);
     transition: opacity 0.2s;
@@ -120,9 +118,9 @@ const DOC_PIP_STYLE = `
   }
   .pip-btn {
     border: 1px solid var(--line);
-    border-radius: 11px;
+    border-radius: 10px;
     padding: 8px 12px;
-    font: 700 12.5px/1 inherit;
+    font: 600 12.5px/1 inherit;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -132,12 +130,12 @@ const DOC_PIP_STYLE = `
     color: var(--text);
     transition: opacity 0.15s, transform 0.12s;
   }
-  .pip-btn:hover { opacity: 0.92; }
+  .pip-btn:hover { opacity: 0.9; }
   .pip-btn:active { transform: scale(0.97); }
   .pip-btn-primary {
     border-color: transparent;
     background: var(--mode);
-    color: var(--on-accent);
+    color: var(--on-mode);
   }
 `;
 
@@ -192,15 +190,17 @@ function readThemePalette() {
   const panelCs = panelEl ? getComputedStyle(panelEl) : rootCs;
   const get = (cs, name, fallback) => cs.getPropertyValue(name).trim() || fallback;
   const isGlass = document.body.classList.contains('has-bg');
+  const onAccent = get(panelCs, '--on-accent', get(rootCs, '--on-accent', '#ffffff'));
   return {
-    bg: isGlass ? '#0f1115' : get(rootCs, '--bg', '#fbf7f2'),
-    card: isGlass ? '#15171c' : get(rootCs, '--card-o', get(rootCs, '--card', '#ffffff')),
-    soft: isGlass ? '#272a32' : get(rootCs, '--soft-o', get(rootCs, '--soft', '#f5efe7')),
-    line: isGlass ? 'rgba(255,255,255,0.14)' : get(rootCs, '--line', '#ece4d9'),
-    text: isGlass ? '#f4f2ef' : get(rootCs, '--text', '#2a2420'),
-    muted: isGlass ? 'rgba(244,242,239,0.68)' : get(rootCs, '--muted', '#8b8178'),
-    mode: get(panelCs, '--mode', get(rootCs, '--accent', '#e0604e')),
-    onAccent: get(rootCs, '--on-accent', '#ffffff'),
+    bg: isGlass ? '#0b0b0d' : get(rootCs, '--bg', '#f5f5f7'),
+    card: isGlass ? '#1c1c1e' : get(rootCs, '--card-o', get(rootCs, '--card', '#ffffff')),
+    soft: isGlass ? '#2c2c2e' : get(rootCs, '--soft-o', get(rootCs, '--soft', '#ededf0')),
+    line: isGlass ? 'rgba(255,255,255,0.14)' : get(rootCs, '--line', 'rgba(0,0,0,0.08)'),
+    text: isGlass ? '#f5f5f7' : get(rootCs, '--text', '#1d1d1f'),
+    muted: isGlass ? '#98989d' : get(rootCs, '--muted', '#6e6e73'),
+    mode: get(panelCs, '--mode', get(rootCs, '--accent', '#1d1d1f')),
+    onAccent,
+    onMode: pomo.modeIdx === 0 ? onAccent : '#ffffff',
     colorScheme: isGlass || document.documentElement.dataset.base === 'dark' ? 'dark' : 'light',
   };
 }
@@ -230,6 +230,7 @@ function applyDocPipTheme(force = false) {
   root.style.setProperty('--muted', pal.muted);
   root.style.setProperty('--mode', pal.mode);
   root.style.setProperty('--on-accent', pal.onAccent);
+  root.style.setProperty('--on-mode', pal.onMode);
   root.style.colorScheme = pal.colorScheme;
 }
 
@@ -286,18 +287,8 @@ function drawCanvasFrame(forceTheme = false) {
   ctx.fillStyle = pal.card;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle top accent glow (works safely with hex, rgb, or hsl CSS colors)
-  ctx.save();
-  ctx.globalAlpha = 0.12;
-  const grad = ctx.createRadialGradient(w * 0.85, 0, 10, w * 0.85, 0, w * 0.72);
-  grad.addColorStop(0, pal.mode);
-  grad.addColorStop(1, 'transparent');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-  ctx.restore();
-
   // Top bar: mode pill & cycle count
-  ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.fillStyle = pal.mode;
@@ -311,7 +302,7 @@ function drawCanvasFrame(forceTheme = false) {
   ctx.textAlign = 'center';
   ctx.fillStyle = pal.mode;
   ctx.globalAlpha = snap.paused ? 0.75 : 1;
-  ctx.font = '800 132px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.font = '700 132px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif';
   ctx.fillText(snap.timeText, w / 2, h * 0.49);
   ctx.globalAlpha = 1;
 
@@ -334,7 +325,7 @@ function drawCanvasFrame(forceTheme = false) {
   }
 
   // Task line
-  ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif';
   ctx.fillStyle = snap.taskName ? pal.text : pal.muted;
   const rawTask = snap.taskName ? `${snap.taskName} (${snap.taskProgress})` : snap.noTaskLabel;
   const taskLine = rawTask.length > 38 ? `${rawTask.slice(0, 37)}…` : rawTask;

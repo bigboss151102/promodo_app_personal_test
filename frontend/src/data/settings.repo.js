@@ -7,7 +7,7 @@ import { DEFAULT_AMBIENT, normalizeAmbientConfig } from '../services/ambient.js'
 export const DEFAULT_SETTINGS = {
   lang: 'vi',
   theme: 'light',
-  custom: { bg: '#eef7f2', accent: '#2e9d6a' },
+  custom: { bg: '#f5f5f7', accent: '#0071e3' },
   pomoColors: { focus: '', short: '', long: '' }, // '' = follow theme / mode default
   minutes: [25, 5, 15],
   longInterval: 4, // long break after this many Focus sessions

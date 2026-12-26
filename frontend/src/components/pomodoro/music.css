@@ -35,7 +35,7 @@
   font-weight: 600;
   cursor: pointer;
   padding: 6px 8px;
-  border-radius: 9px;
+  border-radius: 7px;
 }
 .link-btn:hover {
   color: var(--mode);
@@ -72,11 +72,11 @@ form.yt-link.is-pop {
   z-index: 30;
   width: min(400px, 100%);
   margin: 0;
-  padding: 8px;
-  border-radius: 14px;
+  padding: 6px;
+  border-radius: var(--radius);
   background: var(--card-o);
   border: 1px solid var(--line);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 6px;
   animation: pmIn 0.14s ease-out;
@@ -107,7 +107,7 @@ form.yt-link.is-pop input {
   align-items: center;
   gap: 7px;
   padding: 0 13px;
-  border-radius: 12px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -124,7 +124,7 @@ form.yt-link input {
 .player {
   aspect-ratio: 16/9;
   background: var(--soft);
-  border-radius: 15px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--line);
 }
@@ -164,10 +164,10 @@ form.yt-link input {
   z-index: 34;
   width: min(350px, 100%);
   padding: 14px 16px 12px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--card-o);
   border: 1px solid var(--line);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
   animation: pmIn 0.14s ease-out;
 }
 .amb-head {

@@ -11,27 +11,33 @@
 }
 .modes {
   display: inline-flex;
-  gap: 4px;
-  padding: 5px;
+  gap: 2px;
+  padding: 3px;
   background: var(--soft);
-  border-radius: 14px;
+  border-radius: 10px;
   flex-wrap: wrap;
   justify-content: center;
 }
 .mode {
-  padding: 9px 16px;
-  border-radius: 10px;
+  padding: 7px 14px;
+  border-radius: 7px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
   user-select: none;
-  transition: 0.2s;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .mode[aria-pressed='true'] {
   background: var(--card);
   color: var(--mode);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+html[data-base='dark'] .mode[aria-pressed='true'] {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 .ring-wrap {
   position: relative;
@@ -63,11 +69,11 @@
 }
 .ring-track {
   stroke: var(--soft);
-  stroke-width: 6;
+  stroke-width: 4;
 }
 .ring-bar {
   stroke: var(--mode);
-  stroke-width: 8;
+  stroke-width: 5.5;
   stroke-linecap: round;
   stroke-dasharray: 829.38;
   transition:
@@ -100,8 +106,8 @@
 }
 .clock {
   font-size: clamp(46px, 24.5cqi, 72px);
-  font-weight: 800;
-  letter-spacing: -1.5px;
+  font-weight: 700;
+  letter-spacing: -2px;
   font-variant-numeric: tabular-nums;
   color: var(--mode);
   transition:
@@ -114,12 +120,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(5px, 2.8cqi, 9px);
-  margin-top: clamp(8px, 4.4cqi, 14px);
+  gap: clamp(5px, 2.4cqi, 8px);
+  margin-top: clamp(8px, 4cqi, 12px);
 }
 .pip {
-  width: clamp(3.5px, 1.8cqi, 5.5px);
-  height: clamp(14px, 7.2cqi, 22px);
+  width: clamp(3px, 1.3cqi, 4px);
+  height: clamp(12px, 6cqi, 18px);
   border-radius: 999px;
   transition:
     box-shadow 0.3s,
@@ -136,29 +142,46 @@
 }
 .row {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   justify-content: center;
   flex-wrap: wrap;
 }
 .pomo .btn-primary {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--mode) 80%, white), var(--mode));
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--mode) 32%, transparent);
+  background: var(--mode);
+  color: var(--on-accent);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 4px 12px color-mix(in srgb, var(--mode) 18%, transparent);
+}
+.pomo[data-mode='1'] .btn-primary,
+.pomo[data-mode='2'] .btn-primary {
+  color: #ffffff;
 }
 .pomo-main .row .btn {
-  min-width: 148px;
+  min-width: 152px;
+  height: 44px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1;
 }
 /* Split Reset button: stays a clean single Reset button at 0/N, reveals a subtle menu trigger when cycle > 0 */
 .reset-split {
   position: relative;
   display: inline-flex;
   align-items: stretch;
-  min-width: 148px;
-  border-radius: 13px;
+  min-width: 152px;
+  height: 44px;
+  border-radius: 10px;
   transition: transform 0.15s;
 }
 .pomo-main .row .reset-split .reset-main {
   min-width: 0;
   width: 100%;
+  height: 100%;
   flex: 1 1 auto;
 }
 .reset-split.has-cycle:hover:not(.is-open) {
@@ -167,7 +190,7 @@
 .reset-split.has-cycle .reset-main {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
-  padding-inline: 18px 14px;
+  padding: 0 12px 0 16px;
 }
 .reset-split.has-cycle .reset-main:hover,
 .reset-split.has-cycle .reset-main:active {
@@ -179,9 +202,10 @@
   background: var(--soft);
   color: var(--muted);
   width: 34px;
+  height: 100%;
   flex: 0 0 34px;
   padding: 0;
-  border-radius: 0 13px 13px 0;
+  border-radius: 0 10px 10px 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -206,7 +230,7 @@
   transition: transform 0.18s ease;
 }
 .reset-more:hover {
-  background: var(--line);
+  background: color-mix(in srgb, var(--text) 10%, var(--soft));
   color: var(--text);
 }
 .reset-more[aria-expanded='true'] {
@@ -239,12 +263,12 @@
   z-index: 35;
   width: min(280px, calc(100vw - 32px));
   padding: 6px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--card-o);
   border: 1px solid var(--line);
   box-shadow:
-    0 18px 42px rgba(24, 18, 12, 0.16),
-    0 2px 6px rgba(24, 18, 12, 0.05);
+    0 18px 42px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.05);
   text-align: left;
   transform-origin: top right;
   animation: resetMenuPop 0.15s cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -265,7 +289,7 @@ html[data-base='dark'] .reset-menu {
   background: transparent;
   color: var(--text);
   padding: 9px 10px;
-  border-radius: 11px;
+  border-radius: 7px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -290,7 +314,7 @@ html[data-base='dark'] .reset-menu {
 .reset-menu-ic {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: 7px;
   background: var(--soft);
   color: var(--muted);
   display: grid;
@@ -363,15 +387,17 @@ html[data-base='dark'] .reset-menu {
   .pomo-main .row .btn {
     flex: 1 1 0;
     min-width: 0;
-    padding: 12px 14px;
+    height: 44px;
+    padding: 0 12px;
     white-space: nowrap;
   }
   .pomo-main .row .reset-split {
     flex: 1 1 0;
     min-width: 0;
+    height: 44px;
   }
   .pomo-main .row .reset-split.has-cycle .reset-main {
-    padding: 12px 8px 12px 12px;
+    padding: 0 8px 0 10px;
   }
   .pomo-main .row .reset-split.has-cycle .reset-more {
     width: 32px;
@@ -451,19 +477,19 @@ html[data-base='dark'] .reset-menu {
     color 0.15s;
 }
 .pomo-goal-pill:hover {
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-color: color-mix(in srgb, var(--c-progress) 42%, var(--line));
   color: var(--text);
 }
 .pomo-goal-pill .ic {
-  color: var(--accent);
+  color: var(--c-progress);
 }
 .pomo-goal-pill.is-reached {
-  border-color: color-mix(in srgb, var(--p2) 45%, var(--line));
-  background: color-mix(in srgb, var(--p2) 10%, var(--card));
-  color: var(--p2);
+  border-color: color-mix(in srgb, var(--c-progress) 45%, var(--line));
+  background: color-mix(in srgb, var(--c-progress) 10%, var(--card));
+  color: var(--c-progress);
 }
 .pomo-goal-pill.is-reached .ic {
-  color: var(--p2);
+  color: var(--c-progress);
 }
 .pomo-goal-lbl {
   white-space: nowrap;
@@ -483,11 +509,11 @@ html[data-base='dark'] .reset-menu {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--c-progress);
   transition: width 0.3s ease-out;
 }
 .pomo-goal-pill.is-reached .pomo-goal-track > span {
-  background: var(--p2);
+  background: var(--c-progress);
 }
 .pomo-goal-val {
   color: var(--text);
@@ -495,5 +521,5 @@ html[data-base='dark'] .reset-menu {
   white-space: nowrap;
 }
 .pomo-goal-pill.is-reached .pomo-goal-val {
-  color: var(--p2);
+  color: var(--c-progress);
 }

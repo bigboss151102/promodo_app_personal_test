@@ -258,6 +258,8 @@ export const STRINGS = {
   bg: ['Màu nền', 'Background'],
   pomoColorsSub: ['Màu vòng Pomodoro', 'Pomodoro ring colors'],
   resetDefault: ['Mặc định', 'Reset'],
+  prAppleBlue: ['Apple Blue', 'Apple Blue'],
+  prWarmCream: ['Warm Cream', 'Warm Cream'],
   pr0: ['Bạc hà', 'Mint'],
   pr1: ['Đại dương', 'Ocean'],
   pr2: ['Oải hương', 'Lavender'],

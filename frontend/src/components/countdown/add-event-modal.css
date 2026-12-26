@@ -109,7 +109,7 @@ form.add textarea {
   font: inherit;
   font-size: 13.5px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--input);
   color: var(--text);

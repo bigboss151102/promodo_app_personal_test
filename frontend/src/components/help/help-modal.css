@@ -46,7 +46,7 @@
 }
 .help-guide-card {
   padding: 16px 18px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--soft);
   border: 1px solid var(--line);
 }
@@ -59,7 +59,7 @@
 .help-guide-ic {
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: 10px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -91,7 +91,7 @@
 .help-tour-banner {
   margin-top: 14px;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px dashed color-mix(in srgb, var(--accent) 42%, var(--line));
   background: color-mix(in srgb, var(--accent) 7%, var(--card));
   display: flex;
@@ -162,7 +162,7 @@
 }
 .faq-item {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--soft);
   overflow: hidden;
   transition: border-color 0.15s;
@@ -229,7 +229,7 @@
 }
 .plan-card {
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--soft);
   padding: 20px;
   display: flex;

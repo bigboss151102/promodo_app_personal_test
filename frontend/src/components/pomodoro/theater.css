@@ -35,7 +35,7 @@ body.theater .player-msg {
 }
 
 @media (min-width: 981px) {
-  /* Single balanced 42px top bar: capped & centered on large/ultrawide or short-wide viewports */
+  /* Single balanced 40px top bar: capped & centered on large/ultrawide or short-wide viewports */
   body.theater .app {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -52,13 +52,13 @@ body.theater .player-msg {
     gap: 10px;
   }
   body.theater .brand-emoji {
-    width: 42px;
-    height: 42px;
-    font-size: 20px;
-    border-radius: 13px;
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+    border-radius: 10px;
   }
   body.theater .brand-name {
-    font-size: 19px;
+    font-size: 18px;
   }
   body.theater .tabs {
     grid-column: 2;
@@ -66,13 +66,13 @@ body.theater .player-msg {
     margin-bottom: 0;
     justify-self: center;
     width: min(100%, 620px);
-    padding: 4px;
-    border-radius: 14px;
+    padding: 3px;
+    border-radius: 10px;
   }
   body.theater .tab {
-    padding: 8px 12px;
-    font-size: 13.5px;
-    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: 7px;
     white-space: nowrap;
   }
   body.theater .head-right {
@@ -81,17 +81,17 @@ body.theater .player-msg {
     gap: 8px;
   }
   body.theater .today {
-    height: 42px;
-    padding: 0 12px 0 6px;
+    height: 40px;
+    padding: 0 12px 0 5px;
     gap: 8px;
-    border-radius: 13px;
+    border-radius: 10px;
   }
   body.theater .aclock {
     width: 30px;
     height: 30px;
   }
   body.theater .today-txt b {
-    font-size: 14px;
+    font-size: 13.5px;
   }
   body.theater .today-txt span {
     font-size: 11px;
@@ -99,11 +99,11 @@ body.theater .player-msg {
   body.theater #reportBtn,
   body.theater #notifyBtn,
   body.theater #setBtn {
-    height: 42px;
-    width: 42px;
-    min-width: 42px;
-    border-radius: 13px;
-    font-size: 18px;
+    height: 40px;
+    width: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+    font-size: 17px;
   }
   body.theater #notifyBtn.is-on::after {
     top: 8px;
@@ -149,9 +149,9 @@ body.theater .player-msg {
   body.theater .modes {
     align-self: center;
     width: min(100%, 304px);
-    padding: 4px;
-    border-radius: 12px;
-    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
   }
   body.theater .mode {
     flex: 1 1 auto;
@@ -159,7 +159,7 @@ body.theater .player-msg {
     white-space: nowrap;
     padding: 6px 6px;
     font-size: 12px;
-    border-radius: 8px;
+    border-radius: 7px;
   }
   body.theater .ring-wrap {
     width: min(74%, clamp(150px, calc(var(--pomo-h, 540px) * 0.36), 236px));
@@ -177,9 +177,10 @@ body.theater .player-msg {
     margin-inline: auto;
   }
   body.theater .pomo-main .row .btn {
-    padding: 9px 10px;
+    height: 38px;
+    padding: 0 10px;
     font-size: 13px;
-    border-radius: 11px;
+    border-radius: 10px;
     min-width: 0;
     width: 100%;
     white-space: nowrap;
@@ -187,16 +188,17 @@ body.theater .player-msg {
   body.theater .pomo-main .row .reset-split {
     min-width: 0;
     width: 100%;
-    border-radius: 11px;
+    height: 38px;
+    border-radius: 10px;
   }
   body.theater .pomo-main .row .reset-split.has-cycle .reset-main {
-    padding: 9px 6px 9px 8px;
-    border-radius: 11px 0 0 11px;
+    padding: 0 6px 0 8px;
+    border-radius: 10px 0 0 10px;
   }
   body.theater .pomo-main .row .reset-split .reset-more {
     width: 28px;
     flex-basis: 28px;
-    border-radius: 0 11px 11px 0;
+    border-radius: 0 10px 10px 0;
     font-size: 11px;
   }
   body.theater .reset-menu {
@@ -204,7 +206,9 @@ body.theater .player-msg {
     width: min(272px, calc(100vw - 24px));
   }
   body.theater .pomo-main .btn-primary {
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--mode) 26%, transparent);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.08),
+      0 3px 10px color-mix(in srgb, var(--mode) 16%, transparent);
   }
   body.theater .cur-task {
     margin-top: 10px;
@@ -252,7 +256,7 @@ body.theater .player-msg {
     padding: 8px 10px;
     gap: 8px;
     font-size: 13.5px;
-    border-radius: 11px;
+    border-radius: 10px;
   }
 }
 
@@ -305,14 +309,14 @@ body.theater .player-msg {
     grid-column: 1;
     grid-row: 1;
     justify-self: center;
-    padding: 4px;
-    border-radius: 12px;
-    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
   }
   body.theater .mode {
     padding: 6px 8px;
     font-size: 12px;
-    border-radius: 8px;
+    border-radius: 7px;
   }
   body.theater .ring-wrap {
     grid-column: 1;
@@ -333,9 +337,10 @@ body.theater .player-msg {
     margin-inline: auto;
   }
   body.theater .pomo-main .row .btn {
-    padding: 9px 10px;
+    height: 38px;
+    padding: 0 10px;
     font-size: 13px;
-    border-radius: 11px;
+    border-radius: 10px;
     min-width: 0;
     width: 100%;
     white-space: nowrap;
@@ -343,16 +348,17 @@ body.theater .player-msg {
   body.theater .pomo-main .row .reset-split {
     min-width: 0;
     width: 100%;
-    border-radius: 11px;
+    height: 38px;
+    border-radius: 10px;
   }
   body.theater .pomo-main .row .reset-split.has-cycle .reset-main {
-    padding: 9px 6px 9px 8px;
-    border-radius: 11px 0 0 11px;
+    padding: 0 6px 0 8px;
+    border-radius: 10px 0 0 10px;
   }
   body.theater .pomo-main .row .reset-split .reset-more {
     width: 28px;
     flex-basis: 28px;
-    border-radius: 0 11px 11px 0;
+    border-radius: 0 10px 10px 0;
     font-size: 11px;
   }
   body.theater .reset-menu {

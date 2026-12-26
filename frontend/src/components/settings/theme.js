@@ -6,12 +6,14 @@ import { t } from '../../i18n/i18n.js';
 import { fillSettings } from './settings-modal.js';
 
 const PRESETS = [
-  { bg: '#eef7f2', accent: '#2e9d6a' },
-  { bg: '#eef4fb', accent: '#2f7fd1' },
-  { bg: '#f4f0fb', accent: '#8b5cf6' },
-  { bg: '#fdf0f3', accent: '#e0567c' },
-  { bg: '#0f1726', accent: '#60a5fa' },
-  { bg: '#1c1512', accent: '#e0a86b' },
+  { key: 'prAppleBlue', bg: '#f5f5f7', accent: '#0071e3' },
+  { key: 'prWarmCream', bg: '#fbf7f2', accent: '#e0604e' },
+  { key: 'pr0', bg: '#eef7f2', accent: '#2e9d6a' },
+  { key: 'pr1', bg: '#eef4fb', accent: '#2f7fd1' },
+  { key: 'pr2', bg: '#f4f0fb', accent: '#8b5cf6' },
+  { key: 'pr3', bg: '#fdf0f3', accent: '#e0567c' },
+  { key: 'pr4', bg: '#0f1726', accent: '#60a5fa' },
+  { key: 'pr5', bg: '#1c1512', accent: '#e0a86b' },
 ];
 const hexRgb = h => {
   h = h.replace('#', '');
@@ -31,7 +33,7 @@ const luminance = h => {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent', '--on-accent'];
+const THEME_VARS = ['--bg', '--card', '--soft', '--line', '--input', '--text', '--muted', '--accent', '--on-accent', '--accent-soft'];
 const POMO_COLOR_VARS = { focus: '--c-focus', short: '--c-short', long: '--c-long' };
 const POMO_COLOR_FALLBACKS = { focus: '--accent', short: '--c-short', long: '--c-long' };
 
@@ -48,12 +50,12 @@ export function applyTheme() {
   THEME_VARS.forEach(v => st.removeProperty(v));
   Object.values(POMO_COLOR_VARS).forEach(v => st.removeProperty(v));
   let base = settings.theme === 'dark' ? 'dark' : 'light',
-    bgColor = base === 'dark' ? '#141210' : '#fbf7f2';
+    bgColor = base === 'dark' ? '#0b0b0d' : '#f5f5f7';
   if (settings.theme === 'custom') {
     const { bg, accent } = settings.custom;
     base = luminance(bg) < 0.18 ? 'dark' : 'light';
     const dark = base === 'dark',
-      text = dark ? '#f3eee8' : '#29231f';
+      text = dark ? '#f5f5f7' : '#1d1d1f';
     st.setProperty('--bg', bg);
     st.setProperty('--card', dark ? mix(bg, '#ffffff', 7) : mix(bg, '#ffffff', 78));
     st.setProperty('--soft', mix(bg, text, dark ? 11 : 5));
@@ -62,10 +64,12 @@ export function applyTheme() {
     st.setProperty('--text', text);
     st.setProperty('--muted', mix(text, bg, 42));
     st.setProperty('--accent', accent);
-    st.setProperty('--on-accent', luminance(accent) > 0.4 ? '#1c1815' : '#ffffff');
+    st.setProperty('--on-accent', luminance(accent) > 0.4 ? '#1d1d1f' : '#ffffff');
+    st.setProperty('--accent-soft', `color-mix(in srgb, ${accent} ${dark ? 16 : 12}%, transparent)`);
     bgColor = bg;
   }
   root.dataset.base = base;
+  root.dataset.theme = settings.theme;
   Object.entries(POMO_COLOR_VARS).forEach(([k, v]) => {
     if (settings.pomoColors?.[k]) st.setProperty(v, settings.pomoColors[k]);
   });
@@ -79,7 +83,7 @@ function renderThemeSettings() {
   $('#presets').innerHTML = PRESETS.map(
     (p, i) => `
       <button class="preset ${p.bg === c.bg && p.accent === c.accent ? 'on' : ''}" data-preset="${i}">
-        <span class="pv" style="background:${p.bg}"><i style="background:${p.accent}"></i></span>${t('pr' + i)}
+        <span class="pv" style="background:${p.bg}"><i style="background:${p.accent}"></i></span>${t(p.key)}
       </button>`,
   ).join('');
   $('#cAccent').value = c.accent;
@@ -97,8 +101,8 @@ export function initTheme() {
   $('#presets').onclick = e => {
     const b = e.target.closest('[data-preset]');
     if (!b) return;
-    const p = PRESETS[b.dataset.preset];
-    settings.custom = { ...p };
+    const { bg, accent } = PRESETS[b.dataset.preset];
+    settings.custom = { bg, accent };
     settings.theme = 'custom';
     saveSettings();
     applyTheme();

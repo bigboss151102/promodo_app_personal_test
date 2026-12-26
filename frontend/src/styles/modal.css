@@ -39,8 +39,9 @@
   margin-bottom: 16px;
 }
 .modal-title {
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
 }
 .modal-foot {
   display: flex;
