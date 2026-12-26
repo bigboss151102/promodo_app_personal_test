@@ -19,29 +19,29 @@ body.has-bg .bg-layer {
 }
 /* With a background image: always use dark glass + light text (readable on both dark and light images) */
 body.has-bg {
-  --bg: #0b0b0d;
-  --card: #1c1c1e;
-  --card-o: #1c1c1e;
-  --soft: #2c2c2e;
-  --soft-o: #2c2c2e;
+  --bg: #121110;
+  --card: #1a1917;
+  --card-o: #1a1917;
+  --soft: #2a2825;
+  --soft-o: #2a2825;
   --input: rgba(255, 255, 255, 0.08);
-  --line: rgba(255, 255, 255, 0.14);
-  --text: #f5f5f7;
-  --muted: rgba(245, 245, 247, 0.68);
+  --line: rgba(255, 252, 245, 0.14);
+  --text: #f5f3ee;
+  --muted: rgba(245, 243, 238, 0.68);
   --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
   color-scheme: dark;
   color: var(--text);
 }
-/* Adapt default Light neutral accent (#1d1d1f) to crisp light neutral on dark glass */
+/* Adapt default Light palette to luminous Dark-glass variants when a wallpaper is active */
 html[data-theme='light'] body.has-bg,
 html:not([data-theme]) body.has-bg {
-  --accent: #f5f5f7;
-  --on-accent: #1d1d1f;
-  --accent-soft: rgba(245, 245, 247, 0.16);
-  --c-short: #30d158;
-  --c-long: #0a84ff;
-  --c-holiday: #ff5c5c;
-  --c-progress: #30d158;
+  --accent: #df7a58;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(223, 122, 88, 0.22);
+  --c-short: #4ab57d;
+  --c-long: #639ee0;
+  --c-holiday: #f06a6a;
+  --c-progress: #4ab57d;
 }
 body.has-bg header,
 body.has-bg .tabs,
@@ -55,40 +55,60 @@ body.has-bg .today,
 body.has-bg .brand-emoji,
 body.has-bg header .icon-btn,
 body.has-bg .tg-top {
-  -webkit-backdrop-filter: blur(12px) saturate(1.5);
-  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 body.has-bg .tabs {
   background: var(--card);
+  border-color: rgba(255, 255, 255, 0.14);
 }
-/* Accent & segmented active surfaces adapt cleanly to the "Panel transparency" slider */
-body.has-bg {
-  --acc-hi: min(100%, calc(var(--glass, 45%) + 24%));
+body.has-bg .tab {
+  color: rgba(245, 243, 238, 0.72);
+}
+body.has-bg .tab:hover {
+  color: #ffffff;
 }
 body.has-bg .tab[aria-selected='true'] {
-  background: color-mix(in srgb, var(--card-o) var(--acc-hi), transparent);
-  color: var(--text);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.24);
-  -webkit-backdrop-filter: blur(12px) saturate(1.5);
-  backdrop-filter: blur(12px) saturate(1.5);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 1px 4px rgba(0, 0, 0, 0.2);
+}
+body.has-bg .mode[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+body.has-bg .ring-track {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+body.has-bg .btn-ghost,
+body.has-bg .reset-more,
+body.has-bg .pomo-pip-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+body.has-bg .btn-ghost:hover,
+body.has-bg .reset-more:hover,
+body.has-bg .pomo-pip-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+/* Accent areas become rich tinted glass using the "Panel transparency" slider, preserving crisp contrast */
+body.has-bg {
+  --acc-hi: min(100%, calc(var(--glass, 45%) + 36%));
 }
 body.has-bg .app .btn-primary,
 body.has-bg .day.is-today {
   background: color-mix(in srgb, var(--accent) var(--acc-hi), transparent);
   color: var(--on-accent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, rgba(255, 255, 255, 0.15)),
-    0 4px 16px rgba(0, 0, 0, 0.22);
-  -webkit-backdrop-filter: blur(12px) saturate(1.5);
-  backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.18));
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
 }
 /* Large Countdown card: dark glass like the Pomodoro card (light text unchanged) */
 body.has-bg .hero {
   background: var(--card);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: none;
   border: 1px solid var(--line);
 }
 body.has-bg .hero.is-overdue {
@@ -99,12 +119,12 @@ body.has-bg .hero.is-done {
 }
 body.has-bg .hero::before,
 body.has-bg .hero::after {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
 }
 body.has-bg .unit,
 body.has-bg .hero .chip {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.13);
 }
 body.has-bg .hero .badge {
   background: var(--accent-soft);
@@ -117,9 +137,7 @@ body.has-bg .hero .hero-act.primary {
 body.has-bg .pomo .btn-primary {
   background: color-mix(in srgb, var(--mode) var(--acc-hi), transparent);
   color: var(--on-accent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--mode) 42%, rgba(255, 255, 255, 0.15)),
-    0 4px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mode) 45%, rgba(255, 255, 255, 0.18));
 }
 body.has-bg .pomo[data-mode='1'] .btn-primary,
 body.has-bg .pomo[data-mode='2'] .btn-primary {
@@ -129,9 +147,9 @@ body.has-bg .reset-menu,
 body.has-bg .amb-pop,
 body.has-bg .notify-pop {
   background: color-mix(in srgb, var(--card-o) 92%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.46);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.44);
 }
 body.has-bg .reset-more::before {
   background: rgba(255, 255, 255, 0.14);

@@ -132,12 +132,12 @@ input.cbx:focus-visible {
   }
 }
 .section-title {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--muted);
   margin: 4px 0 12px;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   display: inline-block;
 }
 .badge {

@@ -1,50 +1,49 @@
-/* Colors & UI variables (Apple Precision — Light / Dark). Custom themes override these variables via JS. */
+/* Colors & UI variables (Claude Warm Minimal — Light / Dark). Custom themes override these variables via JS. */
 :root {
-  --bg: #f5f5f7;
+  --bg: #faf9f5;
   --card: #ffffff;
-  --soft: #ededf0;
-  --line: rgba(0, 0, 0, 0.08);
+  --soft: #f2f0e9;
+  --line: rgba(31, 30, 29, 0.09);
   --input: #ffffff;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --accent: #1d1d1f;
+  --text: #1f1e1d;
+  --muted: #706d66;
+  --accent: #c96442;
   --on-accent: #ffffff;
-  --accent-soft: rgba(29, 29, 31, 0.08);
-  --p1: #d9383a;
-  --p2: #28a745;
-  --p3: #df962a;
-  --p4: #8a8fa6;
-  --c-focus: var(--accent);
-  --c-short: #28a745;
-  --c-long: #0071e3;
-  --c-holiday: #d9383a;
-  --c-progress: #28a745;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --accent-soft: rgba(201, 100, 66, 0.11);
+  --p1: #d14343;
+  --p2: #2f8f5b;
+  --p3: #c98225;
+  --p4: #878580;
+  --c-short: #2f8f5b;
+  --c-long: #3b74b8;
+  --c-holiday: #c9403e;
+  --c-progress: #2f8f5b;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
   --radius: 16px;
   --card-o: var(--card);
   --soft-o: var(--soft); /* original (opaque) color, used for the glass effect when a background image is set */
   color-scheme: light;
 }
 html[data-base='dark'] {
-  --bg: #0b0b0d;
-  --card: #1c1c1e;
-  --soft: #2c2c2e;
-  --line: rgba(255, 255, 255, 0.1);
-  --input: #242426;
-  --text: #f5f5f7;
-  --muted: #98989d;
-  --accent: #f5f5f7;
-  --on-accent: #1d1d1f;
-  --accent-soft: rgba(245, 245, 247, 0.12);
-  --p1: #ff5c5c;
-  --p2: #30d158;
-  --p3: #f3b44f;
-  --p4: #a5aac0;
-  --c-short: #30d158;
-  --c-long: #0a84ff;
-  --c-holiday: #ff5c5c;
-  --c-progress: #30d158;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 32px rgba(0, 0, 0, 0.36);
+  --bg: #171615;
+  --card: #21201e;
+  --soft: #2b2a27;
+  --line: rgba(255, 252, 245, 0.1);
+  --input: #1c1b19;
+  --text: #f3f1ec;
+  --muted: #9e9b93;
+  --accent: #df7a58;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(223, 122, 88, 0.16);
+  --p1: #f06a6a;
+  --p2: #4ab57d;
+  --p3: #e8a74a;
+  --p4: #9d9c96;
+  --c-short: #4ab57d;
+  --c-long: #639ee0;
+  --c-holiday: #f06a6a;
+  --c-progress: #4ab57d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
   color-scheme: dark;
 }
 .p0 {

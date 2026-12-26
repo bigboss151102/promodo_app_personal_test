@@ -13,37 +13,15 @@
 .hero.is-overdue {
   background: var(--p1);
   color: #ffffff;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--p1) 24%, transparent);
 }
 .hero.is-done {
   background: var(--p2);
   color: #ffffff;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--p2) 22%, transparent);
 }
 html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done) {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--line);
-}
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done) .unit,
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done) .chip,
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done) .hero-meta-chip {
-  background: var(--soft);
-  border-color: var(--line);
-}
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done) .hero-act {
-  background: var(--soft);
-  border-color: var(--line);
-  color: var(--text);
-}
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done)::before,
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done)::after {
-  background: rgba(255, 255, 255, 0.03);
-}
-html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is-done) .hero-act.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 82%, #171615);
+  color: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 .hero::after {
   content: '';
@@ -53,7 +31,7 @@ html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is
   border-radius: 50%;
   right: -80px;
   top: -110px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
 }
 .hero::before {
   content: '';
@@ -63,7 +41,7 @@ html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is
   border-radius: 50%;
   left: -60px;
   bottom: -90px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
 }
 .hero > * {
   position: relative;
@@ -96,8 +74,9 @@ html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is
   border: 1px solid rgba(255, 255, 255, 0.24);
 }
 .hero-title {
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   margin: 10px 0 4px;
 }
 .hero-date {
@@ -146,7 +125,7 @@ html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is
 .unit b {
   display: block;
   font-size: clamp(26px, 7vw, 40px);
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -372,8 +351,8 @@ html[data-base='dark']:not([data-theme='custom']) .hero:not(.is-overdue):not(.is
   text-decoration: line-through;
 }
 .item:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--soft) 45%, var(--card));
+  border-color: color-mix(in srgb, var(--text) 16%, var(--line));
 }
 .item.active {
   border-color: var(--accent);

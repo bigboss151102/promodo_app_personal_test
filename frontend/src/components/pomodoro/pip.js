@@ -81,7 +81,7 @@ const DOC_PIP_STYLE = `
   .pip-clock {
     font-size: 46px;
     line-height: 1.05;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -2px;
     font-variant-numeric: tabular-nums;
     color: var(--mode);
@@ -192,13 +192,13 @@ function readThemePalette() {
   const isGlass = document.body.classList.contains('has-bg');
   const onAccent = get(panelCs, '--on-accent', get(rootCs, '--on-accent', '#ffffff'));
   return {
-    bg: isGlass ? '#0b0b0d' : get(rootCs, '--bg', '#f5f5f7'),
-    card: isGlass ? '#1c1c1e' : get(rootCs, '--card-o', get(rootCs, '--card', '#ffffff')),
-    soft: isGlass ? '#2c2c2e' : get(rootCs, '--soft-o', get(rootCs, '--soft', '#ededf0')),
-    line: isGlass ? 'rgba(255,255,255,0.14)' : get(rootCs, '--line', 'rgba(0,0,0,0.08)'),
-    text: isGlass ? '#f5f5f7' : get(rootCs, '--text', '#1d1d1f'),
-    muted: isGlass ? '#98989d' : get(rootCs, '--muted', '#6e6e73'),
-    mode: get(panelCs, '--mode', get(rootCs, '--accent', '#1d1d1f')),
+    bg: isGlass ? '#121110' : get(rootCs, '--bg', '#faf9f5'),
+    card: isGlass ? '#1a1917' : get(rootCs, '--card-o', get(rootCs, '--card', '#ffffff')),
+    soft: isGlass ? '#2a2825' : get(rootCs, '--soft-o', get(rootCs, '--soft', '#f2f0e9')),
+    line: isGlass ? 'rgba(255,252,245,0.14)' : get(rootCs, '--line', 'rgba(31,30,29,0.09)'),
+    text: isGlass ? '#f5f3ee' : get(rootCs, '--text', '#1f1e1d'),
+    muted: isGlass ? 'rgba(245,243,238,0.68)' : get(rootCs, '--muted', '#706d66'),
+    mode: get(panelCs, '--mode', get(rootCs, '--accent', '#c96442')),
     onAccent,
     onMode: pomo.modeIdx === 0 ? onAccent : '#ffffff',
     colorScheme: isGlass || document.documentElement.dataset.base === 'dark' ? 'dark' : 'light',
@@ -302,7 +302,7 @@ function drawCanvasFrame(forceTheme = false) {
   ctx.textAlign = 'center';
   ctx.fillStyle = pal.mode;
   ctx.globalAlpha = snap.paused ? 0.75 : 1;
-  ctx.font = '700 132px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif';
+  ctx.font = '600 132px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif';
   ctx.fillText(snap.timeText, w / 2, h * 0.49);
   ctx.globalAlpha = 1;
 

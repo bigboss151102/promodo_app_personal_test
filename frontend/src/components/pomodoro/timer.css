@@ -106,8 +106,8 @@ html[data-base='dark'] .mode[aria-pressed='true'] {
 }
 .clock {
   font-size: clamp(46px, 24.5cqi, 72px);
-  font-weight: 700;
-  letter-spacing: -2px;
+  font-weight: 600;
+  letter-spacing: -2.2px;
   font-variant-numeric: tabular-nums;
   color: var(--mode);
   transition:
@@ -150,9 +150,7 @@ html[data-base='dark'] .mode[aria-pressed='true'] {
 .pomo .btn-primary {
   background: var(--mode);
   color: var(--on-accent);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    0 4px 12px color-mix(in srgb, var(--mode) 18%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 .pomo[data-mode='1'] .btn-primary,
 .pomo[data-mode='2'] .btn-primary {
@@ -176,16 +174,12 @@ html[data-base='dark'] .mode[aria-pressed='true'] {
   min-width: 152px;
   height: 44px;
   border-radius: 10px;
-  transition: transform 0.15s;
 }
 .pomo-main .row .reset-split .reset-main {
   min-width: 0;
   width: 100%;
   height: 100%;
   flex: 1 1 auto;
-}
-.reset-split.has-cycle:hover:not(.is-open) {
-  transform: translateY(-1px);
 }
 .reset-split.has-cycle .reset-main {
   border-top-right-radius: 0;

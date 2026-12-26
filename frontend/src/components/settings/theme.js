@@ -50,12 +50,12 @@ export function applyTheme() {
   THEME_VARS.forEach(v => st.removeProperty(v));
   Object.values(POMO_COLOR_VARS).forEach(v => st.removeProperty(v));
   let base = settings.theme === 'dark' ? 'dark' : 'light',
-    bgColor = base === 'dark' ? '#0b0b0d' : '#f5f5f7';
+    bgColor = base === 'dark' ? '#171615' : '#faf9f5';
   if (settings.theme === 'custom') {
     const { bg, accent } = settings.custom;
     base = luminance(bg) < 0.18 ? 'dark' : 'light';
     const dark = base === 'dark',
-      text = dark ? '#f5f5f7' : '#1d1d1f';
+      text = dark ? '#f3f1ec' : '#1f1e1d';
     st.setProperty('--bg', bg);
     st.setProperty('--card', dark ? mix(bg, '#ffffff', 7) : mix(bg, '#ffffff', 78));
     st.setProperty('--soft', mix(bg, text, dark ? 11 : 5));

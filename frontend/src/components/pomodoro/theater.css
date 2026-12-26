@@ -206,9 +206,7 @@ body.theater .player-msg {
     width: min(272px, calc(100vw - 24px));
   }
   body.theater .pomo-main .btn-primary {
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.08),
-      0 3px 10px color-mix(in srgb, var(--mode) 16%, transparent);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   }
   body.theater .cur-task {
     margin-top: 10px;

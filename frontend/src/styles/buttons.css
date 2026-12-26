@@ -1,30 +1,26 @@
-/* Buttons */
+/* Buttons — calm tactile transitions, no bouncy hover lift */
 .btn {
   border: 0;
   border-radius: 10px;
-  padding: 11px 22px;
-  font-weight: 600;
+  padding: 10px 20px;
+  font-weight: 500;
   font-size: 14.5px;
   cursor: pointer;
   transition:
-    transform 0.15s,
-    box-shadow 0.2s,
-    background 0.2s,
-    opacity 0.18s;
+    background 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.12s ease;
   color: var(--text);
 }
-.btn:hover {
-  transform: translateY(-1px);
-}
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.985);
 }
 .btn-primary {
   color: var(--on-accent);
   background: var(--accent);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    0 4px 12px color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 .btn-primary:hover {
   opacity: 0.9;
@@ -33,7 +29,7 @@
   background: var(--soft);
 }
 .btn-ghost:hover {
-  background: color-mix(in srgb, var(--text) 10%, var(--soft));
+  background: color-mix(in srgb, var(--text) 9%, var(--soft));
 }
 .btn-sm {
   padding: 8px 14px;
@@ -49,16 +45,19 @@
   padding: 0 12px;
   border-radius: 10px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: 0.15s;
-  box-shadow: var(--shadow);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 .icon-btn:hover {
-  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--text) 16%, var(--line));
 }
 .icon-btn[aria-expanded='true'] {
   border-color: var(--accent);
