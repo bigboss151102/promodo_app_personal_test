@@ -83,36 +83,32 @@ export function getTimeProgress(e, now = new Date()) {
 
 /** Smart ordering: overdue deadlines -> active deadlines -> upcoming events -> done deadlines -> past events */
 export function sortDeadlines(list, now = new Date()) {
-  const bucket = e => {
+  const arr = list || [];
+  if (arr.length <= 1) return [...arr];
+  const decorated = arr.map(e => {
+    const dl = isDeadline(e);
     const u = getUrgency(e, now);
-    if (u === 'overdue') return 0;
-    if (isDeadline(e) && u !== 'done') return 1;
-    if (!isDeadline(e) && u !== 'past') return 2;
-    if (u === 'done') return 3;
-    return 4;
-  };
-  return [...(list || [])].sort((a, b) => {
-    const ba = bucket(a);
-    const bb = bucket(b);
-    if (ba !== bb) return ba - bb;
-    if (ba === 0) {
-      const pr = PRIORITY_RANK[getPriority(b)] - PRIORITY_RANK[getPriority(a)];
-      if (pr !== 0) return pr;
-      return deadlineTargetTime(a).getTime() - deadlineTargetTime(b).getTime();
-    }
-    if (ba === 1) {
-      const dt = deadlineTargetTime(a).getTime() - deadlineTargetTime(b).getTime();
-      if (dt !== 0) return dt;
-      return PRIORITY_RANK[getPriority(b)] - PRIORITY_RANK[getPriority(a)];
-    }
-    if (ba === 2) return eventTime(a).getTime() - eventTime(b).getTime();
-    if (ba === 3) {
-      const ca = new Date(a.completedAt || a.updatedAt || 0).getTime();
-      const cb = new Date(b.completedAt || b.updatedAt || 0).getTime();
-      return cb - ca;
-    }
-    return eventTime(b).getTime() - eventTime(a).getTime();
+    const bucket = u === 'overdue' ? 0 : dl && u !== 'done' ? 1 : !dl && u !== 'past' ? 2 : u === 'done' ? 3 : 4;
+    const prio = bucket <= 1 ? PRIORITY_RANK[getPriority(e)] : 0;
+    const keyMs = bucket <= 1 ? deadlineTargetTime(e).getTime() : bucket === 3 ? new Date(e.completedAt || e.updatedAt || 0).getTime() : eventTime(e).getTime();
+    return { e, bucket, prio, keyMs };
   });
+  decorated.sort((a, b) => {
+    if (a.bucket !== b.bucket) return a.bucket - b.bucket;
+    if (a.bucket === 0) {
+      const pr = b.prio - a.prio;
+      if (pr !== 0) return pr;
+      return a.keyMs - b.keyMs;
+    }
+    if (a.bucket === 1) {
+      const dt = a.keyMs - b.keyMs;
+      if (dt !== 0) return dt;
+      return b.prio - a.prio;
+    }
+    if (a.bucket === 2) return a.keyMs - b.keyMs;
+    return b.keyMs - a.keyMs;
+  });
+  return decorated.map(x => x.e);
 }
 
 export function filterEvents(list, { tab = 'todo', query = '', tag = '', now = new Date() } = {}) {
@@ -167,6 +163,54 @@ export function countByTabs(list, now = new Date()) {
     else if (diff <= 7 * DAY_MS) counts.week++;
   }
   return counts;
+}
+
+/** Build an O(T + S) index of completed Focus sessions and linked tasks keyed by String(eventId) */
+export function buildFocusStatsIndex(tasks = [], sessions = []) {
+  const taskToEvent = new Map();
+  const byEvent = new Map();
+  const ensure = evKey => {
+    let entry = byEvent.get(evKey);
+    if (!entry) {
+      entry = { sessionsCount: 0, totalSec: 0, linkedTasksCount: 0 };
+      byEvent.set(evKey, entry);
+    }
+    return entry;
+  };
+
+  for (const tk of tasks || []) {
+    if (tk.eventId == null) continue;
+    const evKey = String(tk.eventId);
+    taskToEvent.set(String(tk.id), evKey);
+    ensure(evKey).linkedTasksCount++;
+  }
+
+  for (const s of sessions || []) {
+    if ((Number(s.mode) || 0) !== 0) continue;
+    const dur = Number(s.durationSec) || 0;
+    const directKey = s.eventId != null ? String(s.eventId) : null;
+    const taskKey = s.taskId != null ? taskToEvent.get(String(s.taskId)) || null : null;
+    if (directKey) {
+      const entry = ensure(directKey);
+      entry.sessionsCount++;
+      entry.totalSec += dur;
+    }
+    if (taskKey && taskKey !== directKey) {
+      const entry = ensure(taskKey);
+      entry.sessionsCount++;
+      entry.totalSec += dur;
+    }
+  }
+
+  const out = new Map();
+  for (const [evKey, v] of byEvent.entries()) {
+    out.set(evKey, {
+      sessionsCount: v.sessionsCount,
+      totalMinutes: Math.round(v.totalSec / 60),
+      linkedTasksCount: v.linkedTasksCount,
+    });
+  }
+  return out;
 }
 
 /** Aggregate completed Focus sessions and linked tasks for a deadline */

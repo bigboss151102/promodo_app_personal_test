@@ -12,7 +12,7 @@ import { openAdd } from '../countdown/add-event-modal.js';
 import { cal, HOUR, coarse } from './state.js';
 import { renderMonth } from './month-view.js';
 import { renderYear } from './year-view.js';
-import { renderGrid, gridDays } from './time-grid.js';
+import { renderGrid, gridDays, updateNowLine } from './time-grid.js';
 import { renderDayDetail, initDayDetail } from './day-detail.js';
 import { initDragDrop, justDropped } from './drag-drop.js';
 
@@ -31,7 +31,14 @@ function calTitle() {
   return `${a.getDate()}/${a.getMonth() + 1} – ${b.getDate()}/${b.getMonth() + 1}/${b.getFullYear()}`;
 }
 
-export function renderCal() {
+let calDirty = true;
+
+export function renderCal(force = false) {
+  if (!force && $('#panel-cal')?.hidden) {
+    calDirty = true;
+    return;
+  }
+  calDirty = false;
   const byDate = {};
   allEvents().forEach(e => evDays(e).forEach(d => (byDate[d] ||= []).push(e)));
   Object.values(byDate).forEach(list => list.sort(byTime));
@@ -125,6 +132,11 @@ export function initCalendar() {
   $('#calToday').onclick = goToday;
   initDayDetail();
   initDragDrop();
-  on('events:changed', renderCal);
-  on('lang:changed', renderCal);
+  on('events:changed', () => renderCal());
+  on('lang:changed', () => renderCal());
+  on('tab:changed', tab => {
+    if (tab !== 'cal') return;
+    if (calDirty) renderCal(true);
+    else updateNowLine();
+  });
 }

@@ -8,6 +8,7 @@ import {
   sortDeadlines,
   filterEvents,
   countByTabs,
+  buildFocusStatsIndex,
   getEventFocusStats,
   getNextUrgentDeadlines,
   extractSafeUrl,
@@ -90,6 +91,37 @@ describe('Deadline Pro domain logic', () => {
       { id: 's3', mode: 1, durationSec: 300, eventId: 'dl1' }, // break ignored
     ];
     expect(getEventFocusStats('dl1', tasks, sessions)).toEqual({ sessionsCount: 2, totalMinutes: 50, linkedTasksCount: 1 });
+  });
+
+  it('builds O(T + S) focus stats index matching getEventFocusStats without double counting', () => {
+    const tasks = [
+      { id: 't1', eventId: 'dl1', name: 'Draft' },
+      { id: 't2', eventId: 42, name: 'Numeric event' },
+    ];
+    const sessions = [
+      { id: 's1', mode: 0, durationSec: 1500, taskId: 't1', eventId: 'dl1' }, // both direct & viaTask -> count once
+      { id: 's2', mode: 0, durationSec: 900, taskId: 't1' }, // viaTask only
+      { id: 's3', mode: 0, durationSec: 1200, eventId: '42' }, // string/number id match
+      { id: 's4', mode: 1, durationSec: 300, eventId: 'dl1' }, // break ignored
+    ];
+    const index = buildFocusStatsIndex(tasks, sessions);
+    expect(index.get('dl1')).toEqual(getEventFocusStats('dl1', tasks, sessions));
+    expect(index.get('dl1')).toEqual({ sessionsCount: 2, totalMinutes: 40, linkedTasksCount: 1 });
+    expect(index.get('42')).toEqual(getEventFocusStats(42, tasks, sessions));
+    expect(index.get('42')).toEqual({ sessionsCount: 1, totalMinutes: 20, linkedTasksCount: 1 });
+  });
+
+  it('orders past events newest-first and handles empty/single arrays in sortDeadlines', () => {
+    expect(sortDeadlines([], NOW)).toEqual([]);
+    const single = [{ id: 'only', kind: 'deadline', date: '2026-12-25' }];
+    expect(sortDeadlines(single, NOW)).toEqual(single);
+    const pastEvents = [
+      { id: 'old1', kind: 'event', date: '2026-12-01' },
+      { id: 'old2', kind: 'event', date: '2026-12-15' },
+      { id: 'doneOld', kind: 'deadline', date: '2026-12-10', done: true, completedAt: '2026-12-10T10:00:00Z' },
+      { id: 'doneNew', kind: 'deadline', date: '2026-12-11', done: true, completedAt: '2026-12-18T10:00:00Z' },
+    ];
+    expect(sortDeadlines(pastEvents, NOW).map(x => x.id)).toEqual(['doneNew', 'doneOld', 'old2', 'old1']);
   });
 
   it('picks next urgent deadlines, extracts safe URLs, and evaluates all-day + timed reminder windows', () => {

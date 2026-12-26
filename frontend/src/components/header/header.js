@@ -12,14 +12,17 @@ import { openSettings } from '../settings/settings-modal.js';
 import { openReport } from '../report/report.js';
 import { isRunning } from '../pomodoro/state.js';
 
+let lastNowTime = '';
+
 export function renderToday() {
   const d = new Date();
   $('#today').textContent = capitalize(fmtDate(d));
   $('#todayBox').title = t('todayIs', { d: fmtDate(d) });
-  tickClock();
+  tickClock(true);
 }
 // Rotate the hands to the current time (called every second)
-export function tickClock() {
+export function tickClock(force = false) {
+  if (!force && document.hidden) return;
   const d = new Date(),
     s = d.getSeconds(),
     m = d.getMinutes() + s / 60,
@@ -27,7 +30,11 @@ export function tickClock() {
   $('#hHand').setAttribute('transform', `rotate(${h * 30} 20 20)`);
   $('#mHand').setAttribute('transform', `rotate(${m * 6} 20 20)`);
   $('#sHand').setAttribute('transform', `rotate(${s * 6} 20 20)`);
-  $('#nowTime').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  if (hm !== lastNowTime) {
+    lastNowTime = hm;
+    $('#nowTime').textContent = hm;
+  }
 }
 
 function renderNotifyState() {

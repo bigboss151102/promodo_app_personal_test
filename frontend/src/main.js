@@ -89,9 +89,16 @@ async function start() {
   initOnboarding();
 
   setInterval(() => {
+    if (document.hidden) return;
     renderHero();
     tickClock();
   }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    tickClock(true);
+    renderHero();
+    updateNowLine();
+  });
   setInterval(checkReminders, 20000);
   let lastDay = new Date().getDate();
   setInterval(() => {
@@ -101,7 +108,7 @@ async function start() {
       renderCal();
       renderReport();
     }
-    renderList(); // refresh the "X hours Y minutes left" text for today's events
+    renderList(); // refresh the "X hours Y minutes left" text for today's events (deferred if tab hidden)
     renderDeadlineStrip();
     updateNowLine();
   }, 60000);
