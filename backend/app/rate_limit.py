@@ -39,12 +39,19 @@ class SlidingWindowRateLimiter:
 rate_limiter = SlidingWindowRateLimiter()
 
 
-def _client_identifier(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        ip = forwarded.split(",")[0].strip()
-        if ip:
-            return f"ip:{ip}"
+def _client_identifier(request: Request, trusted_proxy_count: int = 0) -> str:
+    """Resolve the client IP.
+
+    X-Forwarded-For is only honoured when TRUSTED_PROXY_COUNT > 0, and then only the entry
+    appended by our own outermost trusted proxy (counted from the right) is used. Anything
+    further left is client-controlled and therefore spoofable.
+    """
+    if trusted_proxy_count > 0:
+        forwarded = request.headers.get("x-forwarded-for")
+        if forwarded:
+            hops = [h.strip() for h in forwarded.split(",") if h.strip()]
+            if len(hops) >= trusted_proxy_count:
+                return f"ip:{hops[-trusted_proxy_count]}"
     host = request.client.host if request.client else "unknown"
     return f"ip:{host}"
 
@@ -56,7 +63,7 @@ def rate_limit_dep(bucket: str, limit_getter: Callable[[Settings], int], window_
         if not settings.rate_limit_enabled:
             return
         limit = limit_getter(settings)
-        ident = _client_identifier(request)
+        ident = _client_identifier(request, settings.trusted_proxy_count)
         allowed, retry_after = rate_limiter.check(f"{bucket}:{ident}", limit, window_seconds)
         if not allowed:
             raise HTTPException(

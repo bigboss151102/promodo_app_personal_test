@@ -38,6 +38,23 @@ uvicorn app.main:app --reload --port 8000
 - Interactive Swagger docs: `http://localhost:8000/docs`
 - Frontend `npm run dev` automatically proxies `/api/*` to `http://localhost:8000`.
 
+### Enabling Google Sign-In locally
+
+Without a Google Client ID the login dialog shows "VITE_GOOGLE_CLIENT_ID is not configured" and the app keeps working in Guest mode (data stays in the browser).
+
+1. In [Google Cloud Console](https://console.cloud.google.com/) → *APIs & Services* → *Credentials* → *Create credentials* → **OAuth client ID** → type **Web application**.
+   - *Authorized JavaScript origins*: `http://localhost:5173` (add your deployed frontend domain later). Nothing else, never `*`.
+   - If asked, configure the *OAuth consent screen* as **External / Testing** and add your own email as a test user.
+2. `frontend/.env`: `VITE_GOOGLE_CLIENT_ID=<id>.apps.googleusercontent.com`
+3. `backend/.env`: `GOOGLE_CLIENT_ID=<same id>` (the two values must match, otherwise the API answers `audience mismatch`).
+4. Start the backend (`uvicorn app.main:app --reload --port 8000`) and restart `npm run dev` (Vite only reads `.env` at startup).
+
+The Client ID is public by nature, but never commit `.env` files or the local `timer_traker.db` (both are git-ignored): the database holds real account data.
+
+### Reverse proxy & rate limiting
+
+`TRUSTED_PROXY_COUNT` (default `0`) controls whether `X-Forwarded-For` is trusted for per-IP rate limits. Set it to the number of reverse proxies in front of the API (e.g. `1` on Render/Railway). Leave it `0` when the API is reachable directly, otherwise clients could spoof their IP.
+
 ### PostgreSQL Production Setup & Migrations
 
 ```bash

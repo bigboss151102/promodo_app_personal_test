@@ -178,6 +178,9 @@ def test_ranking_opt_in_privacy_and_my_rank_outside_top_n(client):
     assert body["entries"][0]["focusSeconds"] == 2400
     # Privacy check: email MUST never appear in ranking entries
     assert "email" not in body["entries"][0]
+    # Privacy check: Google profile photo MUST never be exposed publicly
+    assert "avatarUrl" not in body["entries"][0]
+    assert "googleusercontent" not in str(body)
     assert "bob" not in str(body).lower()
 
     assert body["myRank"]["optedIn"] is True
