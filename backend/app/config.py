@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     rate_limit_auth_per_min: int = Field(default=20, ge=1)
     rate_limit_sync_per_min: int = Field(default=120, ge=1)
     rate_limit_report_per_min: int = Field(default=60, ge=1)
+    # Number of trusted reverse proxies in front of the API (0 = ignore X-Forwarded-For).
+    trusted_proxy_count: int = Field(default=0, ge=0, le=5)
 
     @property
     def cors_origin_list(self) -> list[str]:

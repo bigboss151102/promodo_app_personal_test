@@ -88,7 +88,6 @@ class RankingEntryOut(BaseModel):
 
     rank: int
     public_name: str = Field(serialization_alias="publicName")
-    avatar_url: str | None = Field(default=None, serialization_alias="avatarUrl")
     focus_seconds: int = Field(serialization_alias="focusSeconds")
     focus_count: int = Field(serialization_alias="focusCount")
     is_me: bool = Field(default=False, serialization_alias="isMe")

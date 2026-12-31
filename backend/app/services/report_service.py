@@ -372,7 +372,6 @@ def get_ranking(
         select(
             User.id,
             User.public_name,
-            User.avatar_url,
             func.sum(UserDailyStats.focus_seconds).label("total_sec"),
             func.sum(UserDailyStats.focus_count).label("total_cnt"),
             func.max(UserDailyStats.updated_at).label("achieved_at"),
@@ -383,7 +382,7 @@ def get_ranking(
             UserDailyStats.stat_date >= start_date,
             UserDailyStats.stat_date <= end_date,
         )
-        .group_by(User.id, User.public_name, User.avatar_url)
+        .group_by(User.id, User.public_name)
         .having(func.sum(UserDailyStats.focus_seconds) > 0)
         .order_by(
             desc("total_sec"),
@@ -414,7 +413,6 @@ def get_ranking(
                 RankingEntryOut(
                     rank=idx,
                     public_name=alias,
-                    avatar_url=row.avatar_url,
                     focus_seconds=sec,
                     focus_count=cnt,
                     is_me=is_me,

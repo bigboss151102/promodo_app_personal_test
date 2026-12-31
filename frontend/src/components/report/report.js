@@ -411,9 +411,7 @@ function renderRankPrivacyCard() {
 }
 
 function rankAvatarHtml(entry) {
-  if (entry.avatarUrl) {
-    return `<img class="rank-avatar" src="${esc(entry.avatarUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy">`;
-  }
+  // Privacy: the leaderboard never exposes Google profile photos; always show initials.
   const init = (entry.publicName || 'F').trim().slice(0, 2).toUpperCase();
   return `<span class="rank-avatar rank-avatar-init">${esc(init)}</span>`;
 }

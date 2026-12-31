@@ -10,7 +10,7 @@ let activeTab = 'privacy';
 const LEGAL_DOCS = {
   privacy: {
     vi: {
-      updated: 'Cập nhật lần cuối: 26/12/2026',
+      updated: 'Cập nhật lần cuối: 31/12/2026',
       lead: 'Timer Traker tôn trọng quyền riêng tư của bạn và tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân cũng như nguyên tắc GDPR.',
       sections: [
         {
@@ -32,7 +32,7 @@ const LEGAL_DOCS = {
           title: '3. Quyền riêng tư trên Bảng xếp hạng (Opt-in)',
           items: [
             'Bảng xếp hạng mặc định TẮT. Bạn chỉ xuất hiện khi chủ động bật tuỳ chọn tham gia.',
-            'Chỉ biệt danh công khai (Public Nickname) và thời lượng tập trung được hiển thị; email và tên thật của bạn không bao giờ bị lộ.',
+            'Chỉ biệt danh công khai (Public Nickname) và thời lượng tập trung được hiển thị; email, tên thật và ảnh đại diện Google của bạn không bao giờ bị hiển thị công khai.',
           ],
         },
         {
@@ -42,10 +42,18 @@ const LEGAL_DOCS = {
             'Bạn có quyền xóa vĩnh viễn tài khoản và toàn bộ dữ liệu liên quan ngay lập tức qua mục Tài khoản → Xóa tài khoản & dữ liệu (DELETE /api/auth/me).',
           ],
         },
+        {
+          title: '5. Chia sẻ & xử lý dữ liệu',
+          items: [
+            'Chúng tôi không bán dữ liệu của bạn và không chia sẻ cho bên thứ ba vì mục đích quảng cáo.',
+            'Dữ liệu của bạn không được dùng để huấn luyện mô hình AI và không được gửi đến bất kỳ dịch vụ AI nào của bên thứ ba.',
+            'Google chỉ được dùng để xác thực đăng nhập; nhà cung cấp hạ tầng lưu trữ chỉ xử lý dữ liệu theo yêu cầu của chúng tôi để vận hành dịch vụ.',
+          ],
+        },
       ],
     },
     en: {
-      updated: 'Last updated: December 26, 2026',
+      updated: 'Last updated: December 31, 2026',
       lead: 'Timer Traker respects your privacy and follows GDPR principles as well as Vietnam Decree 13/2023/ND-CP on personal data protection.',
       sections: [
         {
@@ -67,7 +75,7 @@ const LEGAL_DOCS = {
           title: '3. Opt-in Ranking Privacy',
           items: [
             'Public leaderboard participation is OFF by default and strictly opt-in.',
-            'Only your chosen public nickname and focus totals appear on the leaderboard; your email address and private account details are never exposed.',
+            'Only your chosen public nickname and focus totals appear on the leaderboard; your email address, real name, and Google profile photo are never shown publicly.',
           ],
         },
         {
@@ -75,6 +83,14 @@ const LEGAL_DOCS = {
           items: [
             'You may export all your data at any time (JSON backup in Settings → General, or CSV in Reports).',
             'You can permanently delete your account and cascade-erase all stored data immediately via Account → Delete Account & Data (DELETE /api/auth/me).',
+          ],
+        },
+        {
+          title: '5. Data Sharing & Processing',
+          items: [
+            'We never sell your data and never share it with third parties for advertising.',
+            'Your data is not used to train AI models and is not sent to any third-party AI service.',
+            'Google is used solely to authenticate sign-in; our infrastructure providers process data only on our behalf to operate the service.',
           ],
         },
       ],
