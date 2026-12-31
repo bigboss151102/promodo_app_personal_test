@@ -184,6 +184,25 @@ body.theater .player-msg {
     width: 100%;
     white-space: nowrap;
   }
+  body.theater .pomo-main .row .reset-split {
+    min-width: 0;
+    width: 100%;
+    border-radius: 11px;
+  }
+  body.theater .pomo-main .row .reset-split.has-cycle .reset-main {
+    padding: 9px 6px 9px 8px;
+    border-radius: 11px 0 0 11px;
+  }
+  body.theater .pomo-main .row .reset-split .reset-more {
+    width: 28px;
+    flex-basis: 28px;
+    border-radius: 0 11px 11px 0;
+    font-size: 11px;
+  }
+  body.theater .reset-menu {
+    right: -46px;
+    width: min(272px, calc(100vw - 24px));
+  }
   body.theater .pomo-main .btn-primary {
     box-shadow: 0 4px 12px color-mix(in srgb, var(--mode) 26%, transparent);
   }
@@ -191,6 +210,14 @@ body.theater .player-msg {
     margin-top: 10px;
     font-size: 12.5px;
     overflow-wrap: anywhere;
+  }
+  body.theater .pomo-goal-pill {
+    padding: 4px 10px;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  body.theater .pomo-goal-track {
+    width: 36px;
   }
   body.theater .pomo-dl-strip {
     margin-top: 8px;
@@ -270,7 +297,7 @@ body.theater .player-msg {
   body.theater .pomo-main {
     display: grid;
     grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto auto 1fr;
     column-gap: 20px;
     align-items: start;
   }
@@ -313,9 +340,42 @@ body.theater .player-msg {
     width: 100%;
     white-space: nowrap;
   }
-  body.theater #sessions {
+  body.theater .pomo-main .row .reset-split {
+    min-width: 0;
+    width: 100%;
+    border-radius: 11px;
+  }
+  body.theater .pomo-main .row .reset-split.has-cycle .reset-main {
+    padding: 9px 6px 9px 8px;
+    border-radius: 11px 0 0 11px;
+  }
+  body.theater .pomo-main .row .reset-split .reset-more {
+    width: 28px;
+    flex-basis: 28px;
+    border-radius: 0 11px 11px 0;
+    font-size: 11px;
+  }
+  body.theater .reset-menu {
+    right: -46px;
+    width: min(272px, calc(100vw - 24px));
+  }
+  body.theater #pomoSubActs {
     grid-column: 1;
     grid-row: 4;
+    margin-top: 8px;
+  }
+  body.theater #sessions {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  body.theater #pomoGoal {
+    grid-column: 1;
+    grid-row: 6;
+    margin-top: 8px;
+  }
+  body.theater #pomoDeadlines {
+    grid-column: 1;
+    grid-row: 7;
   }
   body.theater .cur-task {
     margin-top: 10px;

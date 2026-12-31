@@ -22,13 +22,13 @@ export const GUIDE_SECTIONS = [
       vi: [
         'Bấm trực tiếp vào vòng tròn đồng hồ hoặc nhấn Space để Bắt đầu / Tạm dừng; nhấn R để đặt lại phiên.',
         'Đổi chế độ (1 / 2 / 3) không tự chạy ngay để bạn chủ động chuẩn bị trước khi bắt đầu.',
-        'Các thanh dọc trong vòng tròn hiển thị tiến độ chu kỳ phiên Tập trung trước kỳ Nghỉ dài.',
+        'Các thanh dọc trong vòng tròn hiển thị tiến độ chu kỳ phiên Tập trung trước kỳ Nghỉ dài. Khi có tiến độ, bấm mũi tên ▾ cạnh nút Đặt lại để bắt đầu chu kỳ mới (không ảnh hưởng Báo cáo).',
         'Bấm biểu tượng PiP cạnh nút Đặt lại (hoặc nhấn phím P) để tách đồng hồ ra cửa sổ nổi luôn nằm trên các ứng dụng khác.',
       ],
       en: [
         'Click the timer ring directly or press Space to Start / Pause; press R to reset the current session.',
         'Switching modes (1 / 2 / 3) stays paused so you can start when ready.',
-        'Vertical bars inside the ring track Focus progress toward the next Long Break.',
+        'Vertical bars inside the ring track Focus progress toward the next Long Break. When in progress, click the ▾ chevron next to Reset to start a fresh cycle (Report history stays intact).',
         'Click the PiP button next to Reset (or press P) to float the timer on top of other apps.',
       ],
     },

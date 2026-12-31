@@ -147,6 +147,217 @@
 .pomo-main .row .btn {
   min-width: 148px;
 }
+/* Split Reset button: stays a clean single Reset button at 0/N, reveals a subtle menu trigger when cycle > 0 */
+.reset-split {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  min-width: 148px;
+  border-radius: 13px;
+  transition: transform 0.15s;
+}
+.pomo-main .row .reset-split .reset-main {
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 auto;
+}
+.reset-split.has-cycle:hover:not(.is-open) {
+  transform: translateY(-1px);
+}
+.reset-split.has-cycle .reset-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  padding-inline: 18px 14px;
+}
+.reset-split.has-cycle .reset-main:hover,
+.reset-split.has-cycle .reset-main:active {
+  transform: none;
+}
+.reset-more {
+  position: relative;
+  border: 0;
+  background: var(--soft);
+  color: var(--muted);
+  width: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  border-radius: 0 13px 13px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.reset-more::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24%;
+  bottom: 24%;
+  width: 1px;
+  background: color-mix(in srgb, var(--text) 13%, transparent);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.reset-more i {
+  transition: transform 0.18s ease;
+}
+.reset-more:hover {
+  background: var(--line);
+  color: var(--text);
+}
+.reset-more[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--mode) 14%, var(--soft));
+  color: var(--mode);
+}
+.reset-more[aria-expanded='true'] i {
+  transform: rotate(180deg);
+}
+.reset-more:focus-visible,
+.reset-main:focus-visible {
+  outline: 2px solid var(--mode);
+  outline-offset: -2px;
+  z-index: 1;
+}
+@keyframes resetMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reset-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 35;
+  width: min(280px, calc(100vw - 32px));
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--card-o);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 18px 42px rgba(24, 18, 12, 0.16),
+    0 2px 6px rgba(24, 18, 12, 0.05);
+  text-align: left;
+  transform-origin: top right;
+  animation: resetMenuPop 0.15s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+html[data-base='dark'] .reset-menu {
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.48),
+    0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.reset-menu-sep {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 8px;
+}
+.reset-menu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+.reset-menu-item:hover,
+.reset-menu-item:focus-visible {
+  background: var(--soft);
+  outline: none;
+}
+.reset-menu-item:active {
+  transform: scale(0.985);
+}
+.reset-menu-cycle:hover,
+.reset-menu-cycle:focus-visible {
+  background: color-mix(in srgb, var(--mode) 10%, var(--soft));
+}
+.reset-menu-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.reset-menu-item:hover .reset-menu-ic,
+.reset-menu-item:focus-visible .reset-menu-ic {
+  color: var(--text);
+}
+.reset-menu-cycle .reset-menu-ic {
+  background: color-mix(in srgb, var(--mode) 14%, var(--soft));
+  color: var(--mode);
+}
+.reset-menu-cycle:hover .reset-menu-ic,
+.reset-menu-cycle:focus-visible .reset-menu-ic {
+  background: color-mix(in srgb, var(--mode) 22%, var(--soft));
+  color: var(--mode);
+}
+.reset-menu-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.reset-menu-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  flex-wrap: wrap;
+}
+.reset-menu-sub {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.reset-cycle-pill {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--mode);
+  background: color-mix(in srgb, var(--mode) 13%, transparent);
+  white-space: nowrap;
+}
+.reset-menu-kbd {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 6px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
 
 @media (max-width: 600px) {
   .pomo-main .row .btn {
@@ -155,9 +366,134 @@
     padding: 12px 14px;
     white-space: nowrap;
   }
+  .pomo-main .row .reset-split {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .pomo-main .row .reset-split.has-cycle .reset-main {
+    padding: 12px 8px 12px 12px;
+  }
+  .pomo-main .row .reset-split.has-cycle .reset-more {
+    width: 32px;
+    flex-basis: 32px;
+  }
+  .reset-menu {
+    right: -48px;
+    width: min(268px, calc(100vw - 24px));
+  }
+  .reset-menu-kbd {
+    display: none;
+  }
 }
 .cur-task {
   margin-top: 16px;
   color: var(--text);
   font-size: 13.5px;
+}
+.pomo-sub-acts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.pomo-chip-btn {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--soft) 80%, var(--card));
+  color: var(--muted);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.12s;
+}
+.pomo-chip-btn:hover {
+  color: var(--mode);
+  border-color: color-mix(in srgb, var(--mode) 40%, var(--line));
+  background: color-mix(in srgb, var(--mode) 10%, var(--soft));
+}
+.pomo-chip-btn:active {
+  transform: scale(0.97);
+}
+/* Compact daily goal progress pill under Pomodoro controls */
+#pomoGoal {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.pomo-goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--soft) 72%, var(--card));
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+.pomo-goal-pill:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  color: var(--text);
+}
+.pomo-goal-pill .ic {
+  color: var(--accent);
+}
+.pomo-goal-pill.is-reached {
+  border-color: color-mix(in srgb, var(--p2) 45%, var(--line));
+  background: color-mix(in srgb, var(--p2) 10%, var(--card));
+  color: var(--p2);
+}
+.pomo-goal-pill.is-reached .ic {
+  color: var(--p2);
+}
+.pomo-goal-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.pomo-goal-track {
+  width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.pomo-goal-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease-out;
+}
+.pomo-goal-pill.is-reached .pomo-goal-track > span {
+  background: var(--p2);
+}
+.pomo-goal-val {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pomo-goal-pill.is-reached .pomo-goal-val {
+  color: var(--p2);
 }
