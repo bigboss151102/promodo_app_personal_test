@@ -6,7 +6,7 @@ import { isTheater, setTheater } from '../pomodoro/theater.js';
 import { togglePip } from '../pomodoro/pip.js';
 import { isYTPopOpen, closeYTPop } from '../pomodoro/music.js';
 import { isAmbientOpen, closeAmbient } from '../pomodoro/ambient-ui.js';
-import { isNotifyOpen, closeNotify } from '../header/header.js';
+import { isNotifyOpen, closeNotify, isAuthPopOpen, closeAuthPop } from '../header/header.js';
 import { openSettings } from '../settings/settings-modal.js';
 import { openHelp } from '../help/help-modal.js';
 import { isOnboardingOpen, handleOnboardingKey } from '../onboarding/onboarding.js';
@@ -25,6 +25,7 @@ function onKey(e) {
   if (e.key === 'Escape' && isAmbientOpen()) return closeAmbient();
   if (e.key === 'Escape' && isYTPopOpen()) return closeYTPop();
   if (e.key === 'Escape' && isNotifyOpen()) return closeNotify();
+  if (e.key === 'Escape' && isAuthPopOpen()) return closeAuthPop();
   if (e.key === 'Escape' && isTheater() && !e.target.closest?.('input, select')) return setTheater(false);
   if (!settings.shortcuts || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;

@@ -6,6 +6,7 @@ import { loadSettings, settings } from './data/settings.repo.js';
 import { loadEvents } from './data/events.repo.js';
 import { loadTasks } from './data/tasks.repo.js';
 import { loadSessions } from './data/sessions.repo.js';
+import { initAuth } from './data/auth.repo.js';
 import { applyLang } from './i18n/i18n.js';
 import { initForms } from './ui/form.js';
 import { checkReminders } from './services/reminders.js';
@@ -25,15 +26,20 @@ import { mountCalendar, initCalendar, renderCal } from './components/calendar/ca
 import { mountReport, initReport, renderReport } from './components/report/report.js';
 import { mountFooter, initFooter } from './components/footer/footer.js';
 import { mountHelp, initHelp } from './components/help/help-modal.js';
+import { mountLegal, initLegal } from './components/legal/legal-modal.js';
+import { mountAuth, initAuthUi } from './components/auth/auth-modal.js';
 import { mountOnboarding, initOnboarding } from './components/onboarding/onboarding.js';
 import { updateNowLine } from './components/calendar/time-grid.js';
-import { mountSettings, initSettings, showSetTab } from './components/settings/settings-modal.js';
+import { mountSettings, initSettings, showSetTab, fillSettings } from './components/settings/settings-modal.js';
 import { applyTheme, initTheme } from './components/settings/theme.js';
 import { applyBg, initWallpaper } from './components/settings/wallpaper.js';
 import { initBackup } from './components/settings/backup.js';
 import { initShortcuts } from './components/shortcuts/shortcuts.js';
 
 async function start() {
+  // 0. Restore signed-in session (via HttpOnly refresh cookie) before hydrating repos
+  await initAuth();
+
   // 1. Data (settings first, since default event names depend on the language)
   await loadSettings();
   await Promise.all([loadEvents(), loadTasks(), loadSessions()]);
@@ -51,6 +57,8 @@ async function start() {
   mountAddEvent();
   mountSettings();
   mountHelp();
+  mountLegal();
+  mountAuth();
   mountOnboarding();
 
   // 3. Bind event handlers
@@ -74,8 +82,25 @@ async function start() {
   initBackup();
   initFooter();
   initHelp();
+  initLegal();
+  initAuthUi();
   initShortcuts();
   initPwa();
+
+  // Reload all repos cleanly when switching between Guest (localStorage) and Cloud (httpAdapter)
+  on('auth:reload-data', async () => {
+    await loadSettings();
+    await Promise.all([loadEvents(), loadTasks(), loadSessions()]);
+    applyTheme();
+    applyBg();
+    applyLang();
+    fillSettings();
+    emit('events:changed');
+    emit('tasks:changed');
+    emit('sessions:changed');
+    renderReport();
+    renderDailyGoalPill();
+  });
   // Settings that affect how events are shown / reminders
   on('settings:changed', key => {
     if (key === 'weekStart' || key === 'showLunar' || key === 'showHolidays') emit('events:changed');

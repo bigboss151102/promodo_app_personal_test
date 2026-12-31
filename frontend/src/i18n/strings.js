@@ -502,5 +502,102 @@ export const STRINGS = {
   dlRemindInDays: ['Còn {n} ngày đến hạn', 'Due in {n} day|Due in {n} days'],
   dlRemindInHours: ['Còn {n} giờ đến hạn', 'Due in {n} hour|Due in {n} hours'],
   dlRemindInMins: ['Còn {n} phút đến hạn', 'Due in {n} min|Due in {n} mins'],
+
+  // Auth, Google SSO, Cloud Sync, Legal & Ranking (PR #16)
+  authSignIn: ['Đăng nhập / Tài khoản', 'Sign in / Account'],
+  authSignInGoogle: ['Đăng nhập với Google', 'Sign in with Google'],
+  authModalTitle: ['Đăng nhập & Đồng bộ đám mây', 'Sign in & Cloud Sync'],
+  authModalLead: [
+    'Đăng nhập bằng Google để đồng bộ công việc, deadline, cài đặt và lịch sử tập trung trên mọi thiết bị.',
+    'Sign in with Google to sync tasks, deadlines, settings, and focus history across all your devices.',
+  ],
+  authBenefitSync: [
+    'Tự động đồng bộ dữ liệu và gộp dữ liệu hiện tại trong lần đầu đăng nhập.',
+    'Automatically sync your data and safely migrate existing local data on first sign-in.',
+  ],
+  authBenefitRanking: [
+    'Tham gia Bảng xếp hạng tập trung theo Tuần/Tháng/Năm (chế độ Opt-in riêng tư).',
+    'Join the Week/Month/Year Focus Leaderboard (strictly opt-in with a public nickname).',
+  ],
+  authBenefitPrivacy: [
+    'Phiên đăng nhập bảo vệ bằng HttpOnly Refresh Cookie; có thể xóa tài khoản vĩnh viễn bất cứ lúc nào.',
+    'Sessions are protected with HttpOnly Refresh Cookies; delete your account & all data anytime.',
+  ],
+  authGuestNote: [
+    'Không muốn đăng nhập? Bạn vẫn có thể dùng chế độ Khách ngoại tuyến hoàn toàn miễn phí.',
+    'Prefer not to sign in? Offline Guest mode always stays free and fully usable.',
+  ],
+  authLegalAgree: ['Bằng việc đăng nhập, bạn đồng ý với', 'By signing in, you agree to our'],
+  authSigningIn: ['Đang xác thực với Google…', 'Verifying with Google…'],
+  authLoginSuccess: ['Xin chào, {name}! Đã bật đồng bộ đám mây.', 'Welcome, {name}! Cloud sync is active.'],
+  authLoginMigrated: ['Xin chào, {name}! Đã gộp dữ liệu cục bộ lên đám mây.', 'Welcome, {name}! Your local data has been migrated to the cloud.'],
+  authLoginFailed: ['Đăng nhập Google thất bại. Vui lòng thử lại.', 'Google sign-in failed. Please try again.'],
+  authNotConfigured: [
+    'Chưa cấu hình VITE_GOOGLE_CLIENT_ID trong .env. Bạn vẫn có thể sử dụng đầy đủ ở chế độ Khách.',
+    'VITE_GOOGLE_CLIENT_ID is not configured in .env yet. You can continue using Guest mode normally.',
+  ],
+  authGisLoadFailed: [
+    'Không thể tải Google Identity Services. Kiểm tra kết nối mạng hoặc trình chặn quảng cáo.',
+    'Could not load Google Identity Services. Check your connection or ad blocker.',
+  ],
+  authSyncedBadge: ['Đồng bộ đám mây', 'Cloud synced'],
+  authMenuRanking: ['Bảng xếp hạng & Hồ sơ', 'Leaderboard & Profile'],
+  authLogout: ['Đăng xuất', 'Sign out'],
+  authLogoutDone: ['Đã đăng xuất. Đang dùng dữ liệu cục bộ (Khách).', 'Signed out. Switched back to local Guest storage.'],
+
+  accountSub: ['Tài khoản & Đồng bộ', 'Account & Cloud Sync'],
+  accountGuestHint: [
+    'Đang ở chế độ Khách (chỉ lưu trên trình duyệt này). Đăng nhập Google để đồng bộ đa thiết bị.',
+    'Using Guest mode (stored only in this browser). Sign in with Google to sync across devices.',
+  ],
+  accountSignedHint: ['Đang đăng nhập với {email} · Dữ liệu được đồng bộ tự động.', 'Signed in as {email} · Data syncs automatically.'],
+
+  legalModalTitle: ['Quyền riêng tư & Điều khoản', 'Privacy & Terms'],
+  legalTabPrivacy: ['Chính sách bảo mật', 'Privacy Policy'],
+  legalTabTerms: ['Điều khoản dịch vụ', 'Terms of Service'],
+
+  delAccBtn: ['Xóa tài khoản & dữ liệu', 'Delete account & data'],
+  delAccTitle: ['Xóa vĩnh viễn tài khoản?', 'Permanently delete account?'],
+  delAccDesc: [
+    'Hành động này sẽ xóa vĩnh viễn tài khoản Google SSO, toàn bộ công việc, deadline, cài đặt, lịch sử phiên tập trung và thứ hạng trên máy chủ. Không thể hoàn tác.',
+    'This permanently erases your account, synced tasks, deadlines, settings, focus sessions, and leaderboard records from our servers. This action cannot be undone.',
+  ],
+  delAccCheck: ['Tôi hiểu toàn bộ dữ liệu trên đám mây sẽ bị xóa vĩnh viễn.', 'I understand all my cloud data will be permanently deleted.'],
+  delAccConfirmBtn: ['Xóa vĩnh viễn tài khoản', 'Delete account permanently'],
+  delAccDone: ['Đã xóa vĩnh viễn tài khoản và toàn bộ dữ liệu trên máy chủ.', 'Account and all server data have been permanently deleted.'],
+  delAccFailed: ['Không thể xóa tài khoản lúc này. Vui lòng thử lại.', 'Could not delete account right now. Please try again.'],
+
+  // Ranking Leaderboard (inside Report Modal)
+  repTabOverview: ['Báo cáo', 'Overview'],
+  repTabRanking: ['Xếp hạng', 'Ranking'],
+  rankBoardTitle: ['Bảng xếp hạng tập trung', 'Focus Leaderboard'],
+  rankParticipants: ['{n} người tham gia', '{n} participant|{n} participants'],
+  rankGuestTitle: ['Tham gia Bảng xếp hạng cùng cộng đồng', 'Join the Focus Leaderboard'],
+  rankGuestSub: [
+    'Đăng nhập Google và bật tuỳ chọn công khai bằng biệt danh riêng. Email và tên thật luôn được bảo mật.',
+    'Sign in with Google and opt in with a public nickname. Your email and real name are never shared.',
+  ],
+  rankOptInTitle: ['Hiển thị trên bảng xếp hạng công khai', 'Show me on the public leaderboard'],
+  rankOptInHint: [
+    'Chỉ biệt danh công khai và thời gian tập trung được hiển thị — email của bạn luôn ẩn.',
+    'Only your chosen nickname and focus totals are shown — your email stays private.',
+  ],
+  rankNickPh: ['Nhập biệt danh công khai (tối đa 40 ký tự)…', 'Public nickname (max 40 chars)…'],
+  rankSaveBtn: ['Lưu', 'Save'],
+  rankSaved: ['Đã cập nhật hồ sơ bảng xếp hạng', 'Leaderboard profile updated'],
+  rankSaveFailed: ['Không thể lưu cài đặt bảng xếp hạng', 'Failed to save leaderboard settings'],
+  rankOptInOn: ['Đã bật tham gia bảng xếp hạng công khai', 'Opted in to the public leaderboard'],
+  rankOptInOff: ['Đã ẩn bạn khỏi bảng xếp hạng công khai', 'Hidden from the public leaderboard'],
+  rankYourPosition: ['Thứ hạng của bạn', 'Your rank'],
+  rankUnranked: ['Chưa có phiên trong kỳ', 'No sessions in period'],
+  rankNotOptedIn: ['Đang ẩn (chưa tham gia)', 'Hidden (not opted in)'],
+  rankYouTag: ['Bạn', 'You'],
+  rankLoading: ['Đang tải bảng xếp hạng…', 'Loading leaderboard…'],
+  rankEmpty: ['Chưa có người tham gia nào ghi nhận phiên tập trung trong kỳ này.', 'No opted-in participants have focus sessions in this period yet.'],
+  rankOffline: [
+    'Không thể kết nối máy chủ bảng xếp hạng. Hãy đảm bảo Backend đang chạy.',
+    'Could not reach the ranking server. Make sure the backend API is running.',
+  ],
+  rankRetry: ['Thử lại', 'Retry'],
 };
 export const WEEKDAYS = { vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };

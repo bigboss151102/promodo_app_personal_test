@@ -630,6 +630,224 @@
   opacity: 1;
 }
 
+/* Report Overview / Ranking view switcher & Leaderboard */
+.seg.rep-views {
+  width: 176px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.rep-views button {
+  padding: 7px 6px;
+  font-size: 13px;
+}
+.rank-privacy-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: color-mix(in srgb, var(--soft) 55%, var(--card));
+}
+.rank-priv-guest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rank-priv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.rank-priv-copy {
+  min-width: 0;
+  flex: 1;
+}
+.rank-priv-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.rank-priv-title .ic {
+  color: var(--accent);
+}
+.rank-priv-sub {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.rank-nick-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.rank-nick-row input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13.5px;
+}
+.rank-my-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+}
+.rank-my-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rank-my-lbl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rank-my-pos {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.rank-my-right {
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.rank-my-right b {
+  color: var(--text);
+}
+.rank-list-box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--card);
+}
+.rank-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.rank-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rank-list {
+  display: grid;
+  gap: 7px;
+}
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--soft) 50%, transparent);
+  border: 1px solid transparent;
+}
+.rank-row.is-me {
+  background: color-mix(in srgb, var(--accent) 11%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+.rank-pos {
+  width: 34px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.rank-pos.top1 {
+  color: #eab308;
+  font-size: 16px;
+}
+.rank-pos.top2 {
+  color: #94a3b8;
+  font-size: 16px;
+}
+.rank-pos.top3 {
+  color: #cd7f32;
+  font-size: 16px;
+}
+.rank-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.rank-avatar-init {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+}
+.rank-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.rank-name > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-me-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  flex-shrink: 0;
+}
+.rank-stats {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.rank-stats b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.rank-offline {
+  text-align: center;
+  padding: 20px 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.rank-offline p {
+  margin: 0 0 12px;
+}
+
 @media (max-width: 680px) {
   .rep-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -645,6 +863,10 @@
   .rep-modal-head {
     flex-wrap: wrap;
     row-gap: 10px;
+  }
+  .seg.rep-views {
+    order: 2;
+    width: 100%;
   }
   .seg.rep-periods {
     order: 3;

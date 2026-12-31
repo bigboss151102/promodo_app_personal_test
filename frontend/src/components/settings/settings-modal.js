@@ -6,14 +6,18 @@ import soundPanel from './panels/sound.html?raw';
 import lookPanel from './panels/look.html?raw';
 import langPanel from './panels/lang.html?raw';
 import generalPanel from './panels/general.html?raw';
-import { $, $$, mount } from '../../core/dom.js';
-import { emit } from '../../core/bus.js';
+import { $, $$, esc, mount } from '../../core/dom.js';
+import { on, emit } from '../../core/bus.js';
 import { settings, saveSettings, DEFAULT_SETTINGS } from '../../data/settings.repo.js';
+import { currentUser, logout } from '../../data/auth.repo.js';
 import { clampInt } from '../../lib/number.js';
 import { TIMER_PRESETS, findMatchingPreset } from '../../lib/timer-persist.js';
-import { applyLang } from '../../i18n/i18n.js';
+import { t, applyLang } from '../../i18n/i18n.js';
+import { toast } from '../../ui/toast.js';
 import { ring } from '../../services/audio.js';
 import { openHelp } from '../help/help-modal.js';
+import { openLegal } from '../legal/legal-modal.js';
+import { openAuthModal, openDeleteAccountModal } from '../auth/auth-modal.js';
 import { startOnboarding } from '../onboarding/onboarding.js';
 
 function syncTimerPresetUI() {
@@ -23,6 +27,22 @@ function syncTimerPresetUI() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
+}
+
+function renderAccountGeneral() {
+  const hint = $('#setAccountHint');
+  const actions = $('#setAccountActions');
+  if (!hint || !actions) return;
+  const user = currentUser();
+  if (!user) {
+    hint.textContent = t('accountGuestHint');
+    actions.innerHTML = `<button type="button" class="btn btn-primary btn-sm" id="setSignInBtn"><i class="bi bi-google ic" aria-hidden="true"></i> ${esc(t('authSignInGoogle'))}</button>`;
+    return;
+  }
+  hint.textContent = t('accountSignedHint', { email: user.email });
+  actions.innerHTML = `
+    <button type="button" class="btn btn-ghost btn-sm" id="setLogoutBtn"><i class="bi bi-box-arrow-right ic" aria-hidden="true"></i> ${esc(t('authLogout'))}</button>
+    <button type="button" class="btn btn-ghost btn-sm btn-danger" id="setDeleteAccBtn"><i class="bi bi-trash3 ic" aria-hidden="true"></i> ${esc(t('delAccBtn'))}</button>`;
 }
 
 export function fillSettings() {
@@ -44,6 +64,7 @@ export function fillSettings() {
     $('#' + el.id + 'Val').textContent = el.value + '%';
   });
   emit('settings:filled');
+  renderAccountGeneral();
   $('.kbd-list').classList.toggle('off', !settings.shortcuts);
 }
 export function openSettings(tab) {
@@ -156,4 +177,20 @@ export function initSettings() {
     closeSettings();
     startOnboarding(true);
   };
+  $('#setOpenPrivacyBtn').onclick = () => openLegal('privacy');
+  $('#setOpenTermsBtn').onclick = () => openLegal('terms');
+  $('#setAccountActions').addEventListener('click', async e => {
+    if (e.target.closest('#setSignInBtn')) {
+      closeSettings();
+      openAuthModal();
+    } else if (e.target.closest('#setLogoutBtn')) {
+      await logout();
+      toast(t('authLogoutDone'), true);
+    } else if (e.target.closest('#setDeleteAccBtn')) {
+      closeSettings();
+      openDeleteAccountModal();
+    }
+  });
+  on('auth:changed', renderAccountGeneral);
+  renderAccountGeneral();
 }

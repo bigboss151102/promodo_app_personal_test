@@ -31,7 +31,7 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
   - **Deadline Pro:** Tách `Deadline` vs `Sự kiện`, checkbox hoàn thành, ghim `Quá hạn` lên đầu, mức độ ưu tiên (`Cao/Trung bình/Thấp`), nhãn màu + ghi chú/link, bộ lọc thông minh + tìm kiếm không dấu + Quick-pick hạn chót, liên kết 2 chiều `Deadline ↔ Pomodoro` (`▶ Tập trung ngay`, thống kê phiên, dải mini Deadline gấp trên Pomodoro), nhắc đa mốc hỗ trợ cả deadline cả ngày, đồng bộ Calendar và xuất file `.ics` chuẩn RFC 5545.
 - **PR #13 (Merged vào `master` `13fc8ec` — Branch `perf/frontend-rendering-optimization`):**
   - Tối ưu hiệu năng render Frontend: countdown ticks, focus stats indexing, bỏ qua render khi ẩn tab/modal, và tối ưu GPU compositing.
-- **PR #15 (Đang mở — Branch `feat/frontend-focus-pro-update`, gộp thay thế PR #14):**
+- **PR #15 (Merged vào `master` — Branch `feat/frontend-focus-pro-update`, gộp thay thế PR #14):**
   - **Quick Cycle Reset + Undo Toast (từ PR #14):** Nút tách đôi thông minh `↺ Đặt lại | ▾` (chỉ hiện `▾` khi chu kỳ > 0), menu đặt lại chu kỳ `c/n → 0/n` giữ nguyên Báo cáo + Toast có nút **Hoàn tác (Undo)**, giữ nguyên vòng tròn timer chỉ để Start/Pause.
   - **PWA & Vercel Security Headers:** `manifest.webmanifest`, icon SVG `any`/`maskable`, Service Worker *Network-first* cho HTML & *Cache-first* cho hashed assets (bỏ qua `/api/*` và cross-origin), nút **Cài ứng dụng** tự ẩn/hiện ở Footer, và Security Headers + CSP chuẩn trong `vercel.json`.
   - **Timer Persistence, Presets, `+5p` & Skip Break:** Lưu/khôi phục phiên chạy & tạm dừng qua F5/reload, đồng bộ & chống ghi đúp đa tab (có kiểm tra `owner` ở `pagehide`), 4 bộ thời gian nhanh (*Classic* 25/5/15, *Deep Work* 50/10/20, *Ultradian* 90/20/30, *Sprint* 15/3/10), chip `+5 phút` và `Bỏ qua giờ nghỉ`.
@@ -39,14 +39,21 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
   - **Procedural Ambient Sound Mixer:** Bộ trộn 5 âm thanh nền tổng hợp thuần **Web Audio API** (Rain, Brown/Pink Noise, Forest Wind, Fireplace — 0 bản quyền, chạy offline, 0% CPU khi tắt) kèm 3 preset và tuỳ chọn đồng bộ phát/dừng theo đồng hồ.
   - **Kiểm định:** 13/13 file test (**95/95 tests pass**), 0 lỗi ESLint, Vite build sạch.
 
+- **PR #16 (Đang mở — Branch `feat/backend-auth-ranking`):**
+  - **Backend FastAPI + SQLAlchemy 2.0 + Alembic (`backend/`):** Mô hình chuẩn PostgreSQL & SQLite (`users`, `oauth_accounts`, `user_sessions`, `user_kv_data`, `focus_sessions`, `user_daily_stats`) kèm migration Alembic `0001_initial_schema`.
+  - **Google SSO & Session Security:** Xác thực Google ID Token bằng `google-auth` (`aud`, `iss`, `exp`, `email_verified`), JWT Access Token ngắn hạn (20 phút, chỉ giữ trong RAM phía client), Refresh Token Cookie `HttpOnly` có rotation + phát hiện tái sử dụng (thu hồi toàn bộ session family), Rate Limiting (`429` + `Retry-After`), CORS whitelist nghiêm ngặt và Security Headers.
+  - **Cloud Sync (`/api/data/{key}`):** Cách ly theo `current_user.id` chống IDOR, allowlist key, giới hạn payload ≤ 1MB (`413`), chặn ảnh base64 upload, tự động gộp dữ liệu Guest lên Cloud ở lần đăng nhập đầu và trả về chế độ Khách ngoại tuyến sạch sẽ khi đăng xuất.
+  - **Anti-cheat Reports & Opt-in Ranking:** Kiểm tra tính hợp lệ phiên tập trung (khớp thời gian thực, chống chồng chéo, chống trùng ID, trần 24h/ngày), xuất CSV UTF-8 BOM từ server, và Bảng xếp hạng Tuần/Tháng/Năm mặc định ẩn (Opt-in + biệt danh công khai, trả về `myRank` kể cả ngoài Top 50).
+  - **Pháp lý & Quyền riêng tư:** Modal **Privacy Policy** & **Terms of Service** song ngữ `vi`/`en` (tuân thủ Nghị định 13/2023/NĐ-CP & GDPR) ở Footer / Auth / Settings, và luồng **Xóa vĩnh viễn tài khoản & toàn bộ dữ liệu (`DELETE /api/auth/me`)**, cập nhật CSP Google Identity Services trong `vercel.json`.
+
 ---
 
 ## Lộ trình PR còn lại
 
 | PR | Branch đề xuất | Tên & Scope | Độ ưu tiên | Plan chi tiết | Phụ thuộc |
 |---|---|---|---|---|---|
-| **PR #15** | `feat/frontend-focus-pro-update` | **Focus Pro Frontend Release (Quick Cycle Reset, PWA/Security, Timer Persist/Presets, Daily Goal/Heatmap, Ambient Mixer)** | **High** (Đang mở) | Đã hoàn thiện + 95 unit tests | Chờ sếp review & merge |
-| **PR #16** | `feat/backend-auth-ranking` | **Toàn bộ Backend: FastAPI + DB Core + Google SSO Authentication + Sync Report & Ranking Leaderboard + Privacy/Terms/Delete Account** | Medium | [01-auth-google-sso.md](./01-auth-google-sso.md) & [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) (Giai đoạn 2) | Merge PR #15 + DB + Google Client ID |
+| **PR #15** | `feat/frontend-focus-pro-update` | **Focus Pro Frontend Release (Quick Cycle Reset, PWA/Security, Timer Persist/Presets, Daily Goal/Heatmap, Ambient Mixer)** | **High** (Đã merge) | Đã hoàn thiện + 95 unit tests | Đã merge vào `master` |
+| **PR #16** | `feat/backend-auth-ranking` | **Toàn bộ Backend: FastAPI + DB Core + Google SSO Authentication + Sync Report & Ranking Leaderboard + Privacy/Terms/Delete Account** | Medium (Đang mở) | [01-auth-google-sso.md](./01-auth-google-sso.md) & [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) (Giai đoạn 2) | Đã rebase lên `origin/master` |
 
 ---
 
@@ -63,8 +70,8 @@ Tài liệu này là **nguồn lưu trạng thái và lộ trình thực thi chu
 | `Implement feature Picture in Picture` | [05-picture-in-picture.md](./05-picture-in-picture.md) | PR #11 | ✅ Đã merge |
 | `Implement Footer`, `FAQ Question`, `Guide Documentation, Plan Cost` | [04-app-shell-footer-faq-guide-pricing.md](./04-app-shell-footer-faq-guide-pricing.md) | PR #11 | ✅ Đã merge |
 | `Implement Feature onboarding Flow (Low)` | [03-onboarding-flow.md](./03-onboarding-flow.md) | PR #11 | ✅ Đã merge |
-| `Implement Authentication — Login SSO with Google (Medium)` | [01-auth-google-sso.md](./01-auth-google-sso.md) | **PR #16** | ⏳ Chờ làm |
-| `Ranking: Need design database (Low)` | [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) | **PR #16** | ⏳ Chờ làm |
+| `Implement Authentication — Login SSO with Google (Medium)` | [01-auth-google-sso.md](./01-auth-google-sso.md) | **PR #16** | ✅ Đã triển khai |
+| `Ranking: Need design database (Low)` | [02-user-report-and-ranking.md](./02-user-report-and-ranking.md) | **PR #16** | ✅ Đã triển khai |
 
 ---
 

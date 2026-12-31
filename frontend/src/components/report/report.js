@@ -6,6 +6,8 @@ import { store } from '../../core/storage.js';
 import { settings } from '../../data/settings.repo.js';
 import { allTasks } from '../../data/tasks.repo.js';
 import { allSessions, allTaskDoneLog, removeSession } from '../../data/sessions.repo.js';
+import { currentUser, updateProfile } from '../../data/auth.repo.js';
+import { fetchRanking } from '../../data/ranking.repo.js';
 import { pad, ymd, dm, toDate } from '../../lib/date.js';
 import { buildReportData, shiftAnchor, sessionsToCsv, sessionDate } from '../../lib/report.js';
 import { getDailyGoalProgress, buildFocusHeatmap } from '../../lib/heatmap.js';
@@ -14,13 +16,16 @@ import { WEEKDAYS } from '../../i18n/strings.js';
 import { closableModal } from '../../ui/modal.js';
 import { toast } from '../../ui/toast.js';
 import { openSettings } from '../settings/settings-modal.js';
+import { openAuthModal } from '../auth/auth-modal.js';
 
 const rep = {
+  view: 'overview',
   period: ['week', 'month', 'year'].includes(store.get('repPeriod', 'week')) ? store.get('repPeriod', 'week') : 'week',
   anchor: new Date(),
   modeFilter: 'focus',
   activeKey: null,
 };
+let rankReqSeq = 0;
 
 const fmtDuration = sec => {
   const totalMin = Math.round((Number(sec) || 0) / 60);
@@ -370,6 +375,130 @@ function renderHeatmap() {
   if (tip) tip.hidden = true;
 }
 
+function renderRankPrivacyCard() {
+  const card = $('#rankPrivacyCard');
+  if (!card) return;
+  const user = currentUser();
+  if (!user) {
+    card.innerHTML = `
+      <div class="rank-priv-guest">
+        <div>
+          <div class="rank-priv-title"><i class="bi bi-trophy ic" aria-hidden="true"></i> ${esc(t('rankGuestTitle'))}</div>
+          <div class="rank-priv-sub">${esc(t('rankGuestSub'))}</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="rankSignInBtn">
+          <i class="bi bi-google ic" aria-hidden="true"></i> ${esc(t('authSignInGoogle'))}
+        </button>
+      </div>`;
+    return;
+  }
+  const alias = user.publicName || '';
+  card.innerHTML = `
+    <div class="rank-priv-row">
+      <div class="rank-priv-copy">
+        <div class="rank-priv-title"><i class="bi bi-shield-check ic" aria-hidden="true"></i> ${esc(t('rankOptInTitle'))}</div>
+        <div class="rank-priv-sub">${esc(t('rankOptInHint'))}</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="rankOptInSw"${user.rankingOptIn ? ' checked' : ''}>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="rank-nick-row">
+      <input type="text" id="rankNickInput" maxlength="40" value="${esc(alias)}" placeholder="${esc(t('rankNickPh'))}">
+      <button type="button" class="btn btn-primary btn-sm" id="rankSaveNickBtn">${esc(t('rankSaveBtn'))}</button>
+    </div>`;
+}
+
+function rankAvatarHtml(entry) {
+  if (entry.avatarUrl) {
+    return `<img class="rank-avatar" src="${esc(entry.avatarUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy">`;
+  }
+  const init = (entry.publicName || 'F').trim().slice(0, 2).toUpperCase();
+  return `<span class="rank-avatar rank-avatar-init">${esc(init)}</span>`;
+}
+
+function rankMedalHtml(rank) {
+  if (rank === 1) return '<span class="rank-pos top1" title="#1"><i class="bi bi-trophy-fill" aria-hidden="true"></i></span>';
+  if (rank === 2) return '<span class="rank-pos top2" title="#2"><i class="bi bi-award-fill" aria-hidden="true"></i></span>';
+  if (rank === 3) return '<span class="rank-pos top3" title="#3"><i class="bi bi-award-fill" aria-hidden="true"></i></span>';
+  return `<span class="rank-pos">#${rank}</span>`;
+}
+
+async function renderRanking() {
+  renderRankPrivacyCard();
+  const listEl = $('#rankList');
+  const myCard = $('#rankMyCard');
+  const cntEl = $('#rankCount');
+  if (!listEl) return;
+
+  const seq = ++rankReqSeq;
+  listEl.innerHTML = `<div class="empty">${esc(t('rankLoading'))}</div>`;
+  if (cntEl) cntEl.textContent = '';
+
+  try {
+    const data = await fetchRanking({
+      period: rep.period,
+      anchorDate: rep.anchor,
+      limit: 50,
+      weekStart: settings.weekStart,
+    });
+    if (seq !== rankReqSeq) return;
+
+    if (cntEl) cntEl.textContent = t('rankParticipants', { n: data.totalParticipants || 0 });
+
+    if (myCard) {
+      if (data.myRank) {
+        myCard.hidden = false;
+        const r = data.myRank;
+        const posLabel = r.optedIn && r.rank ? `#${r.rank}` : r.optedIn ? t('rankUnranked') : t('rankNotOptedIn');
+        myCard.innerHTML = `
+          <div class="rank-my-left">
+            <span class="rank-my-lbl">${esc(t('rankYourPosition'))}</span>
+            <strong class="rank-my-pos">${esc(posLabel)}</strong>
+          </div>
+          <div class="rank-my-right">
+            <b>${esc(fmtDuration(r.focusSeconds))}</b>
+            <span>· ${esc(t('repSessionUnit', { n: r.focusCount }))}</span>
+          </div>`;
+      } else {
+        myCard.hidden = true;
+      }
+    }
+
+    if (!data.entries?.length) {
+      listEl.innerHTML = `<div class="empty">${esc(t('rankEmpty'))}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = data.entries
+      .map(
+        item => `
+        <div class="rank-row${item.isMe ? ' is-me' : ''}">
+          ${rankMedalHtml(item.rank)}
+          ${rankAvatarHtml(item)}
+          <div class="rank-name">
+            <span>${esc(item.publicName)}</span>
+            ${item.isMe ? `<span class="rank-me-tag">${esc(t('rankYouTag'))}</span>` : ''}
+          </div>
+          <div class="rank-stats">
+            <b>${esc(fmtDuration(item.focusSeconds))}</b>
+            <span>${esc(t('repSessionUnit', { n: item.focusCount }))}</span>
+          </div>
+        </div>`,
+      )
+      .join('');
+  } catch {
+    if (seq !== rankReqSeq) return;
+    if (myCard) myCard.hidden = true;
+    listEl.innerHTML = `
+      <div class="rank-offline">
+        <p>${esc(t('rankOffline'))}</p>
+        <button type="button" class="btn btn-ghost btn-sm" id="rankRetryBtn">${esc(t('rankRetry'))}</button>
+      </div>`;
+  }
+}
+
 export function renderReport() {
   if ($('#reportModal')?.hidden) return;
   const data = buildReportData({
@@ -383,6 +512,25 @@ export function renderReport() {
   currentData = data;
   $('#repTitle').textContent = periodTitle(data);
   $$('#repPeriods [data-rp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rp === rep.period));
+  $$('#repViews [data-rv]').forEach(b => {
+    const on = b.dataset.rv === rep.view;
+    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('aria-pressed', String(on));
+  });
+
+  const isRanking = rep.view === 'ranking';
+  const ovWrap = $('#repOverviewWrap');
+  const rkWrap = $('#repRankingWrap');
+  const expGroup = $('#repExportGroup');
+  if (ovWrap) ovWrap.hidden = isRanking;
+  if (rkWrap) rkWrap.hidden = !isRanking;
+  if (expGroup) expGroup.hidden = isRanking;
+
+  if (isRanking) {
+    renderRanking();
+    return;
+  }
+
   renderDailyGoalCard();
   renderKpis(data);
 
@@ -397,7 +545,8 @@ export function renderReport() {
   renderHeatmap();
 }
 
-export function openReport() {
+export function openReport(view = 'overview') {
+  rep.view = view === 'ranking' ? 'ranking' : 'overview';
   rep.activeKey = null;
   $('#reportModal').hidden = false;
   renderReport();
@@ -436,10 +585,55 @@ export const mountReport = () => mount('report', html);
 export function initReport() {
   closableModal($('#reportModal'));
 
+  $('#repViews')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-rv]');
+    if (!b || b.dataset.rv === rep.view) return;
+    rep.view = b.dataset.rv;
+    renderReport();
+  });
   $('#repPeriods').onclick = e => {
     const b = e.target.closest('[data-rp]');
     if (b) setPeriod(b.dataset.rp);
   };
+  $('#rankPrivacyCard')?.addEventListener('click', async e => {
+    if (e.target.closest('#rankSignInBtn')) {
+      $('#reportModal').hidden = true;
+      openAuthModal();
+      return;
+    }
+    if (e.target.closest('#rankSaveNickBtn')) {
+      const sw = $('#rankOptInSw');
+      const inp = $('#rankNickInput');
+      try {
+        await updateProfile({
+          rankingOptIn: !!sw?.checked,
+          publicName: inp?.value?.trim() || null,
+        });
+        toast(t('rankSaved'), true);
+        renderRanking();
+      } catch {
+        toast(t('rankSaveFailed'), 'warn');
+      }
+    }
+  });
+  $('#rankPrivacyCard')?.addEventListener('change', async e => {
+    if (e.target.id !== 'rankOptInSw') return;
+    const inp = $('#rankNickInput');
+    try {
+      await updateProfile({
+        rankingOptIn: e.target.checked,
+        ...(inp?.value?.trim() ? { publicName: inp.value.trim() } : {}),
+      });
+      toast(e.target.checked ? t('rankOptInOn') : t('rankOptInOff'), true);
+      renderRanking();
+    } catch {
+      e.target.checked = !e.target.checked;
+      toast(t('rankSaveFailed'), 'warn');
+    }
+  });
+  $('#rankList')?.addEventListener('click', e => {
+    if (e.target.closest('#rankRetryBtn')) renderRanking();
+  });
   $('#repPrev').onclick = () => {
     rep.anchor = shiftAnchor(rep.period, rep.anchor, -1);
     rep.activeKey = null;
@@ -529,6 +723,7 @@ export function initReport() {
 
   on('sessions:changed', renderReport);
   on('tasks:changed', renderReport);
+  on('auth:changed', renderReport);
   on('lang:changed', renderReport);
   on('settings:changed', key => {
     if (key === 'weekStart' || key === 'dailyGoalMin') renderReport();

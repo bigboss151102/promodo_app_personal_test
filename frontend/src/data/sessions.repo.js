@@ -1,6 +1,8 @@
 /* Pomodoro completed session history (`pomoSessions`) and completed-task log (`pomoTaskDoneLog`).
-   Writes emit 'sessions:changed'. */
-import { source, persist } from './source.js';
+   Writes emit 'sessions:changed'. When signed in, sessions also sync to /api/reports/sessions
+   so server-side Reports & Ranking stay up to date with anti-cheat validation. */
+import { source, persist, getDataSourceMode } from './source.js';
+import { api } from '../core/api.js';
 import { emit } from '../core/bus.js';
 import { newId, sameId, nowISO } from '../lib/id.js';
 import { ymd } from '../lib/date.js';
@@ -40,13 +42,21 @@ export function recordSession({ mode = 0, durationSec = 0, startedAt, endedAt, d
   };
   sessions.push(entry);
   changed();
+  if (getDataSourceMode() === 'http' && entry.durationSec >= 60 && entry.durationSec <= 10800) {
+    api('/reports/sessions', { method: 'POST', body: entry }).catch(() => {});
+  }
   return entry;
 }
 
 export function removeSession(id) {
   const before = sessions.length;
   sessions = sessions.filter(s => !sameId(s.id, id));
-  if (sessions.length !== before) changed();
+  if (sessions.length !== before) {
+    changed();
+    if (getDataSourceMode() === 'http') {
+      api(`/reports/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
+    }
+  }
 }
 
 export function clearSessions() {
