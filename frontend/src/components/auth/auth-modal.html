@@ -1,0 +1,64 @@
+<!-- Auth sign-in modal (Google SSO) and Delete Account confirmation modal (GDPR / Decree 13) -->
+<div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="modal-box sm auth-box">
+    <div class="modal-head">
+      <div class="modal-title auth-title" id="authModalTitle">
+        <i class="bi bi-cloud-check ic" aria-hidden="true"></i>
+        <span data-i18n="authModalTitle"></span>
+      </div>
+      <button type="button" class="del" id="authClose" data-close data-i18n-title="close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="auth-lead" data-i18n="authModalLead"></p>
+
+    <ul class="auth-benefits">
+      <li><i class="bi bi-arrow-repeat ic" aria-hidden="true"></i> <span data-i18n="authBenefitSync"></span></li>
+      <li><i class="bi bi-trophy ic" aria-hidden="true"></i> <span data-i18n="authBenefitRanking"></span></li>
+      <li><i class="bi bi-shield-lock ic" aria-hidden="true"></i> <span data-i18n="authBenefitPrivacy"></span></li>
+    </ul>
+
+    <div class="auth-google-area">
+      <div class="auth-google-slot" id="googleBtnSlot"></div>
+      <div class="auth-status-msg" id="authStatusMsg" hidden></div>
+    </div>
+
+    <div class="auth-guest-note" data-i18n="authGuestNote"></div>
+
+    <div class="auth-legal-foot">
+      <span data-i18n="authLegalAgree"></span>
+      <button type="button" class="link-btn" id="authOpenTerms" data-i18n="legalTabTerms"></button>
+      <span>&amp;</span>
+      <button type="button" class="link-btn" id="authOpenPrivacy" data-i18n="legalTabPrivacy"></button>.
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="deleteAccountModal" hidden role="dialog" aria-modal="true" aria-labelledby="delAccTitle">
+  <div class="modal-box sm auth-box">
+    <div class="modal-head">
+      <div class="modal-title auth-danger-title" id="delAccTitle">
+        <i class="bi bi-exclamation-triangle-fill ic" aria-hidden="true"></i>
+        <span data-i18n="delAccTitle"></span>
+      </div>
+      <button type="button" class="del" id="delAccClose" data-close data-i18n-title="close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="auth-lead" data-i18n="delAccDesc"></p>
+
+    <label class="auth-confirm-chk">
+      <input type="checkbox" id="delAccCheck">
+      <span data-i18n="delAccCheck"></span>
+    </label>
+
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost btn-sm" id="delAccCancel" data-i18n="cancel"></button>
+      <button type="button" class="btn btn-danger btn-sm" id="delAccConfirm" disabled>
+        <i class="bi bi-trash3 ic" aria-hidden="true"></i> <span data-i18n="delAccConfirmBtn"></span>
+      </button>
+    </div>
+  </div>
+</div>

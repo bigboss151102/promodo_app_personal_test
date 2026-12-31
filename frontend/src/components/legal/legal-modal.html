@@ -1,0 +1,22 @@
+<!-- Legal modal: Privacy Policy & Terms of Service (Google OAuth, GDPR & Vietnam Decree 13/2023/ND-CP) -->
+<div class="modal" id="legalModal" hidden role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+  <div class="modal-box legal-box">
+    <div class="modal-head legal-head">
+      <div class="modal-title legal-title" id="legalModalTitle">
+        <i class="bi bi-shield-check ic" aria-hidden="true"></i>
+        <span data-i18n="legalModalTitle"></span>
+      </div>
+      <div class="seg two legal-tabs" id="legalTabs" role="tablist">
+        <button type="button" role="tab" data-ltab="privacy" data-i18n="legalTabPrivacy"></button>
+        <button type="button" role="tab" data-ltab="terms" data-i18n="legalTabTerms"></button>
+      </div>
+      <button type="button" class="del" id="legalClose" data-close data-i18n-title="close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="legal-body" id="legalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary btn-sm" id="legalOk" data-i18n="done"></button>
+    </div>
+  </div>
+</div>

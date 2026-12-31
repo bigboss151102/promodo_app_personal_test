@@ -3,6 +3,7 @@ import html from './footer.html?raw';
 import { $, mount } from '../../core/dom.js';
 import { on } from '../../core/bus.js';
 import { openHelp } from '../help/help-modal.js';
+import { openLegal } from '../legal/legal-modal.js';
 import { startOnboarding } from '../onboarding/onboarding.js';
 import { canInstallPwa, promptInstallPwa } from '../../services/pwa.js';
 
@@ -21,6 +22,11 @@ export function initFooter() {
     const tabBtn = e.target.closest('[data-help-tab]');
     if (tabBtn) {
       openHelp(tabBtn.dataset.helpTab);
+      return;
+    }
+    const legalBtn = e.target.closest('[data-legal-tab]');
+    if (legalBtn) {
+      openLegal(legalBtn.dataset.legalTab);
       return;
     }
     if (e.target.closest('#footerTourBtn')) {

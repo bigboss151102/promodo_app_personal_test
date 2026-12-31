@@ -25,5 +25,7 @@
 @import '../components/report/report.css';
 @import '../components/footer/footer.css';
 @import '../components/help/help-modal.css';
+@import '../components/legal/legal-modal.css';
+@import '../components/auth/auth-modal.css';
 @import '../components/onboarding/onboarding.css';
 @import '../ui/toast.css';

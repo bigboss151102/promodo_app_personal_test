@@ -6,6 +6,10 @@
         <i class="bi bi-bar-chart-line ic" aria-hidden="true"></i>
         <span data-i18n="tabReport"></span>
       </div>
+      <div class="seg two rep-views" id="repViews" role="tablist">
+        <button type="button" role="tab" data-rv="overview" data-i18n="repTabOverview"></button>
+        <button type="button" role="tab" data-rv="ranking" data-i18n="repTabRanking"></button>
+      </div>
       <div class="seg rep-periods" id="repPeriods">
         <button type="button" data-rp="week" data-i18n="vWeek"></button>
         <button type="button" data-rp="month" data-i18n="vMonth"></button>
@@ -25,7 +29,7 @@
         </div>
         <div class="rep-range" id="repTitle"></div>
       </div>
-      <div class="rep-export-group">
+      <div class="rep-export-group" id="repExportGroup">
         <select class="mini rep-scope" id="repExportScope">
           <option value="period" data-i18n="repScopePeriod"></option>
           <option value="all" data-i18n="repScopeAll"></option>
@@ -37,6 +41,7 @@
     </div>
 
     <div class="rep-body">
+      <div id="repOverviewWrap">
       <div class="rep-goal-card" id="repGoalCard" hidden></div>
       <div class="rep-kpis" id="repKpis"></div>
 
@@ -93,6 +98,19 @@
             <span class="rep-hm-swatch l4"></span>
             <span data-i18n="repHmMore"></span>
           </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="repRankingWrap" hidden>
+        <div class="rank-privacy-card" id="rankPrivacyCard"></div>
+        <div class="rank-my-card" id="rankMyCard" hidden></div>
+        <div class="rank-list-box">
+          <div class="rank-list-head">
+            <span class="section-title" data-i18n="rankBoardTitle"></span>
+            <span class="rank-count" id="rankCount"></span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
         </div>
       </div>
     </div>

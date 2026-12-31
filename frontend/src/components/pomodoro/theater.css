@@ -98,7 +98,8 @@ body.theater .player-msg {
   }
   body.theater #reportBtn,
   body.theater #notifyBtn,
-  body.theater #setBtn {
+  body.theater #setBtn,
+  body.theater #authBtn {
     height: 42px;
     width: 42px;
     min-width: 42px;
